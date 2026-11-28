@@ -34,7 +34,7 @@
     },
     "build_provenance_v1.json": {
       "bytes": 1296,
-      "sha256": "810ea2d428df7c61c30a3c8c7a66b1d15259cabba0c9630bf0fb5c9a6f1052ef"
+      "sha256": "b3aab6c3137509f4ad7496e29f0bc3d64f51245e702cfeac32029878519bd0f9"
     },
     "comparison.csv": {
       "bytes": 3453,
@@ -61,20 +61,20 @@
       "sha256": "3ec5e0a686c5b9ba92794a10464e34477f509b8cdf0adc62cbb5bf8b6d594399"
     },
     "cross_asset_research_v1.csv": {
-      "bytes": 5364320,
-      "sha256": "ff96ba8385f2fdd630cc7f954f2965d10db50c365878d065806e83ce4ecca669"
+      "bytes": 5364861,
+      "sha256": "8ef0764813a49c6bbdede79222c1d33893aba72bea0e40bfb271fad6ca8a26d5"
     },
     "cross_asset_summary_v1.json": {
       "bytes": 1502,
-      "sha256": "2a9c9d87daa276599261db22892f990b9abe549b20464f0754fdf52334813318"
+      "sha256": "e6e73d6990c1d19168f3ad7fa53cf79013452addb94ba7ef9b4e6bb426de5317"
     },
     "cross_asset_validation_v1.json": {
       "bytes": 3362,
-      "sha256": "5c7eaed90bc28a363dff4da0107676b8a6799d6cfbf607cf36d53da2ac39096e"
+      "sha256": "ffe7f1dbd7783710cefe928b371114dc785f518397dba156747988e28b62796e"
     },
     "decision_engine_evidence_registry_v2.csv": {
       "bytes": 1075,
-      "sha256": "370f58b06bf8fb764b78e726025793e0c718bf1c627a5c916087bac072d915bd"
+      "sha256": "f6b46505a7156fa89bf6ade9985cb57073d97a5a9b2e0710d0a333d9af2261fb"
     },
     "decision_engine_research_evidence_v1.csv": {
       "bytes": 308,
@@ -82,23 +82,23 @@
     },
     "decision_engine_research_summary_v1.csv": {
       "bytes": 451,
-      "sha256": "0ede5d23da595103da7e32ddf3464e7989deb14be121e553a813130151b1cc24"
+      "sha256": "1017b6db8927f2e641d19fc9609d789d74bdf16dbf1236c1d099eb1f48c58311"
     },
     "decision_engine_research_v1.csv": {
       "bytes": 687,
-      "sha256": "3cf43b7ca0b10108fe5d4742e4d426b57db70d8ad36f6dc3d7c8b86bdb4e2347"
+      "sha256": "c57401ef6cd6f3cbc46021f47b1a07d464d940eb9db6c8512379ce28181a29df"
     },
     "decision_engine_research_v1.json": {
       "bytes": 1515,
-      "sha256": "a65ed3c48dd436dbb5f4c3b84d4e0f48a4e59e1fdb4be8f49482a78e0f209e1c"
+      "sha256": "dc91d628743adb53a1db47dd355d3504dff3818809a0b940fb4a998f478e01b2"
     },
     "decision_intelligence_summary_v2.csv": {
       "bytes": 700,
-      "sha256": "19960f5db72fde8aa3c0ba4152f1ebc2fb634096462b80fae6f34b48c19edf11"
+      "sha256": "1a7c4425dbd812814ea5f74f59039e9c8c9b20ad1f6257d45f45d8d8db9af8ae"
     },
     "decision_intelligence_v2.json": {
-      "bytes": 5048,
-      "sha256": "64ca138b2ab9b9bf4b2301b2d4ea5e7cdbae24bdcdf75844b306f578011e672e"
+      "bytes": 5046,
+      "sha256": "d81b1770963894e9a6f7ba7f03920d1d91b8ddab732536970e0d09bbdcf7beed"
     },
     "earnings_market_reaction_summary_v3.csv": {
       "bytes": 1079,
@@ -110,7 +110,7 @@
     },
     "earnings_quality_summary_v3.json": {
       "bytes": 672,
-      "sha256": "d43c158544e06c94fbbe4ef6fc81955cd3965b61cecf2d0569ca079132a0cb4d"
+      "sha256": "0ae1041007128bb68fcdf1aab86803308537480909a155d5e4bb9bf1a8386ab2"
     },
     "earnings_reaction_by_eps_class_v3.csv": {
       "bytes": 910,
@@ -129,8 +129,8 @@
       "sha256": "9b5abeca6a238c71a72e1e63f10edf79969aa7e594bd9890a5a6351aefd01690"
     },
     "economic_ingestion_status_v1.json": {
-      "bytes": 14552,
-      "sha256": "0cc4e45025569bde926aa19614583a306923efa1a12b4ca79a13927c3840e63e"
+      "bytes": 14341,
+      "sha256": "3c9d3154547a72063fc0899840763deb2607d2c5e8bee3f52a6753bda146366c"
     },
     "economic_regime_events_v1.csv": {
       "bytes": 111819,
@@ -150,19 +150,19 @@
     },
     "event_news_research_summary_v2.json": {
       "bytes": 1003,
-      "sha256": "10493eeab0ec604af11fa87df3305caf6aae4c8ef909113a9f7fa815ea94d040"
+      "sha256": "8ad3c603083cbd426774587762e38317a8cf12af925286e4524618785eea068c"
     },
     "event_news_research_v2.csv": {
       "bytes": 45562,
-      "sha256": "945963bc8ae06470febd5ee7aec7f7b6b95f6a44f2a4bd1857631e910c8ebaed"
+      "sha256": "3ce52b5e6bffcd0b4b44807d4bded1d51d75c3075bedd9739e48e23cf7a5f48d"
     },
     "event_news_validation_v2.json": {
       "bytes": 77827,
-      "sha256": "bf3a38da89088f57134b3d1c6873b9d33ab2956dc783a6a60874e9c6da0f8e64"
+      "sha256": "673beee10bcbe15dd126d557ea5ecf6b0f20c679d4db8f3e26750768d79d5013"
     },
     "fed_intelligence_output_v1.json": {
       "bytes": 288931,
-      "sha256": "04927d471d65c284662a292a9aa52be9b49250d6428118688307b1324fc064c8"
+      "sha256": "07814563c22a2bf9f1f3366c8e8ae2669df42e04da3fe0a24b7f58b896b33a43"
     },
     "final_end_to_end_validation.json": {
       "bytes": 923,
@@ -186,31 +186,31 @@
     },
     "final_remaining_layers_hardening_v1.json": {
       "bytes": 658,
-      "sha256": "566ad4dee6109f2620087e4385d7fbc2ba1ad1de72470856a9913d8288e45464"
+      "sha256": "e15197fb67f4395a5d0667715c914526351f400a0547db4685723362e7af38e1"
     },
     "financial_stress_records_input_v1.csv": {
-      "bytes": 1811489,
-      "sha256": "0dd4b46154219eb7a83f6bb5f9292b74b0c46b26b92a64df6481a4302f81d050"
+      "bytes": 1812436,
+      "sha256": "22e3ce4b308f38ddc89cd6959d7e5750bf43fc5bfe2eb687ad01cf2873a13a70"
     },
     "financial_stress_research_summary_v1.csv": {
       "bytes": 468,
-      "sha256": "964d3aae4d90d2d94a5421eae27a26c41b812f60c5262fafe92bb492d9143753"
+      "sha256": "6ff7c306a21d52be75a471c7770383467a9ddf01d03d5b45ff663f16697596ef"
     },
     "financial_stress_research_v1.csv": {
-      "bytes": 862752,
-      "sha256": "a6d951b93b0cd8774cd1536cee1b4d0d0e000ce2064c8db9810c47b3ab1653b0"
+      "bytes": 863096,
+      "sha256": "3775db48997c929adca97996aed108cd90f8e4dbfa51c4bfaecdfe897a988680"
     },
     "historical_analog_candidates_v1.csv": {
-      "bytes": 14103,
-      "sha256": "74a14e88222d221f9d86cf70698d28a0cb3d2f293802733dbaf0a0a4abf824c0"
+      "bytes": 14051,
+      "sha256": "c727beaab99640e4cadee40a16d74a2a32d417bff6ec6086437765fb81aec7e2"
     },
     "historical_analog_summary_v1.json": {
       "bytes": 680,
-      "sha256": "2fe12f2624c86f2c0ec0f0a33b6fe620f8f032931dd4e7c5ed160ce07a60f942"
+      "sha256": "14fa8264fa40a736974cd19e338d8f6421069af28b3c146472b1f444c5b6c13c"
     },
     "historical_analog_top_v1.csv": {
-      "bytes": 1950,
-      "sha256": "a049611f7fce775bb092b736ab6df573caafc70c07486368a846d81d7c2c0d47"
+      "bytes": 1941,
+      "sha256": "fa23d786b683c32c4801b621b3b2fe63608fcbf4cce6595a667c518a039f5146"
     },
     "historical_event_study_baseline_v2.csv": {
       "bytes": 268,
@@ -246,35 +246,35 @@
     },
     "historical_market_reaction_summary_v1.json": {
       "bytes": 2189,
-      "sha256": "7602dd3f7f3b12eb623c45188605f53be3e87629945bed8524bb9c9c71fab7ad"
+      "sha256": "c863b8ba9fa794c295ff8ce51be2be52f4976415611fe3f976b28008fe308757"
     },
     "historical_market_reaction_v1.csv": {
-      "bytes": 3981,
-      "sha256": "200acb66b0494d10bc42eeff8afa7b7008248cd9256c5d1bfade14c3de1f7ffd"
+      "bytes": 3972,
+      "sha256": "8091ad7be1be41f5ec6d80104b07dd6b095d29d813d948153c92f8f12f846be2"
     },
     "liquidity_historical_collection_summary_v1.csv": {
-      "bytes": 1726,
-      "sha256": "6a0e7e5184237d46833542166769412196e4464ec6c01a55ca28033d74d50935"
+      "bytes": 1727,
+      "sha256": "d1bac70328e64335477921e51846cec97c08615464e508ad0a400095de97fa02"
     },
     "liquidity_historical_records_input_v1.csv": {
-      "bytes": 2656667,
-      "sha256": "6e3fbec2e3480db2bfa9dcd1ed500f99b8e7dd10ef8e2d4d0441b1b5a97b2811"
+      "bytes": 2658801,
+      "sha256": "a139fd2f94d6069208bf8a0c3bab3a674a670ef71f4ce031dba69ee78425507f"
     },
     "liquidity_intelligence_research_v1.csv": {
-      "bytes": 4478344,
-      "sha256": "33f852ecb1ed23d290f533ee4144b7b25f43132d37746cca3f10b01a98f52c82"
+      "bytes": 4478434,
+      "sha256": "f252708d21ad685bbc4d8f5e1179ad5e66930014bb73d903abf167b375512027"
     },
     "liquidity_intelligence_summary_v1.csv": {
-      "bytes": 1021,
-      "sha256": "d7c57faf7f18b3f2e4414f313e4330288cb77814313cf18379bb700393f3f13e"
+      "bytes": 1022,
+      "sha256": "ca1c524d3f245210d0a94e4212ce5b5992b3018c4ccd6de0317ff80baa67f6f1"
     },
     "macro_context_v1.csv": {
       "bytes": 916,
-      "sha256": "dccc3ee7ef969fc1cfaf0f76f60b6218b807e05a607b2ff0ae2078b5c7da97eb"
+      "sha256": "f3f2a6362887d7caf12a35e1f233e88ab5f80d10c6325de974edf82a86143b22"
     },
     "macro_context_v1.json": {
       "bytes": 9849,
-      "sha256": "1900428d7c704b3966050a6a7f95787ec6be086a540c61be2a89a89475f808e0"
+      "sha256": "c4e0f3770af33f55a410cf7700dbd3798ad04c23fbcd3bafac66e2411e269440"
     },
     "market_breadth_analysis_summary_v1.json": {
       "bytes": 2192,
@@ -294,7 +294,7 @@
     },
     "market_breadth_full_validation_summary_v1.json": {
       "bytes": 2661,
-      "sha256": "dd52f9391fd6381e44172d6bc18d7b7902a2143b448ae27f26011364b618f3eb"
+      "sha256": "2fd290ca594a1da385683ab6d4e306f2c82f8cefb999590c3ede02fc203a6428"
     },
     "market_breadth_lookahead_audit_v1.csv": {
       "bytes": 514,
@@ -302,7 +302,7 @@
     },
     "market_breadth_metadata_v1.json": {
       "bytes": 1218,
-      "sha256": "7f8db67b55e38f313af6b98e18ee91f55301396d89d6d97b7325f96057045227"
+      "sha256": "b7d4c1755c421445ed721a22682aa2fe66c5b447a5d432ab57c23df464013b51"
     },
     "market_breadth_records_v1.csv": {
       "bytes": 450605,
@@ -333,8 +333,8 @@
       "sha256": "43dcfa4ca81dc2ebefaf8b21cce6ecc7eb98f53c49fce1fc8295721604a54e50"
     },
     "pipeline_attempt_v1.json": {
-      "bytes": 370,
-      "sha256": "83a0b0f4a7114d910e0618771de2545df87880ac3a5917354d4832030c4887bb"
+      "bytes": 354,
+      "sha256": "46d958b705f8db1ea876610b834cdbeb47d3803091bad6c531a73acc9f7ea63c"
     },
     "remaining_layers_quality_v1.csv": {
       "bytes": 1546,
@@ -345,52 +345,52 @@
       "sha256": "5b08c239152b21f5e779e32db758ef06a619545446d12cec81d313ec4c3464b5"
     },
     "research_context_extremes_v1.csv": {
-      "bytes": 2746283,
-      "sha256": "bf1ccc0d68e31bf20a392bd37f1a45f51de365ee6c50d5cee1561de449c4b3a8"
+      "bytes": 2747472,
+      "sha256": "83597d3ff07d4b184286fb10647401c3adbecd83d3148759113a9ff819bfc77f"
     },
     "research_context_summary_v1.csv": {
-      "bytes": 5186,
-      "sha256": "9c102aadd7f9e6844dcb69e411ac30a7c848b614a0a55ede06df9159020b32f3"
+      "bytes": 5185,
+      "sha256": "71fa3ea5bbe1b141493b53bbebe126992fbd1eb300de7f70d826142892997d5a"
     },
     "research_context_v1.csv": {
-      "bytes": 7904421,
-      "sha256": "e1f85b205b65cce87980a01b811cb7d89d177300c957103713debe38eb10c49b"
+      "bytes": 7905610,
+      "sha256": "4adc3c6f625641d5e615c4792c0fcd219b4ff739f12ec99a191be31562d012d3"
     },
     "research_evidence_contract_v1.csv": {
-      "bytes": 15034,
-      "sha256": "ce22153d5dab93abca9a3737e85975b94f3a38a1f81a965c55d36959ec1b712a"
+      "bytes": 15021,
+      "sha256": "e69def09219b8745b92631bc99bfa28c56d11107a830fd5ff726d01aa08d9831"
     },
     "research_evidence_quality_summary_v1.json": {
       "bytes": 411,
-      "sha256": "00e819047c61a5d7faa5224b3ed2923e53289d669b84978c6eac63f52bf6cdb7"
+      "sha256": "8fcfeaf1f463b8d35f1cbf02d0b54cb3bceb39b1f092173fcf92e1e4da42bac5"
     },
     "research_evidence_quality_v1.csv": {
-      "bytes": 3754,
-      "sha256": "c347f7c99f9f897f343b642f8d4ef1f697a4a714f480ffb2402aae84b01c85a6"
+      "bytes": 3755,
+      "sha256": "9d568023bd4bef10bb22c72c6c130b145e59475617ee289fe64e7469f2a1bdd8"
     },
     "research_evidence_validation_v1.json": {
       "bytes": 532,
       "sha256": "c1f2cc5a3e569c44cda696938f5ad34114b9545627fe7dd59fc80db60577a3a1"
     },
     "sentiment_engine_extremes_v1.csv": {
-      "bytes": 741640,
-      "sha256": "8129d370dca63cc3f19ad72884106b03d456e4813402e22076a454e43afc3059"
+      "bytes": 741941,
+      "sha256": "677c5e33505e5bfe72f21093dfb5d0c630a1bef66dfb155cff27d4ba58f23c83"
     },
     "sentiment_engine_research_summary_v1.csv": {
-      "bytes": 649,
-      "sha256": "68fde992b14c4fe1a04a5579944c95b06df40a153d3bfed79fbb96dcea8c7283"
+      "bytes": 648,
+      "sha256": "b1a14c2033b2a0cbd1c70ac30accf779288e03cde7cdeb2fc088a06a31f10494"
     },
     "sentiment_engine_research_v1.csv": {
-      "bytes": 3622555,
-      "sha256": "aa0674dfed7a98ead06792f4bacec63ee45241b2589dbfa0b7d3d1df0ed8dd9d"
+      "bytes": 3622856,
+      "sha256": "97d220857326afdc47865b97fbf1d7b8a786d7c89fcd60065221bbf4ef008a52"
     },
     "system_health_layers_v1.json": {
-      "bytes": 22287,
-      "sha256": "a4b8d0178f0b2bbc0c8833b1a3f5550466797198447765f4528ce45de1a301ec"
+      "bytes": 22286,
+      "sha256": "d1df6a32190b3f423379cd2731f5e6467855f2286299e374cef366930c69a2b2"
     },
     "system_health_summary_v1.json": {
       "bytes": 437,
-      "sha256": "11fa900778ca502e203d99e493e52d683a9d0ac7e87c504a448ad29111e4e19c"
+      "sha256": "cbde6d57652daf7fd70b3c45117af1338d7f3a12c0758041be57cd68d1796075"
     },
     "technical_intelligence_extremes_v1.csv": {
       "bytes": 677094,
@@ -406,39 +406,38 @@
     },
     "unified_state_vector_summary_v1.json": {
       "bytes": 559,
-      "sha256": "a3089c8d7b32f300444f0f79eba3ae32978fa480e1a5b4fab6da6f99f9971bfe"
+      "sha256": "88b2859e67eaa730a6f85ae40c798def91d4baf8cb919c60a65d548ef327be01"
     },
     "unified_state_vector_v1.csv": {
-      "bytes": 2638,
-      "sha256": "3156520d82c40346da3f654a11f69b544b2df50b1cf50ede6016f22921128d95"
+      "bytes": 2636,
+      "sha256": "62dc4db0b5b15f1f229530fbcdf9473e16c55301bac5d451ce5e7d392f5171f4"
     },
     "vix_historical_collection_summary_v1.csv": {
-      "bytes": 389,
-      "sha256": "bb45c241c336a2c6738947aa6c57118339a7d5549e853ed3075d621a6af14f4c"
+      "bytes": 388,
+      "sha256": "a1b27c16a1e13a30e53e7f85aa1e8edca86ad8131f115d7b29df89cf3b81bdbd"
     },
     "vix_historical_records_input_v1.csv": {
-      "bytes": 3029820,
-      "sha256": "459e033b6519f9b4ddbd4a377c5a1bfbefb3965080cf57baa270b3c7f6e4e327"
+      "bytes": 3030145,
+      "sha256": "10a6eb9ca9a8a603ff1fb773f68a2b349452ff06db41cdc89dc38585ec889a14"
     },
     "vix_sentiment_extremes_v1.csv": {
       "bytes": 826325,
       "sha256": "cef33ff684492ec881ca23e9d18c404a64d09768aee55c6d33278d9c424d37fa"
     },
     "vix_sentiment_research_summary_v1.csv": {
-      "bytes": 387,
-      "sha256": "7bf782206c060e630b7edcb67f057f23e720eb51f9c5cec2c70548e2e29cf4c8"
+      "bytes": 386,
+      "sha256": "907d727faa4c514835b6d66547d9767c018fab0f2c8b983d3abe864f4a8029c0"
     },
     "vix_sentiment_research_v1.csv": {
-      "bytes": 4457091,
-      "sha256": "7ee53f4bf42bd819cec58be155de0b8b70a2b1f3b3dcda2f83e5296df6353298"
+      "bytes": 4457570,
+      "sha256": "1379b9bd977aae1e6a3061b1110565aa825bc28461a29607266f49f85b041dd8"
     }
   },
-  "generation_id": "c2bfdb8c69b9bf776037d4710ef7a0bb050d2a2570e3f8bc3750b134347b193e",
-  "operational_update_run_id": "46153157311",
+  "generation_id": "dde3c54dfa95cb59b0160b3927e4827b69375505db8d7882ed2d613602d3ee4e",
   "publisher": "US500 Macro Intelligence",
   "publisher_version": "V3",
   "research_only": true,
-  "source_commit": "088f2ee148bc0796ec171ae0b8a23610e84f2f28",
-  "source_run_id": "46067073433",
+  "source_commit": "fd60d56eb5635a65299dd80f6906e5e5a4d41a36",
+  "source_run_id": "46155952725",
   "source_workflow": "us500-full-research-pipeline"
 }

@@ -1,11 +1,11 @@
 metric,value
-total_observations,9325
+total_observations,9326
 first_observation_date,1990-01-02
-last_observation_date,2026-11-26
+last_observation_date,2026-11-27
 minimum_expected_records,5000
 minimum_vix,9.14
 maximum_vix,82.69
-mean_vix,19.426379624664882
+mean_vix,19.42684966759597
 point_in_time_safe,True
 research_only,True
 decision_engine_ready,False
