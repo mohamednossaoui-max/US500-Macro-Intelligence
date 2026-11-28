@@ -778,6 +778,13 @@ def build_records(
         "source_url"
     ] = SOURCE_URL
 
+    if "source_origin" in data.columns:
+        # Rows taken from the public results page keep that provenance.
+        records.loc[
+            data["source_origin"].eq("RESULTS_PAGE").to_numpy(),
+            "source_url",
+        ] = SOURCE_PAGE_URL
+
     records[
         "source_page_url"
     ] = SOURCE_PAGE_URL
@@ -1229,6 +1236,147 @@ def create_summary(
 # Main
 # ============================================================
 
+# ============================================================
+# Results-page fallback (AAII spreadsheet can trail the results page)
+# ============================================================
+
+FALLBACK_MAX_ROWS = 3
+FALLBACK_MIN_OVERLAP = 4
+FALLBACK_TOLERANCE_PP = 0.0501  # the page rounds to one decimal
+
+_RESULTS_ROW = re.compile(
+    r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?"
+    r"\s+(\d{1,3}(?:\.\d+)?)\s*%\s+(\d{1,3}(?:\.\d+)?)\s*%\s+(\d{1,3}(?:\.\d+)?)\s*%"
+)
+_MONTHS = {m: i for i, m in enumerate(
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], start=1)}
+
+
+def parse_results_page(html: str, today=None) -> pd.DataFrame:
+    """Parse AAII's public 'Sentiment Survey Historical Data' table.
+
+    The page lists the Wednesday survey-week end (newest first) with values
+    rounded to one decimal. The spreadsheet convention is that date + 1 day, so
+    the returned observation_date follows the spreadsheet (Thursday). Years are
+    inferred from the newest-first ordering when the page omits them.
+    """
+    from bs4 import BeautifulSoup
+
+    text = " ".join(BeautifulSoup(html, "html.parser").stripped_strings).replace("\xa0", " ")
+    today = pd.Timestamp.now().normalize() if today is None else pd.Timestamp(today).normalize()
+    rows = []
+    year = today.year
+    previous = None
+    for m in _RESULTS_ROW.finditer(text):
+        month, day = _MONTHS[m.group(1)], int(m.group(2))
+        if m.group(3):
+            year = int(m.group(3))
+        else:
+            if previous is not None and month > previous[0]:
+                year -= 1
+            elif previous is None:
+                year = today.year
+                if pd.Timestamp(year=year, month=month, day=day) > today + pd.Timedelta(days=2):
+                    year -= 1
+        previous = (month, day)
+        try:
+            page_date = pd.Timestamp(year=year, month=month, day=day)
+        except ValueError:
+            continue
+        rows.append(dict(
+            page_date=page_date,
+            observation_date=page_date + pd.Timedelta(days=1),
+            bullish=float(m.group(4)), neutral=float(m.group(5)), bearish=float(m.group(6)),
+        ))
+    return pd.DataFrame(rows, columns=["page_date", "observation_date", "bullish", "neutral", "bearish"])
+
+
+def apply_results_page_fallback(data: pd.DataFrame, html: str, today=None) -> pd.DataFrame:
+    """Append rows newer than the spreadsheet from AAII's own results page.
+
+    Safety gates (anything failing leaves the spreadsheet data untouched):
+    the page must agree with at least FALLBACK_MIN_OVERLAP spreadsheet rows
+    (same dates after the +1 day convention, values within rounding), every new
+    row must sum to ~100%, and at most FALLBACK_MAX_ROWS rows are added. Added
+    rows carry the results page as source_url; a later spreadsheet update
+    replaces them with the exact values automatically.
+    """
+    page = parse_results_page(html, today=today)
+    if page.empty:
+        print("AAII results-page fallback: no table rows found; not used.")
+        return data
+    latest = data["observation_date"].max()
+    known = data.set_index("observation_date")[["bullish", "neutral", "bearish"]]
+    overlap = page[page["observation_date"].isin(known.index)]
+    if len(overlap) < FALLBACK_MIN_OVERLAP:
+        print(f"AAII results-page fallback: only {len(overlap)} overlapping rows; not used.")
+        return data
+    for _, row in overlap.iterrows():
+        ref = known.loc[row["observation_date"]]
+        if max(abs(ref["bullish"] - row["bullish"]), abs(ref["neutral"] - row["neutral"]),
+               abs(ref["bearish"] - row["bearish"])) > FALLBACK_TOLERANCE_PP:
+            print("AAII results-page fallback: page disagrees with the spreadsheet on "
+                  f"{row['observation_date'].date()}; not used.")
+            return data
+    new = page[page["observation_date"] > latest].sort_values("observation_date")
+    new = new[(new[["bullish", "neutral", "bearish"]].sum(axis=1) - 100).abs() <= 0.31]
+    new = new.head(FALLBACK_MAX_ROWS)
+    if new.empty:
+        print("AAII results-page fallback: spreadsheet is up to date.")
+        return data
+    add = new[["observation_date", "bullish", "neutral", "bearish"]].copy()
+    add.insert(0, "observation_date_raw", add["observation_date"])
+    add["source_origin"] = "RESULTS_PAGE"
+    out = pd.concat([data, add], ignore_index=True, sort=False)
+    out = out.sort_values("observation_date").reset_index(drop=True)
+    print("AAII results-page fallback: ADDED rows not yet in the spreadsheet: "
+          + ", ".join(str(d.date()) for d in add["observation_date"]))
+    return out
+
+
+def fetch_results_page() -> str | None:
+    try:
+        response = requests.get(
+            SOURCE_PAGE_URL,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; US500-Macro-Intelligence/1.0)",
+                     "Cache-Control": "no-cache"},
+            timeout=30,
+        )
+        response.raise_for_status()
+        return response.text
+    except requests.RequestException as exc:
+        print(f"AAII results-page fallback unavailable: {exc}")
+        return None
+
+
+def source_lag_diagnostic(
+    data: pd.DataFrame,
+    now=None,
+) -> str:
+    """Tell a lagging AAII file apart from a collector fault.
+
+    AAII publishes results on Thursday; the spreadsheet can trail the results
+    page. This never changes data or fails the run: it only reports when the
+    newest row in the downloaded file is older than the latest Thursday release.
+    """
+    now = pd.Timestamp.now(tz="America/New_York") if now is None else pd.Timestamp(now)
+    if now.tzinfo is None:
+        now = now.tz_localize("America/New_York")
+    today = now.tz_convert("America/New_York").tz_localize(None).normalize()
+    expected = today - pd.Timedelta(days=(today.weekday() - 3) % 7)
+    if expected == today and now.tz_convert("America/New_York").hour < 18:
+        expected -= pd.Timedelta(days=7)
+    latest = pd.Timestamp(data["observation_date"].max()).normalize()
+    if latest >= expected - pd.Timedelta(days=1):
+        return f"AAII source freshness: OK (latest row {latest.date()}, expected release {expected.date()})."
+    return (
+        f"AAII SOURCE LAG: the downloaded file ends at {latest.date()} but AAII's "
+        f"Thursday release of {expected.date()} is already due. The collector parsed "
+        "every row present; the spreadsheet has not been updated by AAII yet. "
+        "No data was invented."
+    )
+
+
 def main() -> None:
 
     # --------------------------------------------------------
@@ -1252,6 +1400,13 @@ def main() -> None:
     data = normalize_source(
         raw
     )
+
+    print()
+    print(source_lag_diagnostic(data))
+
+    page_html = fetch_results_page()
+    if page_html:
+        data = apply_results_page_fallback(data, page_html)
 
     # --------------------------------------------------------
     # Build records
