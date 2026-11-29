@@ -1252,6 +1252,20 @@ _MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], start=1)}
 
 
+def html_to_text(html: str) -> str:
+    """Visible text of an HTML page using only the standard library.
+
+    The workflow installs just pandas, numpy, requests and xlrd, so the
+    collector must not depend on BeautifulSoup.
+    """
+    import html as html_lib
+
+    html = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", html)
+    html = re.sub(r"(?s)<!--.*?-->", " ", html)
+    html = re.sub(r"(?s)<[^>]+>", " ", html)
+    return re.sub(r"\s+", " ", html_lib.unescape(html).replace("\xa0", " ")).strip()
+
+
 def parse_results_page(html: str, today=None) -> pd.DataFrame:
     """Parse AAII's public 'Sentiment Survey Historical Data' table.
 
@@ -1260,9 +1274,7 @@ def parse_results_page(html: str, today=None) -> pd.DataFrame:
     the returned observation_date follows the spreadsheet (Thursday). Years are
     inferred from the newest-first ordering when the page omits them.
     """
-    from bs4 import BeautifulSoup
-
-    text = " ".join(BeautifulSoup(html, "html.parser").stripped_strings).replace("\xa0", " ")
+    text = html_to_text(html)
     today = pd.Timestamp.now().normalize() if today is None else pd.Timestamp(today).normalize()
     rows = []
     year = today.year
@@ -1404,9 +1416,14 @@ def main() -> None:
     print()
     print(source_lag_diagnostic(data))
 
-    page_html = fetch_results_page()
-    if page_html:
-        data = apply_results_page_fallback(data, page_html)
+    # The results-page fallback is best effort: whatever goes wrong there must
+    # never stop the spreadsheet collection itself.
+    try:
+        page_html = fetch_results_page()
+        if page_html:
+            data = apply_results_page_fallback(data, page_html)
+    except Exception as exc:  # noqa: BLE001 - deliberate: fallback is optional
+        print(f"AAII results-page fallback skipped: {type(exc).__name__}: {exc}")
 
     # --------------------------------------------------------
     # Build records
