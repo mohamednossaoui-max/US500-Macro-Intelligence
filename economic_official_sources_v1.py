@@ -528,6 +528,25 @@ def collect_bea(client,indicator):
     return [observation(indicator,period,value,rd,rt,url)]
 
 
+def claims_archive_release_is_current_week(date, scheduled, now):
+    """Accept holiday-shifted release only within scheduled week and 7-day freshness."""
+    date = pd.Timestamp(date)
+    scheduled = pd.Timestamp(scheduled)
+    date = date.tz_localize('America/New_York') if date.tzinfo is None else date.tz_convert('America/New_York')
+    scheduled = scheduled.tz_localize('America/New_York') if scheduled.tzinfo is None else scheduled.tz_convert('America/New_York')
+    date = date.normalize()
+    now = pd.Timestamp(now)
+    if now.tzinfo is None:
+        now = now.tz_localize('America/New_York')
+    else:
+        now = now.tz_convert('America/New_York')
+    today = now.normalize()
+    scheduled = scheduled.normalize()
+    scheduled_week_start = scheduled - pd.DateOffset(days=scheduled.weekday())
+    scheduled_week_end = scheduled_week_start + pd.DateOffset(days=6)
+    return bool(scheduled_week_start <= date <= scheduled_week_end and date <= today and (today-date).days <= 7)
+
+
 def collect_claims(client):
     url=MAPPINGS['INITIAL_JOBLESS_CLAIMS']['url']
     alternate = None
@@ -573,7 +592,14 @@ def collect_claims(client):
         if not candidates:
             raise MetadataError('DOL official archive has no published release')
         date,url = max(candidates)
-        if date != scheduled:
+        # Holiday-adjusted release safeguard: DOL may publish the weekly report
+        # on a non-Thursday (e.g., Wednesday before Thanksgiving). The official
+        # archive's dated PDF is acceptable only if its release date falls in the
+        # current ET calendar week and is not in the future. The PDF embargo
+        # timestamp is cross-checked below against the archive date; this avoids
+        # treating a stale prior-week archive as current.
+        holiday_adjusted_current_week = claims_archive_release_is_current_week(date, scheduled, now)
+        if date != scheduled and not holiday_adjusted_current_week:
             raise MetadataError('DOL archive is older than latest official scheduled release')
         pdf = client.get(url).content
         alternate = {'source_alternate_reason':failure,'source_discovery_url':index_url,'archive_release_date':date.strftime('%Y-%m-%d')}

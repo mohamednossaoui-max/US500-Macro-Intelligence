@@ -494,3 +494,14 @@ def test_delayed_revision_cannot_enter_earlier_zscore_baseline():
     combined=pd.concat([base,delayed],ignore_index=True)
     z2,_=mod.calculate_prior_zscore(combined)
     assert z2.loc[4]==z.loc[4]
+
+
+def test_claims_archive_accepts_holiday_shift_only_within_current_week():
+    from economic_official_sources_v1 import claims_archive_release_is_current_week
+    # Thanksgiving week 2026: the official report was published Wednesday Nov 25,
+    # not the normal Thursday Nov 26. Current-week archive date is accepted.
+    now = pd.Timestamp('2026-11-30T10:00:00-05:00')
+    assert claims_archive_release_is_current_week(pd.Timestamp('2026-11-25'), pd.Timestamp('2026-11-26'), now)
+    # Do not accept a stale prior-week archive or a future date.
+    assert not claims_archive_release_is_current_week(pd.Timestamp('2026-11-19'), pd.Timestamp('2026-11-26'), now)
+    assert not claims_archive_release_is_current_week(pd.Timestamp('2026-12-02'), pd.Timestamp('2026-11-26'), now)
