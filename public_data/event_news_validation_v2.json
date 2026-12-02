@@ -3,14 +3,14 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-01T08:43:00.255140+00:00",
-  "rows": 97,
+  "generated_at": "2026-12-01T23:53:10.791280+00:00",
+  "rows": 98,
   "source_counts": {
-    "OFFICIAL_RSS": 97
+    "OFFICIAL_RSS": 98
   },
   "topic_counts": {
     "growth": 65,
-    "fed": 29,
+    "fed": 30,
     "labor": 2,
     "inflation": 1
   },
@@ -18,7 +18,7 @@
   "gdelt": {
     "ok": false,
     "rows": 0,
-    "error": "ParseError('syntax error: line 1, column 0')",
+    "error": "HTTP 429",
     "query_requests": 1,
     "fallback_required": true
   },
@@ -161,10 +161,10 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+        "description": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow&reg; Service, the Federal Reserve’s instant payments infrastructure",
+        "published_at": "2026-12-01T21:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -174,6 +174,15 @@
         "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
         "published_at": "2026-11-25T20:00:00+00:00",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "published_at": "2026-11-25T20:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -327,15 +336,6 @@
         "description": "Federal Reserve Board announces enforcement action against American Express Company to address, among other things, the firm’s failure to sufficiently detect and report certain suspicious activity related to money laundering",
         "published_at": "2026-10-08T20:30:00+00:00",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261008a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
-        "description": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
-        "published_at": "2026-10-07T18:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -791,6 +791,15 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "Construction Spending",
+        "description": "Total construction spending for October 2026 ($2,215.7 billion) was 1.7 percent (+/- 0.8 percent) above the revised September 2026 ($2,179.7 billion) estimate.<p><br>October 2026: 1.7 % Change<br>September 2026 (r): -1.2* % Change<br></p>",
+        "published_at": "2026-12-01T15:00:00+00:00",
+        "url": "https://www.census.gov/construction/c30/c30index.html",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "Advance Retail Inventories",
         "description": "October 2026 end-of-month inventories were $893.2 billion, up 0.8 percent (+/-0.2 percent) from last month.<p><br>October 2026: +0.8 % Change in Inventories<br>September 2026 (r): +0.7 % Change in Inventories<br></p>",
         "published_at": "2026-11-27T13:30:00+00:00",
@@ -908,15 +917,6 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Construction Spending",
-        "description": "Total construction spending for September 2026 ($2,186.1 billion) was 1.9 percent (+/- 0.7 percent) below the revised August 2026 ($2,227.4 billion) estimate.<p><br>September 2026: -1.9 % Change<br>August 2026 (r): 2.0* % Change<br></p>",
-        "published_at": "2026-11-02T15:00:00+00:00",
-        "url": "https://www.census.gov/construction/c30/c30index.html",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
         "title": "Rental Vacancy Rate",
         "description": "The rental vacancy rate of 7.6 percent was higher than the rate in the third quarter 2025. Compared to the third quarter 2025, the rental vacancy rates were higher in the Northeast and West, and they were not statistically different in the Midwest and South.<p><br>3rd Qtr 2026: +0.5 Percentage Points<br>3rd Qtr 2025: +0.2* Percentage Points<br></p>",
         "published_at": "2026-10-28T14:00:00+00:00",
@@ -991,12 +991,12 @@
     {
       "check": "minimum_dataset_rows",
       "pass": true,
-      "detail": "rows=97"
+      "detail": "rows=98"
     },
     {
       "check": "unique_event_ids",
       "pass": true,
-      "detail": "unique_ids=97"
+      "detail": "unique_ids=98"
     },
     {
       "check": "timestamps",
