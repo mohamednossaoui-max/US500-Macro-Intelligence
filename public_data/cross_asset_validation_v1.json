@@ -1,11 +1,11 @@
 {
   "asset_coverage": {
     "BITCOIN": 1.0,
-    "DXY": 0.8302,
+    "DXY": 0.8303,
     "GOLD": 0.8218,
     "NASDAQ": 0.8267,
     "SP500": 0.8267,
-    "US10Y": 0.8259,
+    "US10Y": 0.826,
     "VIX": 0.8271,
     "WTI": 0.8223
   },
@@ -20,24 +20,24 @@
     "WTI": "2000-08-23"
   },
   "asset_last_dates": {
-    "BITCOIN": "2026-12-01",
-    "DXY": "2026-12-01",
-    "GOLD": "2026-12-01",
-    "NASDAQ": "2026-11-30",
-    "SP500": "2026-11-30",
-    "US10Y": "2026-11-30",
-    "VIX": "2026-12-01",
-    "WTI": "2026-12-01"
+    "BITCOIN": "2026-12-02",
+    "DXY": "2026-12-02",
+    "GOLD": "2026-12-02",
+    "NASDAQ": "2026-12-01",
+    "SP500": "2026-12-01",
+    "US10Y": "2026-12-01",
+    "VIX": "2026-12-02",
+    "WTI": "2026-12-02"
   },
   "asset_observation_counts": {
-    "BITCOIN": 4459,
-    "DXY": 6798,
-    "GOLD": 6589,
-    "NASDAQ": 6768,
-    "SP500": 6768,
-    "US10Y": 6762,
-    "VIX": 6772,
-    "WTI": 6597
+    "BITCOIN": 4460,
+    "DXY": 6799,
+    "GOLD": 6590,
+    "NASDAQ": 6769,
+    "SP500": 6769,
+    "US10Y": 6763,
+    "VIX": 6773,
+    "WTI": 6598
   },
   "assets_available": [
     "SP500",
@@ -78,7 +78,7 @@
     "unified_decision_disabled": true
   },
   "columns": 46,
-  "date_end": "2026-12-01",
+  "date_end": "2026-12-02",
   "date_start": "2000-01-03",
   "methodology": {
     "asset_coverage_policy": "Coverage is measured within each asset's own first-to-last available observation window",
@@ -114,7 +114,7 @@
     "CORR_GOLD_US10Y_60D",
     "CORR_DXY_US10Y_60D"
   ],
-  "rows": 8188,
+  "rows": 8189,
   "validator": "Cross-Asset Intelligence v1",
   "version": "1.1",
   "warnings": []
