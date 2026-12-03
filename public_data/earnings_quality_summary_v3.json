@@ -1,18 +1,18 @@
 {
   "module": "Corporate Earnings Intelligence",
   "version": "3.1-hardening",
-  "generated_at": "2026-12-03T05:35:44.874130+00:00",
-  "rows": 598,
-  "ticker_count": 5,
-  "date_start": "1996-04-17",
+  "generated_at": "2026-12-03T08:54:54.098522+00:00",
+  "rows": 1213,
+  "ticker_count": 10,
+  "date_start": "1996-04-16",
   "date_end": "2026-11-19",
-  "pit_safe_event_rows": 598,
-  "reaction_rows": 598,
+  "pit_safe_event_rows": 1213,
+  "reaction_rows": 1213,
   "quality_gate_counts": {
-    "DEGRADED": 598
+    "DEGRADED": 1213
   },
   "decision_role_counts": {
-    "CONTEXTUAL": 598
+    "CONTEXTUAL": 1213
   },
   "decision_role": "CONTEXTUAL",
   "included_in_decision_state": false,
