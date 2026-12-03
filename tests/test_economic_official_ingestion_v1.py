@@ -496,12 +496,17 @@ def test_delayed_revision_cannot_enter_earlier_zscore_baseline():
     assert z2.loc[4]==z.loc[4]
 
 
-def test_claims_archive_accepts_holiday_shift_only_within_current_week():
-    from economic_official_sources_v1 import claims_archive_release_is_current_week
-    # Thanksgiving week 2026: the official report was published Wednesday Nov 25,
-    # not the normal Thursday Nov 26. Current-week archive date is accepted.
-    now = pd.Timestamp('2026-11-30T10:00:00-05:00')
-    assert claims_archive_release_is_current_week(pd.Timestamp('2026-11-25'), pd.Timestamp('2026-11-26'), now)
-    # Do not accept a stale prior-week archive or a future date.
-    assert not claims_archive_release_is_current_week(pd.Timestamp('2026-11-19'), pd.Timestamp('2026-11-26'), now)
-    assert not claims_archive_release_is_current_week(pd.Timestamp('2026-12-02'), pd.Timestamp('2026-11-26'), now)
+def test_claims_schedule_recognizes_previous_week_thanksgiving_shift_before_current_release():
+    from economic_official_sources_v1 import claims_scheduled_release
+    # Dec 3, 2026 at 02:29 ET: this week's Thursday release is not due yet;
+    # the latest scheduled release was shifted from Thu Nov 26 to Wed Nov 25.
+    now = pd.Timestamp('2026-12-03T02:29:00-05:00')
+    scheduled = claims_scheduled_release(now, ['November 25, 2026'])
+    assert scheduled.strftime('%Y-%m-%d') == '2026-11-25'
+
+
+def test_claims_schedule_keeps_regular_thursday_when_no_matching_exception():
+    from economic_official_sources_v1 import claims_scheduled_release
+    now = pd.Timestamp('2026-12-03T10:00:00-05:00')
+    scheduled = claims_scheduled_release(now, ['November 25, 2026'])
+    assert scheduled.strftime('%Y-%m-%d') == '2026-12-03'

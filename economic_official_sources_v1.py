@@ -528,23 +528,34 @@ def collect_bea(client,indicator):
     return [observation(indicator,period,value,rd,rt,url)]
 
 
-def claims_archive_release_is_current_week(date, scheduled, now):
-    """Accept holiday-shifted release only within scheduled week and 7-day freshness."""
-    date = pd.Timestamp(date)
-    scheduled = pd.Timestamp(scheduled)
-    date = date.tz_localize('America/New_York') if date.tzinfo is None else date.tz_convert('America/New_York')
-    scheduled = scheduled.tz_localize('America/New_York') if scheduled.tzinfo is None else scheduled.tz_convert('America/New_York')
-    date = date.normalize()
+def claims_scheduled_release(now, exception_dates):
+    """Return the latest scheduled DOL release, accounting for a holiday shift.
+
+    DOL's archive can still show the prior week's Wednesday holiday release
+    after the calendar has moved into the following week. Match exceptions to
+    the week of the latest Thursday schedule, not only to the current week.
+    """
     now = pd.Timestamp(now)
     if now.tzinfo is None:
         now = now.tz_localize('America/New_York')
     else:
         now = now.tz_convert('America/New_York')
-    today = now.normalize()
-    scheduled = scheduled.normalize()
-    scheduled_week_start = scheduled - pd.DateOffset(days=scheduled.weekday())
-    scheduled_week_end = scheduled_week_start + pd.DateOffset(days=6)
-    return bool(scheduled_week_start <= date <= scheduled_week_end and date <= today and (today-date).days <= 7)
+    regular = now.normalize() - pd.DateOffset(days=(now.weekday() - 3) % 7)
+    if regular + pd.Timedelta(hours=8, minutes=30) > now:
+        regular -= pd.DateOffset(days=7)
+    scheduled = regular
+    week_start = regular - pd.DateOffset(days=regular.weekday())
+    for raw in exception_dates:
+        exception = pd.Timestamp(raw)
+        if exception.tzinfo is None:
+            exception = exception.tz_localize('America/New_York')
+        else:
+            exception = exception.tz_convert('America/New_York')
+        exception_week = exception - pd.DateOffset(days=exception.weekday())
+        if exception_week.normalize() == week_start.normalize():
+            scheduled = exception
+            break
+    return scheduled
 
 
 def collect_claims(client):
@@ -559,22 +570,15 @@ def collect_claims(client):
         if 'published each week on Thursday' not in index.get_text(' ', strip=True):
             raise MetadataError('DOL official publication schedule unverified')
         now = pd.Timestamp.now(tz='America/New_York')
-        regular = now.normalize()-pd.DateOffset(days=(now.weekday()-3)%7)
-        if regular+pd.Timedelta(hours=8,minutes=30)>now:
-            regular -= pd.DateOffset(days=7)
-        scheduled = regular
+        exception_dates = []
         for tr in index.find_all('tr'):
             cells = tr.find_all('td')
             if len(cells) < 2:
                 continue
             match = re.search(DATE, cells[0].get_text(' ',strip=True))
             if match:
-                exception = pd.Timestamp(' '.join(match.groups())).tz_localize('America/New_York')
-                # A holiday substitution belongs to the same Monday-Sunday week.
-                week_start = exception-pd.DateOffset(days=exception.weekday())
-                thursday = week_start+pd.DateOffset(days=3)
-                if week_start <= now < week_start+pd.DateOffset(days=7):
-                    scheduled = exception if exception+pd.Timedelta(hours=8,minutes=30)<=now else thursday-pd.DateOffset(days=7)
+                exception_dates.append(' '.join(match.groups()))
+        scheduled = claims_scheduled_release(now, exception_dates)
         candidates = []
         for year in {scheduled.year, now.year}:
             archive_url = 'https://oui.doleta.gov/unemploy/archive.asp'
@@ -592,14 +596,7 @@ def collect_claims(client):
         if not candidates:
             raise MetadataError('DOL official archive has no published release')
         date,url = max(candidates)
-        # Holiday-adjusted release safeguard: DOL may publish the weekly report
-        # on a non-Thursday (e.g., Wednesday before Thanksgiving). The official
-        # archive's dated PDF is acceptable only if its release date falls in the
-        # current ET calendar week and is not in the future. The PDF embargo
-        # timestamp is cross-checked below against the archive date; this avoids
-        # treating a stale prior-week archive as current.
-        holiday_adjusted_current_week = claims_archive_release_is_current_week(date, scheduled, now)
-        if date != scheduled and not holiday_adjusted_current_week:
+        if date != scheduled:
             raise MetadataError('DOL archive is older than latest official scheduled release')
         pdf = client.get(url).content
         alternate = {'source_alternate_reason':failure,'source_discovery_url':index_url,'archive_release_date':date.strftime('%Y-%m-%d')}
