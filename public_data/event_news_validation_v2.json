@@ -3,13 +3,13 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-02T08:34:15.965970+00:00",
-  "rows": 98,
+  "generated_at": "2026-12-03T05:01:20.066775+00:00",
+  "rows": 99,
   "source_counts": {
-    "OFFICIAL_RSS": 98
+    "OFFICIAL_RSS": 99
   },
   "topic_counts": {
-    "growth": 65,
+    "growth": 66,
     "fed": 30,
     "labor": 2,
     "inflation": 1
@@ -338,6 +338,15 @@
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261008a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
+        "title": "GDP by County and Personal Income by County, 2025",
+        "description": "<p>Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS.</p><p>Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from a 49.5 percent increase in Cochran County, TX, to a 16.9 percent decline in Haskell County, KS.</p>",
+        "published_at": "2026-12-02T13:30:00+00:00",
+        "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+        "topic": "growth",
+        "source": "BEA",
         "source_type": "OFFICIAL_RSS"
       },
       {
@@ -966,7 +975,7 @@
       },
       "bea_news": {
         "ok": true,
-        "rows": 50,
+        "rows": 51,
         "error": null
       },
       "census_economic_indicators": {
@@ -991,12 +1000,12 @@
     {
       "check": "minimum_dataset_rows",
       "pass": true,
-      "detail": "rows=98"
+      "detail": "rows=99"
     },
     {
       "check": "unique_event_ids",
       "pass": true,
-      "detail": "unique_ids=98"
+      "detail": "unique_ids=99"
     },
     {
       "check": "timestamps",
