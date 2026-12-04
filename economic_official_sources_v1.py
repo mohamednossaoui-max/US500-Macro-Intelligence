@@ -781,18 +781,28 @@ def collect_ism_distributed_release(client, indicator, direct_failure):
     if pd.isna(stamp) or stamp.tzinfo is None:
         raise MetadataError('ISM distributed published timestamp unavailable')
     stamp = stamp.tz_convert('America/New_York')
-    released,calendar_url = ism_latest_release(client,kind)
-    expected = released.tz_localize('America/New_York')+pd.Timedelta(hours=10)
-    if stamp!=expected or latest!=pd.Period(released,freq='M')-1:
-        raise MetadataError('ISM distributed release differs from latest official dated calendar')
+    # The issuer-verified NewsArticle publication timestamp is itself direct
+    # publication evidence. Do not make this fallback depend on the same ISM
+    # calendar page that may have failed in the primary adapter. The release
+    # must be at the established 10:00 ET publication time, must not be future
+    # dated, and must follow the report's reference month.
+    now = pd.Timestamp.now(tz='America/New_York')
+    if stamp > now:
+        raise MetadataError('ISM distributed publication timestamp is in the future')
+    if stamp.strftime('%H:%M') != '10:00':
+        raise MetadataError('ISM distributed publication time is not the verified 10:00 ET release time')
+    if latest != pd.Period(stamp, freq='M') - 1:
+        raise MetadataError('ISM distributed publication month/reference period mismatch')
     body = flat(str(article))
     actual = re.search(r'The '+sector+r' PMI[^\d]{0,25}registered\s+(\d+(?:\.\d+)?)\s+percent',body,re.I)
     if not actual or float(actual.group(1))!=float(value.group(1)):
         raise MetadataError('ISM distributed headline/body value mismatch')
     return [observation(indicator,latest.strftime('%B %Y'),float(value.group(1)),stamp.strftime('%Y-%m-%d'),'10:00 ET',url,
         source='ISM-issued press release distributed via PR Newswire',source_distribution='PR Newswire',
-        source_discovery_url=profile,metadata_source_url=calendar_url,source_alternate_reason=direct_failure,
-        release_time_verification='VERIFIED')]
+        source_discovery_url=profile,metadata_source_url=url,
+        metadata_provider='PR_NEWSWIRE_ISM_ISSUER',
+        metadata_verification='ISM_ISSUER_VERIFIED_DISTRIBUTED_PUBLICATION_TIMESTAMP',
+        source_alternate_reason=direct_failure,release_time_verification='VERIFIED')]
 
 
 def collect(client,indicator):

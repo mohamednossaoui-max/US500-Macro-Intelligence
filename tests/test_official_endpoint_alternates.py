@@ -13,7 +13,7 @@ def forbidden(url):
 
 
 class Response:
-    def __init__(self,text='',payload=None):self.content=text.encode();self.payload=payload
+    def __init__(self,text='',payload=None):self.text=text;self.content=text.encode();self.payload=payload
     def json(self):return self.payload
 
 
@@ -152,3 +152,71 @@ def test_bls_pdf_when_both_feed_and_html_blocked(group,title,label,monkeypatch):
     result=sources.bls_release_context(Client(),group)
     assert result[0]==reference and result[1]==rd.strftime('%Y-%m-%d')
     assert result[3].endswith('.pdf') and result[4]['metadata_alternate_reason'].count('status=403')==2
+
+
+def _ism_prnewswire_fixture(publication='2026-12-03T10:00:00-05:00', period='November 2026'):
+    import json
+    profile='https://www.prnewswire.com/news/institute-for-supply-management/'
+    article_url='https://www.prnewswire.com/news-releases/services-pmi-at-52-1-percent-for-november-2026-302000000.html'
+    title=f'Services PMI at 52.1%; {period} ISM Services PMI'
+    schema={'@type':'NewsArticle','mainEntityOfPage':{'@id':article_url},
+            'headline':title,'datePublished':publication}
+    article=(f'<h1>{title}</h1><h2>News provided by</h2>'
+             f'<a href="{profile}">Institute for Supply Management</a>'
+             '<p>The Services PMI registered 52.1 percent in November.</p>'
+             f'<script type="application/ld+json">{json.dumps(schema)}</script>')
+    listing=(f'<h1>News from Institute for Supply Management</h1>'
+             f'<a href="{article_url}">November 2026 ISM Services PMI</a>')
+    return profile,article_url,listing,article
+
+
+def test_ism_distributor_issuer_timestamp_is_independent_calendar_fallback():
+    from economic_official_sources_v1 import collect_ism_distributed_release
+    profile,article_url,listing,article=_ism_prnewswire_fixture()
+    class Client:
+        def get(self,url):
+            if url==profile:return Response(listing)
+            if url==article_url:return Response(article)
+            raise AssertionError('Fallback must not depend on the unavailable ISM calendar')
+    rows=collect_ism_distributed_release(Client(),'ISM_SERVICES_PMI','official ISM calendar unavailable')
+    row=rows[0]
+    assert row['actual']==52.1
+    assert row['reference_period']=='November 2026'
+    assert row['release_date']=='2026-12-03'
+    assert row['release_time']=='10:00 ET'
+    assert row['metadata_provider']=='PR_NEWSWIRE_ISM_ISSUER'
+    assert row['metadata_verification']=='ISM_ISSUER_VERIFIED_DISTRIBUTED_PUBLICATION_TIMESTAMP'
+    assert row['metadata_source_url']==article_url
+
+
+def test_ism_distributor_rejects_wrong_publication_time():
+    from economic_official_sources_v1 import collect_ism_distributed_release,MetadataError
+    profile,article_url,listing,article=_ism_prnewswire_fixture(publication='2026-12-03T09:00:00-05:00')
+    class Client:
+        def get(self,url):return Response(listing if url==profile else article)
+    with pytest.raises(MetadataError,match='10:00 ET'):
+        collect_ism_distributed_release(Client(),'ISM_SERVICES_PMI','calendar unavailable')
+
+
+def test_ism_distributor_rejects_publication_reference_month_mismatch():
+    from economic_official_sources_v1 import collect_ism_distributed_release,MetadataError
+    profile,article_url,listing,article=_ism_prnewswire_fixture(period='October 2026')
+    class Client:
+        def get(self,url):return Response(listing if url==profile else article)
+    with pytest.raises(MetadataError,match='headline/reference period mismatch'):
+        collect_ism_distributed_release(Client(),'ISM_SERVICES_PMI','calendar unavailable')
+
+
+def test_ism_collect_uses_issuer_verified_distributor_when_direct_and_calendar_fail():
+    import economic_official_sources_v1 as sources
+    profile,article_url,listing,article=_ism_prnewswire_fixture()
+    class Client:
+        def get(self,url,**kwargs):
+            if 'ismworld.org' in url:
+                raise forbidden(url)
+            if url==profile:return Response(listing)
+            if url==article_url:return Response(article)
+            raise AssertionError(url)
+    rows=sources.collect(Client(),'ISM_SERVICES_PMI')
+    assert rows[-1]['verification_status']=='VERIFIED'
+    assert rows[-1]['metadata_provider']=='PR_NEWSWIRE_ISM_ISSUER'
