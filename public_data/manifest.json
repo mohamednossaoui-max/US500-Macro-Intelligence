@@ -334,7 +334,7 @@
     },
     "pipeline_attempt_v1.json": {
       "bytes": 370,
-      "sha256": "2315916560e106f18f0352492194d8faab2cabdd0410b8f287608e4a8bdc9e59"
+      "sha256": "9ed987679b88ba9f1920fa9de6de6b1882ff79fb7f9931bce893d54dafaef2fc"
     },
     "remaining_layers_quality_v1.csv": {
       "bytes": 1546,
@@ -433,8 +433,8 @@
       "sha256": "690fe1a93552cd58438650807c8015a0b6ff278e39db99a3efd0fa8addb74ed7"
     }
   },
-  "generation_id": "3ca418482e8464954416a234c87a6da00e229ed31c1be7efda2ba0d5cc75094c",
-  "operational_update_run_id": "47431124902",
+  "generation_id": "b98628400152740b9b27426affc3817afd3e68e5b2b00c8950c7737a7b176165",
+  "operational_update_run_id": "47529694441",
   "publisher": "US500 Macro Intelligence",
   "publisher_version": "V3",
   "research_only": true,
