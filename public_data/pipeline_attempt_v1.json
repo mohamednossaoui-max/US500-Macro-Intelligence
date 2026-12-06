@@ -1,8 +1,8 @@
 {
   "status": "FAILED",
-  "attempted_at": "2026-12-05T14:18:59.499774+00:00",
-  "run_id": "47529694441",
-  "run_url": "https://github.com/mohamednossaoui-max/US500-Macro-Intelligence/actions/runs/47529694441",
+  "attempted_at": "2026-12-06T14:23:01.119862+00:00",
+  "run_id": "47660380243",
+  "run_url": "https://github.com/mohamednossaoui-max/US500-Macro-Intelligence/actions/runs/47660380243",
   "data_source_run_id": "47067796957",
   "message": "Last verified research data retained; inspect workflow diagnostics.",
   "research_scores_changed": false
