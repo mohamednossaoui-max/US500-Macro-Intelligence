@@ -322,16 +322,22 @@ def collect_bls(client, indicator):
     # Value available even if metadata endpoint is blocked; never invent dates.
     try:
         period,rd,rt,url,metadata_extra = bls_release_context(client,group)
-    except (MetadataError, ET.ParseError) as exc:
+    except (MetadataError, ET.ParseError, requests.RequestException) as exc:
+        # BLS website/feed endpoints can return HTTP 403 to hosted CI runners
+        # while the official BLS API remains available. Treat every transport
+        # failure in the release-context path as a reason to attempt the
+        # independently verified FRED/ALFRED corroboration path. Do not infer
+        # release dates from the BLS API observation month.
         from economic_bls_fred_metadata_v1 import corroborate
-        failure = str(exc)
+        failure = http_error_diagnostic(exc) if isinstance(exc, requests.HTTPError) else str(exc)
         try:
             period,rd,rt,url,metadata_extra = corroborate(client,indicator,records[0]['data'],failure)
         except requests.HTTPError as alternate:
             failure += '; FRED alternate: ' + http_error_diagnostic(alternate)
             return [observation(indicator,values[-1][0],values[-1][1],None,None,MAPPINGS[indicator]['url'],verification_status='METADATA_UNVERIFIED',reason=failure)]
-        except (MetadataError, ValueError, KeyError, TypeError, requests.RequestException) as alternate:
-            failure += '; FRED alternate: ' + (str(alternate) if isinstance(alternate,MetadataError) else type(alternate).__name__)
+        except (MetadataError, ValueError, KeyError, TypeError, requests.RequestException, RuntimeError) as alternate:
+            alternate_reason = http_error_diagnostic(alternate) if isinstance(alternate, requests.HTTPError) else str(alternate)
+            failure += '; FRED alternate: ' + alternate_reason[:300]
             return [observation(indicator,values[-1][0],values[-1][1],None,None,MAPPINGS[indicator]['url'],verification_status='METADATA_UNVERIFIED',reason=failure)]
     if period != values[-1][0]:
         raise MetadataError('BLS API latest period differs from official release feed (publication lag)')
