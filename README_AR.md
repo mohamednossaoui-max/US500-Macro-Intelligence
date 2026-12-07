@@ -1,35 +1,51 @@
-# BLS 403 -> FRED/ALFRED fallback fix (v1)
+# إصلاح BLS / FRED-ALFRED — v2
+
+## سبب الفشل الذي أثبته ملف التدقيق
+
+في `audit.json` بتاريخ 2026-12-07:
+- واجهات BLS الخاصة بـ Employment Situation أعادت HTTP 403.
+- مفتاح `FRED_API_KEY` موجود في بيئة التشغيل.
+- مسار FRED البديل وصل إلى تقويم الإصدارات، لكنه رفض التحقق بسبب:
+  `FRED release calendar lacks current/future coverage`.
+- تقويم FRED قد لا يحتوي على موعد إصدار مستقبلي، حتى عندما يكون الإصدار الماضي قد نُشر ويمكن إثباته.
+
+## ما الذي تغير؟
+
+1. لم يعد وجود تاريخ إصدار مستقبلي شرطاً لقبول إصدار سابق.
+2. يبقى تاريخ الإصدار مرفوضاً ما لم يطابق أحدث ALFRED vintage.
+3. يستمر فحص مصدر الإصدار (BLS)، وبيانات السلسلة، وآخر فترة، وكامل نافذة الملاحظات بما فيها القيم التاريخية/المراجعات.
+4. تمت معالجة اختلاف الوحدات في NFP: سلسلة FRED `PAYEMS` بوحدة آلاف الأشخاص، بينما BLS `CES0000000001` بوحدة الأشخاص. تتم المقارنة بعد تحويل قيمة FRED إلى وحدة BLS (×1000).
+5. لا يتم اختراع تاريخ إصدار أو تجاوز التحقق. إذا لم يتطابق ALFRED أو قيم BLS/FRED، يبقى المؤشر `METADATA_UNVERIFIED` ويُمنع الدمج.
 
 ## الملفات
-- `economic_official_sources_v1.py` — استبدل الملف الموجود في جذر المشروع.
-- `test_economic_official_ingestion_v1.py` — انسخه إلى `tests/` باسم `test_economic_official_ingestion_v1.py`.
 
-## سبب الإصلاح
-في النسخة المرفقة، `collect_bls()` كان ينتقل إلى FRED/ALFRED عند `MetadataError` أو `ET.ParseError` فقط. أضفنا التعامل الصريح مع أخطاء النقل `requests.RequestException` أيضاً. هذا يضمن أن HTTP 403 في مسار بيانات الإصدار لا يمنع محاولة التحقق المستقلة عبر FRED/ALFRED.
+استبدل في جذر المستودع:
+- `economic_bls_fred_metadata_v1.py`
 
-## ضمانات السلامة
-- لا نستخدم شهر ملاحظة BLS كتاريخ إصدار بديل.
-- لا نخمن تاريخ الإصدار أو وقت النشر.
-- لا نقبل بيانات BLS إلا إذا نجح تحقق FRED/ALFRED من تعريف السلسلة، مصدر الإصدار، تاريخ الإصدار، vintage، وتطابق القيم التاريخية.
-- إذا فشل FRED أو لم يوجد `FRED_API_KEY` تبقى الملاحظة `METADATA_UNVERIFIED` مع تسجيل سبب فشل FRED؛ لا يتم تمريرها إلى merge.
+واستبدل:
+- `tests/test_economic_official_ingestion_v1.py`
 
-## خطوات التطبيق
-1. استبدل `economic_official_sources_v1.py` في جذر المستودع.
-2. استبدل `tests/test_economic_official_ingestion_v1.py` داخل `tests/`.
-3. تأكد من وجود GitHub Secret باسم `FRED_API_KEY` (لا تضع المفتاح في الكود ولا ترسله في المحادثة).
-4. نفّذ الاختبارات:
+لا تستبدل بقية ملفات المشروع.
+
+## الاختبار المحلي
 
 ```bash
-python -m py_compile economic_official_sources_v1.py economic_bls_fred_metadata_v1.py economic_official_ingestion_v1.py
+python -m py_compile economic_bls_fred_metadata_v1.py economic_official_sources_v1.py economic_official_ingestion_v1.py
 python -m pytest -q tests/test_economic_official_ingestion_v1.py
 ```
 
-5. شغّل أولاً `python economic_official_ingestion_v1.py --mode audit` ثم راجع `economic_official_staging/audit.json` و`comparison.csv`.
-6. لا تشغّل `--mode merge` إلا إذا أصبحت مؤشرات BLS الثلاثة `CURRENT` أو `NEW_RELEASE` أو `REVISION` مع `verification_status=VERIFIED`.
+النتيجة على نسخة المستودع التي أرسلتها:
+`54 passed, 5 warnings`
 
-## نتائج التحقق في بيئة الفحص
-- `py_compile`: PASS
-- `tests/test_economic_official_ingestion_v1.py`: 54 passed
-- ظهرت 5 تحذيرات FutureWarning غير مانعة.
+التحذيرات الخمسة FutureWarning موجودة في أجزاء أخرى ولا تؤثر على نجاح الاختبارات.
 
-لم يتم الاتصال الحي بـ BLS أو FRED أثناء الاختبار؛ اختبارا Regression يحاكيان HTTP 403 ويثبتان أن fallback يُستدعى، وأن فشل FRED يبقي البيانات غير موثقة.
+## خطوات GitHub
+
+1. ارفع الملفين أعلاه إلى الفرع `main`.
+2. تأكد أن GitHub Secret باسم `FRED_API_KEY` موجود (لا ترسل قيمته في المحادثة).
+3. شغّل workflow الخاص بالتدقيق أولاً أو شغّل:
+   `python economic_official_ingestion_v1.py --mode audit`
+4. راجع `audit.json` و`comparison.csv`. المطلوب أن تصبح مؤشرات BLS الثلاثة `VERIFIED`، مع تاريخ إصدار من FRED وALFRED يطابقان، لا تاريخاً تقديرياً.
+5. فقط إذا نجح التدقيق لجميع المؤشرات الـ14، شغّل `merge`.
+
+**مهم:** لم يتم إجراء اتصال حي بـ BLS أو FRED أثناء بناء هذا الإصلاح. الاختبارات تحاكي استجابات FRED/ALFRED؛ لذلك يجب أن يثبت تدقيق GitHub الحي نجاح التحقق قبل الدمج.

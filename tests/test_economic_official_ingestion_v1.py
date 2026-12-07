@@ -510,3 +510,112 @@ def test_claims_schedule_keeps_regular_thursday_when_no_matching_exception():
     now = pd.Timestamp('2026-12-03T10:00:00-05:00')
     scheduled = claims_scheduled_release(now, ['November 25, 2026'])
     assert scheduled.strftime('%Y-%m-%d') == '2026-12-03'
+
+
+def test_fred_alternate_accepts_verified_past_release_without_future_calendar_and_scales_nfp():
+    """A future schedule entry is not required when ALFRED and BLS agree."""
+    from economic_bls_fred_metadata_v1 import corroborate
+
+    release_date = '2026-12-04'
+    today = '2026-12-07'
+    bls_records = [
+        {'year': '2026', 'period': 'M11', 'value': '159209'},
+        {'year': '2026', 'period': 'M10', 'value': '159215'},
+    ]
+
+    def route(url, kwargs):
+        if url.endswith('/series'):
+            return Response(payload={'seriess': [{
+                'id': 'PAYEMS', 'title': 'All Employees, Total Nonfarm',
+                'units': 'Thousands of Persons', 'frequency': 'Monthly',
+                'seasonal_adjustment': 'Seasonally Adjusted',
+                'notes': 'BLS series CES0000000001',
+                'last_updated': '2026-12-04T08:31:00-05:00',
+                'observation_end': '2026-11-01',
+            }]})
+        if url.endswith('/series/release'):
+            return Response(payload={'releases': [{
+                'id': 10, 'name': 'Employment Situation',
+                'link': 'https://www.bls.gov/news.release/empsit.htm',
+            }]})
+        if url.endswith('/release/sources'):
+            return Response(payload={'sources': [{
+                'name': 'U.S. Bureau of Labor Statistics',
+                'link': 'https://www.bls.gov/',
+            }]})
+        if url.endswith('/release/dates'):
+            # Deliberately no future date: the schedule horizon is incomplete.
+            return Response(payload={'release_dates': [
+                {'release_id': 10, 'date': release_date},
+                {'release_id': 10, 'date': '2026-11-06'},
+            ]})
+        if url.endswith('/series/vintagedates'):
+            return Response(payload={'vintage_dates': [release_date]})
+        if url.endswith('/series/observations'):
+            return Response(payload={'count': 2, 'observations': [
+                {'date': '2026-11-01', 'value': '159.209'},
+                {'date': '2026-10-01', 'value': '159.215'},
+            ]})
+        raise AssertionError(f'Unexpected FRED endpoint: {url}')
+
+    class FREDClient:
+        def get(self, url, **kwargs):
+            return route(url, kwargs)
+
+    import os
+    old = os.environ.get('FRED_API_KEY')
+    os.environ['FRED_API_KEY'] = 'test-key'
+    try:
+        period, rd, rt, url, extra = corroborate(
+            FREDClient(), 'NFP', bls_records, 'BLS metadata endpoints returned 403',
+            now=pd.Timestamp(today + 'T17:00:00Z'),
+        )
+    finally:
+        if old is None:
+            os.environ.pop('FRED_API_KEY', None)
+        else:
+            os.environ['FRED_API_KEY'] = old
+
+    assert period == 'November 2026'
+    assert rd == release_date
+    assert extra['metadata_provider'] == 'FRED_ALFRED'
+    assert extra['fred_vintage_date'] == release_date
+
+
+def test_fred_alternate_still_rejects_release_date_without_matching_alfred_vintage(monkeypatch):
+    from economic_bls_fred_metadata_v1 import corroborate
+    import economic_bls_fred_metadata_v1 as fred_meta
+
+    # Keep this regression focused on the new invariant: ALFRED must independently
+    # match the latest past release date even when no future schedule is available.
+    class MismatchClient:
+        def get(self, url, **kwargs):
+            if url.endswith('/series'):
+                return Response(payload={'seriess': [{'id': 'UNRATE', 'title': 'Unemployment Rate',
+                    'units': 'Percent', 'frequency': 'Monthly', 'seasonal_adjustment': 'Seasonally Adjusted',
+                    'last_updated': '2026-12-04T08:31:00-05:00', 'observation_end': '2026-11-01',
+                    'notes': 'BLS series LNS14000000'}]})
+            if url.endswith('/series/release'):
+                return Response(payload={'releases': [{'id': 11, 'name': 'Employment Situation',
+                    'link': 'https://www.bls.gov/news.release/empsit.htm'}]})
+            if url.endswith('/release/sources'):
+                return Response(payload={'sources': [{'name': 'U.S. Bureau of Labor Statistics', 'link': 'https://www.bls.gov/'}]})
+            if url.endswith('/release/dates'):
+                return Response(payload={'release_dates': [{'release_id': 11, 'date': '2026-12-04'}]})
+            if url.endswith('/series/vintagedates'):
+                return Response(payload={'vintage_dates': ['2026-11-06']})
+            raise AssertionError(url)
+
+    import os
+    old = os.environ.get('FRED_API_KEY')
+    os.environ['FRED_API_KEY'] = 'test-key'
+    try:
+        with pytest.raises(MetadataError, match='latest vintage differs'):
+            corroborate(MismatchClient(), 'UNEMPLOYMENT_RATE',
+                [{'year': '2026', 'period': 'M11', 'value': '4.0'}], 'BLS 403',
+                now=pd.Timestamp('2026-12-07T17:00:00Z'))
+    finally:
+        if old is None:
+            os.environ.pop('FRED_API_KEY', None)
+        else:
+            os.environ['FRED_API_KEY'] = old

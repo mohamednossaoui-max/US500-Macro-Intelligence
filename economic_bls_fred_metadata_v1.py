@@ -93,12 +93,10 @@ def corroborate(client, indicator, bls_records, failure, now=None):
     if not due:
         raise MetadataError('FRED release calendar coverage has no past/current release date')
     rd = max(due)
-    # FRED may publish the current release date on release day before the next
-    # scheduled date is loaded. Accept that boundary only when ALFRED's latest
-    # vintage independently matches today's release; otherwise require future
-    # calendar coverage to avoid silently accepting a stale schedule.
-    if not any(d > today for d in days) and rd != today:
-        raise MetadataError('FRED release calendar lacks current/future coverage')
+    # Do not require a future scheduled date to verify an already-published
+    # release. FRED's release-date history can lag its schedule horizon. The
+    # selected release date is accepted only if ALFRED's latest vintage matches
+    # it below and the complete BLS observation window matches that vintage.
     vintages = fetch('series/vintagedates', series_id=sid, sort_order='desc', limit=1,
                      realtime_end=today).get('vintage_dates', [])
     schedule_extra = {}
@@ -138,8 +136,12 @@ def corroborate(client, indicator, bls_records, failure, now=None):
         seen[period] = row['value']
     if not seen or max(seen) != max(records) or meta[0].get('observation_end') != max(records)+'-01':
         raise MetadataError('BLS/FRED latest reference periods differ')
+    # PAYEMS is expressed in thousands of persons, while the underlying BLS
+    # CES0000000001 API series is expressed in persons. Normalize FRED back to
+    # BLS units before the full-window/revision-baseline comparison.
+    fred_to_bls_scale = Decimal('1000') if indicator == 'NFP' else Decimal('1')
     for period, value in records.items():
-        if period not in seen or seen[period] == '.' or Decimal(seen[period]) != value:
+        if period not in seen or seen[period] == '.' or Decimal(seen[period]) * fred_to_bls_scale != value:
             raise MetadataError('BLS/FRED raw values or revision baselines differ')
     return (pd.Period(max(records), freq='M').strftime('%B %Y'), rd, None,
             'https://fred.stlouisfed.org/series/'+sid,
