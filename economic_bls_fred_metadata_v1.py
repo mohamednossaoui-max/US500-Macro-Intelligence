@@ -90,9 +90,15 @@ def corroborate(client, indicator, bls_records, failure, now=None):
         raise MetadataError('FRED release-date identity mismatch')
     days = [pd.Timestamp(d['date']).strftime('%Y-%m-%d') for d in dates]
     due = [d for d in days if d <= today]
-    if not due or not any(d > today for d in days):
-        raise MetadataError('FRED release calendar lacks current/future coverage')
+    if not due:
+        raise MetadataError('FRED release calendar coverage has no past/current release date')
     rd = max(due)
+    # FRED may publish the current release date on release day before the next
+    # scheduled date is loaded. Accept that boundary only when ALFRED's latest
+    # vintage independently matches today's release; otherwise require future
+    # calendar coverage to avoid silently accepting a stale schedule.
+    if not any(d > today for d in days) and rd != today:
+        raise MetadataError('FRED release calendar lacks current/future coverage')
     vintages = fetch('series/vintagedates', series_id=sid, sort_order='desc', limit=1,
                      realtime_end=today).get('vintage_dates', [])
     schedule_extra = {}

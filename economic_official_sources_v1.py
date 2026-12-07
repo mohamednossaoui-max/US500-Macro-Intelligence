@@ -673,25 +673,99 @@ def collect_retail(client):
     return [observation('RETAIL_SALES',period,actual,rd,rt,base,metadata_source_url=url,publication_status='REVISED' if notice else 'ADVANCE',**details)]
 
 
-def ism_latest_release(client, kind):
-    calendar_url='https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/'
+def ism_latest_release(client, kind, now=None):
+    """Read the year-specific ISM release calendar and identify the latest due release.
+
+    ISM's calendar defaults to the next publication year. Supplying its documented
+    date selector keeps the page anchored to the current year. The parser supports
+    both the legacy HTML table and the current text/grid rendering.
+    """
+    base='https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/'
+    now=pd.Timestamp(now or pd.Timestamp.now(tz='America/New_York'))
+    if now.tzinfo is None:now=now.tz_localize('America/New_York')
+    else:now=now.tz_convert('America/New_York')
+    calendar_url=base+'?date='+now.strftime('%Y-%m-%d')
     cal=BeautifulSoup(client.get(calendar_url).text,'html.parser')
     dates=[]
     column=2 if kind=='services' else 1
+    # Legacy table layout.
     for tr in cal.find_all('tr'):
         cells=tr.find_all(['td','th'])
         if len(cells)<3:continue
         label=cells[0].get_text(' ',strip=True)
         cm=re.fullmatch(MONTH+r'\s+(\d{4})',label,re.I)
-        day=re.match(r'^(\d{1,2})',cells[column].get_text(' ',strip=True))
+        day=re.search(r'\b(\d{1,2})\b',cells[column].get_text(' ',strip=True))
         if cm and day:
             dates.append(pd.Timestamp(f'{cm.group(1)} {day.group(1)} {cm.group(2)}'))
-    now=pd.Timestamp.now(tz='America/New_York')
+    # Current ISM calendar is also rendered as a grid/text block rather than
+    # semantic <tr> rows on some responses. Parse the two day cells after each
+    # Month YYYY label; do not infer a date from a generic weekday rule.
+    if not dates:
+        text=flat(str(cal))
+        labels=list(re.finditer(MONTH+r'\s+(\d{4})',text,re.I))
+        for idx,match in enumerate(labels):
+            segment=text[match.end():labels[idx+1].start() if idx+1<len(labels) else len(text)]
+            # Current grid may render full dates ("Thursday, Dec. 3") or
+            # compact cells ("1 3"). Both values are explicitly in ISM's page.
+            full=re.findall(r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*,?\s*[A-Za-z]{3}\.?\s+(\d{1,2})',segment,re.I)
+            if len(full)>=2:
+                day=int(full[0] if kind!='services' else full[1])
+            else:
+                numbers=re.findall(r'(?<![A-Za-z])\b(\d{1,2})\b',segment)
+                if len(numbers)<2:continue
+                day=int(numbers[0] if kind!='services' else numbers[1])
+            year=int(match.group(2));month=pd.Timestamp(match.group(1)+' 1 '+str(year)).month
+            try:dates.append(pd.Timestamp(year=year,month=month,day=day))
+            except ValueError:continue
     due=[d for d in dates if d.tz_localize('America/New_York')+pd.Timedelta(hours=10)<=now]
     if not due:
-        raise MetadataError('ISM explicit release calendar unavailable')
+        raise MetadataError('ISM explicit release calendar unavailable for current year')
     released=max(due)
-    return released, calendar_url
+    return released,calendar_url
+
+
+def collect_ism_official_month_page(client, indicator, direct_failure):
+    """Fallback to ISM's public, month-specific report page after current-link failure.
+
+    The official calendar establishes the release date; the report page must
+    independently establish the exact sector, reference month and headline value.
+    """
+    sectors={'ISM_MANUFACTURING_PMI':('Manufacturing','pmi'),
+             'ISM_SERVICES_PMI':('Services','services')}
+    if indicator not in sectors:raise MetadataError('Unsupported ISM indicator')
+    sector,kind=sectors[indicator]
+    released,calendar_url=ism_latest_release(client,kind)
+    expected_period=pd.Period(released,freq='M')-1
+    slug=expected_period.strftime('%B').lower()
+    url=('https://www.ismworld.org/supply-management-news-and-reports/reports/'
+         f'ism-pmi-reports/{kind}/{slug}/')
+    response=client.get(url)
+    report=BeautifulSoup(response.text,'html.parser')
+    for tag in report.find_all(['head','title','script','style']):tag.decompose()
+    headings=[h.get_text(' ',strip=True) for h in report.find_all('h1')]
+    heading_text=' '.join(headings)
+    expected_month=expected_period.strftime('%B')
+    expected_title=rf'{expected_month}\s+{expected_period.year}\s+ISM.*?{sector}\s+PMI'
+    if not re.search(expected_title,heading_text,re.I):
+        raise MetadataError('ISM official month page title/reference period mismatch')
+    body=flat(str(report))
+    value_matches=re.findall(r'The '+sector+r' PMI[^.]{0,80}?registered\s+(\d+(?:\.\d+)?)\s+percent',body,re.I)
+    if not value_matches:
+        # The headline is also an official source field on current page templates.
+        value_matches=re.findall(r'\b'+sector+r' PMI[^\d]{0,30}?at\s+(\d+(?:\.\d+)?)\s*%',heading_text,re.I)
+    if not value_matches or len(set(value_matches))!=1:
+        raise MetadataError('ISM official month page headline value unavailable or ambiguous')
+    now=pd.Timestamp.now(tz='America/New_York')
+    release_at=released.tz_localize('America/New_York')+pd.Timedelta(hours=10)
+    if release_at>now:
+        raise MetadataError('ISM official calendar release time is still in the future')
+    return [observation(indicator,expected_period.strftime('%B %Y'),float(value_matches[0]),
+        released.strftime('%Y-%m-%d'),'10:00 ET',url,
+        source='Official ISM month-specific report page',
+        metadata_provider='ISM_OFFICIAL_REPORT_AND_RELEASE_CALENDAR',
+        metadata_verification='ISM_OFFICIAL_REPORT_PERIOD_VALUE_AND_CALENDAR_DATE',
+        metadata_source_url=calendar_url,source_discovery_url=calendar_url,
+        source_alternate_reason=direct_failure,release_time_verification='VERIFIED')]
 
 
 def collect_ism(client,indicator):
@@ -781,17 +855,16 @@ def collect_ism_distributed_release(client, indicator, direct_failure):
     if pd.isna(stamp) or stamp.tzinfo is None:
         raise MetadataError('ISM distributed published timestamp unavailable')
     stamp = stamp.tz_convert('America/New_York')
-    # The issuer-verified NewsArticle publication timestamp is itself direct
-    # publication evidence. Do not make this fallback depend on the same ISM
-    # calendar page that may have failed in the primary adapter. The release
-    # must be at the established 10:00 ET publication time, must not be future
-    # dated, and must follow the report's reference month.
-    now = pd.Timestamp.now(tz='America/New_York')
-    if stamp > now:
+    # The issuer-verified NewsArticle publication timestamp is direct
+    # publication evidence. Keep this emergency fallback independent of the
+    # ISM calendar endpoint, but require the established 10:00 ET publication
+    # time, a non-future timestamp and the immediately preceding report month.
+    now=pd.Timestamp.now(tz='America/New_York')
+    if stamp>now:
         raise MetadataError('ISM distributed publication timestamp is in the future')
-    if stamp.strftime('%H:%M') != '10:00':
+    if stamp.strftime('%H:%M')!='10:00':
         raise MetadataError('ISM distributed publication time is not the verified 10:00 ET release time')
-    if latest != pd.Period(stamp, freq='M') - 1:
+    if latest!=pd.Period(stamp,freq='M')-1:
         raise MetadataError('ISM distributed publication month/reference period mismatch')
     body = flat(str(article))
     actual = re.search(r'The '+sector+r' PMI[^\d]{0,25}registered\s+(\d+(?:\.\d+)?)\s+percent',body,re.I)
@@ -818,8 +891,12 @@ def collect(client,indicator):
             raise
         reason=http_error_diagnostic(exc) if isinstance(exc,requests.HTTPError) else (type(exc).__name__+': '+str(exc) if isinstance(exc,requests.RequestException) else str(exc))
         try:
-            return collect_ism_distributed_release(client,indicator,reason)
-        except (requests.RequestException,RuntimeError,MetadataError) as fallback:
-            # Keep both causes: the primary failure used to be hidden by the fallback's.
-            second=http_error_diagnostic(fallback) if isinstance(fallback,requests.HTTPError) else str(fallback)
-            raise RuntimeError('ISM direct source failed: '+reason[:240]+' | ISM distributor failed: '+second[:240]) from fallback
+            return collect_ism_official_month_page(client,indicator,reason)
+        except (requests.RequestException,RuntimeError,MetadataError) as official_fallback:
+            official_reason=http_error_diagnostic(official_fallback) if isinstance(official_fallback,requests.HTTPError) else str(official_fallback)
+            try:
+                return collect_ism_distributed_release(client,indicator,reason+' | official month page: '+official_reason[:180])
+            except (requests.RequestException,RuntimeError,MetadataError) as fallback:
+                # Keep all source causes; never downgrade to an inferred value/date.
+                second=http_error_diagnostic(fallback) if isinstance(fallback,requests.HTTPError) else str(fallback)
+                raise RuntimeError('ISM direct source failed: '+reason[:180]+' | ISM official month-page fallback failed: '+official_reason[:180]+' | ISM distributor failed: '+second[:180]) from fallback

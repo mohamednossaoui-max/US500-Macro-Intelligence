@@ -53,7 +53,7 @@ def test_false_current_rejected(case,match,monkeypatch):
  if case=='value':p['series/observations']['observations'][0]['value']='111'
  if case=='baseline':p['series/observations']['observations'][1]['value']='101'
  if case=='period':p['series']['seriess'][0]['observation_end']='2024-01-01'
- if case=='coverage':p['release/dates']['release_dates']=p['release/dates']['release_dates'][1:]
+ if case=='coverage':p['release/dates']['release_dates']=[]
  if case=='duplicate':p['series/observations']['observations'][1]['date']='2024-02-01'
  if case=='truncated':p['series/observations']['count']=3
  if case=='code':p['series']['seriess'][0]['notes']='Other'
@@ -161,3 +161,15 @@ def test_intraday_ambiguity_never_passes(case,monkeypatch):
  if case=='older_vintage':p['series/vintagedates']['vintage_dates']=['2026-08-12']
  if case=='newer_bls_period':r[0]['period']='M09'
  with pytest.raises(s.MetadataError):corroborate(c,'CPI',r,'403',now=pd.Timestamp('2026-10-14T08:52:11Z'))
+
+
+def test_latest_release_today_does_not_require_a_future_calendar_row(monkeypatch):
+    """A published release plus matching ALFRED vintage is sufficient on the final scheduled date."""
+    monkeypatch.setenv('FRED_API_KEY','TEST_ONLY_KEY')
+    c,r,p=fixture('NFP')
+    p['release/dates']['release_dates']=[dict(release_id=99,date='2024-03-08')]
+    p['series/vintagedates']['vintage_dates']=['2024-03-08']
+    p['series']['seriess'][0]['last_updated']='2024-03-08 09:00:00-05:00'
+    out=corroborate(c,'NFP',r,'BLS HTTP403',now=pd.Timestamp('2024-03-08T12:00:00',tz='America/New_York'))
+    assert out[1]=='2024-03-08'
+    assert out[4]['fred_vintage_date']=='2024-03-08'

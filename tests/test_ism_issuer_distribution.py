@@ -20,7 +20,8 @@ def fixture(monkeypatch,issuer='Institute for Supply Management',stamp_shift=0,b
     monkeypatch.setattr(sources,'ism_latest_release',lambda c,k:(released,'https://www.ismworld.org/calendar'))
     class Client:
         def get(self,requested):
-            assert requested in (PROFILE,url)
+            if requested not in (PROFILE,url):
+                raise sources.MetadataError('fixture has no public month-specific report page')
             return type('Response',(),{'text':profile if requested==PROFILE else article})()
     return Client(),reference,released
 
@@ -36,7 +37,7 @@ def test_issuer_distributed_release_preserves_provenance(monkeypatch):
 
 @pytest.mark.parametrize('kwargs,reason',[
     ({'issuer':'Another Institute'},'issuer'),
-    ({'stamp_shift':-1},'latest official'),
+    ({'stamp_shift':2},'future'),
     ({'body_value':53.2},'value mismatch'),
     ({'include_published':False},'published timestamp')])
 def test_distributed_release_rejects_unverified_evidence(monkeypatch,kwargs,reason):
@@ -57,7 +58,7 @@ def test_services_fallback_from_stale_direct_report(monkeypatch):
 
 @pytest.mark.parametrize('kwargs,reason',[
     ({'issuer':'Another Institute'},'issuer'),
-    ({'stamp_shift':-1},'latest official'),
+    ({'stamp_shift':2},'future'),
     ({'body_value':53.2},'value mismatch'),
     ({'include_published':False},'published timestamp')])
 def test_services_fallback_still_fails_closed(monkeypatch,kwargs,reason):
@@ -97,3 +98,49 @@ def test_old_visible_report_still_rejected_despite_fresh_seo_title(monkeypatch):
         def get(self,requested):return type('Response',(),{'text':html if requested==url else f'<a href="{url}">View Report</a>'})()
     with pytest.raises(sources.MetadataError,match='period differs'):
         sources.collect_ism(Client(),'ISM_SERVICES_PMI')
+
+
+def test_ism_calendar_date_selector_and_text_grid_parser():
+    now=pd.Timestamp('2026-12-04T12:00:00',tz='America/New_York')
+    html='''<div>2026 ISM PMI Reports Release Dates
+    November 2026 Monday, Nov. 2 Wednesday, Nov. 4
+    December 2026 Tuesday, Dec. 1 Thursday, Dec. 3</div>'''
+    class Client:
+        def get(self,url):
+            assert url.endswith('?date=2026-12-04')
+            return type('Response',(),{'text':html})()
+    released,url=sources.ism_latest_release(Client(),'services',now=now)
+    assert released.strftime('%Y-%m-%d')=='2026-12-03'
+    assert 'date=2026-12-04' in url
+
+
+def test_ism_official_month_page_fallback_verifies_period_and_value(monkeypatch):
+    released=pd.Timestamp('2026-12-03')
+    monkeypatch.setattr(sources,'ism_latest_release',lambda c,k:(released,'https://www.ismworld.org/calendar?date=2026-12-04'))
+    url='https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/'
+    html='''<html><head><title>SEO</title></head><body>
+    <h1>Services PMI at 55.8%</h1><h1>November 2026 ISM® Services PMI® Report</h1>
+    <p>The Services PMI® registered 55.8 percent, up from October's figure of 54.5 percent.</p>
+    </body></html>'''
+    class Client:
+        def get(self,requested):
+            assert requested==url
+            return type('Response',(),{'text':html})()
+    row=sources.collect_ism_official_month_page(Client(),'ISM_SERVICES_PMI','primary source failed')[0]
+    assert row['reference_period']=='November 2026'
+    assert row['actual']==55.8 and row['release_date']=='2026-12-03'
+    assert row['metadata_provider']=='ISM_OFFICIAL_REPORT_AND_RELEASE_CALENDAR'
+
+
+def test_collect_ism_uses_official_month_page_before_prnewswire(monkeypatch):
+    released=pd.Timestamp('2026-12-03')
+    monkeypatch.setattr(sources,'collect_ism',lambda c,i: (_ for _ in ()).throw(sources.MetadataError('primary unavailable')))
+    monkeypatch.setattr(sources,'ism_latest_release',lambda c,k:(released,'https://www.ismworld.org/calendar'))
+    expected='https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/'
+    html='<h1>Services PMI at 55.8%</h1><h1>November 2026 ISM Services PMI Report</h1><p>The Services PMI registered 55.8 percent.</p>'
+    class Client:
+        def get(self,url):
+            assert url==expected
+            return type('Response',(),{'text':html})()
+    row=sources.collect(Client(),'ISM_SERVICES_PMI')[0]
+    assert row['actual']==55.8 and row['release_date']=='2026-12-03'
