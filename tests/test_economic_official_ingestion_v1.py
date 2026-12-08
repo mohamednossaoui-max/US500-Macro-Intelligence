@@ -512,7 +512,7 @@ def test_claims_schedule_keeps_regular_thursday_when_no_matching_exception():
     assert scheduled.strftime('%Y-%m-%d') == '2026-12-03'
 
 
-def test_fred_alternate_accepts_verified_past_release_without_future_calendar_and_scales_nfp():
+def test_fred_alternate_accepts_verified_past_release_without_future_calendar_for_nfp():
     """A future schedule entry is not required when ALFRED and BLS agree."""
     from economic_bls_fred_metadata_v1 import corroborate
 
@@ -553,8 +553,8 @@ def test_fred_alternate_accepts_verified_past_release_without_future_calendar_an
             return Response(payload={'vintage_dates': [release_date]})
         if url.endswith('/series/observations'):
             return Response(payload={'count': 2, 'observations': [
-                {'date': '2026-11-01', 'value': '159.209'},
-                {'date': '2026-10-01', 'value': '159.215'},
+                {'date': '2026-11-01', 'value': '159209'},
+                {'date': '2026-10-01', 'value': '159215'},
             ]})
         raise AssertionError(f'Unexpected FRED endpoint: {url}')
 
@@ -576,6 +576,8 @@ def test_fred_alternate_accepts_verified_past_release_without_future_calendar_an
         else:
             os.environ['FRED_API_KEY'] = old
 
+    # BLS CES0000000001 and FRED PAYEMS are both in thousands (159209 = 159.2 million jobs):
+    # real 2026-12-04 vintage evidence, so no unit scaling is applied.
     assert period == 'November 2026'
     assert rd == release_date
     assert extra['metadata_provider'] == 'FRED_ALFRED'
