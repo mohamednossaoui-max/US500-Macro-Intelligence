@@ -136,10 +136,13 @@ def corroborate(client, indicator, bls_records, failure, now=None):
         seen[period] = row['value']
     if not seen or max(seen) != max(records) or meta[0].get('observation_end') != max(records)+'-01':
         raise MetadataError('BLS/FRED latest reference periods differ')
-    # PAYEMS is expressed in thousands of persons, while the underlying BLS
-    # CES0000000001 API series is expressed in persons. Normalize FRED back to
-    # BLS units before the full-window/revision-baseline comparison.
-    fred_to_bls_scale = Decimal('1000') if indicator == 'NFP' else Decimal('1')
+    # Unit parity: the BLS API series CES0000000001 returns total nonfarm
+    # employment in THOUSANDS (e.g. 159209), exactly like FRED's PAYEMS
+    # ("Thousands of Persons"). The monthly change in persons is derived later
+    # by transform_bls, not here, so both sides are compared in identical units.
+    # (A x1000 scale made every NFP corroboration fail once the BLS website was
+    # blocked; proven on the 2026-12-04 vintage: 23/23 periods match at scale 1.)
+    fred_to_bls_scale = Decimal('1')
     for period, value in records.items():
         if period not in seen or seen[period] == '.' or Decimal(seen[period]) * fred_to_bls_scale != value:
             raise MetadataError('BLS/FRED raw values or revision baselines differ')

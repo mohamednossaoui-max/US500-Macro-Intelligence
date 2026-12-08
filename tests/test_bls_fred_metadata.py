@@ -173,3 +173,27 @@ def test_latest_release_today_does_not_require_a_future_calendar_row(monkeypatch
     out=corroborate(c,'NFP',r,'BLS HTTP403',now=pd.Timestamp('2024-03-08T12:00:00',tz='America/New_York'))
     assert out[1]=='2024-03-08'
     assert out[4]['fred_vintage_date']=='2024-03-08'
+
+
+def test_nfp_bls_api_and_fred_payems_share_thousands_units(monkeypatch):
+    """BLS CES0000000001 and FRED PAYEMS are both in thousands (real 2026-12-04 vintage)."""
+    monkeypatch.setenv('FRED_API_KEY','TEST_ONLY_KEY')
+    c,r,p=fixture('NFP')
+    r[:]=[dict(year='2026',period='M11',value='159209',footnotes=[]),dict(year='2026',period='M10',value='159215',footnotes=[])]
+    p['series']['seriess'][0]['observation_end']='2026-11-01'
+    p['series/observations']['observations']=[dict(date='2026-11-01',value='159209'),dict(date='2026-10-01',value='159215')]
+    p['series']['seriess'][0]['last_updated']='2026-12-04 07:50:38-06:00'
+    p['release/dates']['release_dates']=[dict(release_id=99,date='2026-12-04')]
+    p['series/vintagedates']['vintage_dates']=['2026-12-04']
+    def get(url,**kw):
+        if url==s.BASE+'series/observations' if hasattr(s,'BASE') else False:pass
+        key=url[len(BASE):]
+        if key=='series/observations':assert kw['params']['realtime_start']=='2026-12-04'
+        return SimpleNamespace(json=lambda:copy.deepcopy(p[key]))
+    c.get=get
+    out=corroborate(c,'NFP',r,'BLS HTTP403',now=pd.Timestamp('2026-12-07T12:00:00',tz='America/New_York'))
+    assert out[0]=='November 2026' and out[1]=='2026-12-04'
+    # A FRED series expressed in persons (x1000) must still be rejected as a unit mismatch.
+    p['series/observations']['observations']=[dict(date='2026-11-01',value='159209000'),dict(date='2026-10-01',value='159215000')]
+    with pytest.raises(s.MetadataError,match='raw values'):
+        corroborate(c,'NFP',r,'BLS HTTP403',now=pd.Timestamp('2026-12-07T12:00:00',tz='America/New_York'))
