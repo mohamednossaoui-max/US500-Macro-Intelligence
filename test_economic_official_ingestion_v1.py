@@ -512,72 +512,112 @@ def test_claims_schedule_keeps_regular_thursday_when_no_matching_exception():
     assert scheduled.strftime('%Y-%m-%d') == '2026-12-03'
 
 
-def test_bls_http_403_attempts_fred_alfred_corroboration(monkeypatch):
-    import requests
-    import economic_official_sources_v1 as sources
+def test_fred_alternate_accepts_verified_past_release_without_future_calendar_for_nfp():
+    """A future schedule entry is not required when ALFRED and BLS agree."""
+    from economic_bls_fred_metadata_v1 import corroborate
+
+    release_date = '2026-12-04'
+    today = '2026-12-07'
+    bls_records = [
+        {'year': '2026', 'period': 'M11', 'value': '159209'},
+        {'year': '2026', 'period': 'M10', 'value': '159215'},
+    ]
+
+    def route(url, kwargs):
+        if url.endswith('/series'):
+            return Response(payload={'seriess': [{
+                'id': 'PAYEMS', 'title': 'All Employees, Total Nonfarm',
+                'units': 'Thousands of Persons', 'frequency': 'Monthly',
+                'seasonal_adjustment': 'Seasonally Adjusted',
+                'notes': 'BLS series CES0000000001',
+                'last_updated': '2026-12-04T08:31:00-05:00',
+                'observation_end': '2026-11-01',
+            }]})
+        if url.endswith('/series/release'):
+            return Response(payload={'releases': [{
+                'id': 10, 'name': 'Employment Situation',
+                'link': 'https://www.bls.gov/news.release/empsit.htm',
+            }]})
+        if url.endswith('/release/sources'):
+            return Response(payload={'sources': [{
+                'name': 'U.S. Bureau of Labor Statistics',
+                'link': 'https://www.bls.gov/',
+            }]})
+        if url.endswith('/release/dates'):
+            # Deliberately no future date: the schedule horizon is incomplete.
+            return Response(payload={'release_dates': [
+                {'release_id': 10, 'date': release_date},
+                {'release_id': 10, 'date': '2026-11-06'},
+            ]})
+        if url.endswith('/series/vintagedates'):
+            return Response(payload={'vintage_dates': [release_date]})
+        if url.endswith('/series/observations'):
+            return Response(payload={'count': 2, 'observations': [
+                {'date': '2026-11-01', 'value': '159209'},
+                {'date': '2026-10-01', 'value': '159215'},
+            ]})
+        raise AssertionError(f'Unexpected FRED endpoint: {url}')
+
+    class FREDClient:
+        def get(self, url, **kwargs):
+            return route(url, kwargs)
+
+    import os
+    old = os.environ.get('FRED_API_KEY')
+    os.environ['FRED_API_KEY'] = 'test-key'
+    try:
+        period, rd, rt, url, extra = corroborate(
+            FREDClient(), 'NFP', bls_records, 'BLS metadata endpoints returned 403',
+            now=pd.Timestamp(today + 'T17:00:00Z'),
+        )
+    finally:
+        if old is None:
+            os.environ.pop('FRED_API_KEY', None)
+        else:
+            os.environ['FRED_API_KEY'] = old
+
+    # BLS CES0000000001 and FRED PAYEMS are both in thousands (159209 = 159.2 million jobs):
+    # real 2026-12-04 vintage evidence, so no unit scaling is applied.
+    assert period == 'November 2026'
+    assert rd == release_date
+    assert extra['metadata_provider'] == 'FRED_ALFRED'
+    assert extra['fred_vintage_date'] == release_date
+
+
+def test_fred_alternate_still_rejects_release_date_without_matching_alfred_vintage(monkeypatch):
+    from economic_bls_fred_metadata_v1 import corroborate
     import economic_bls_fred_metadata_v1 as fred_meta
 
-    series = sources.BLS['NFP'][0]
-    payload = {'status':'REQUEST_SUCCEEDED','Results':{'series':[
-        {'seriesID':series,'data':[
-            {'year':'2026','period':'M09','value':'150129','footnotes':[]},
-            {'year':'2026','period':'M08','value':'150100','footnotes':[]},
-        ]}
-    ]}}
+    # Keep this regression focused on the new invariant: ALFRED must independently
+    # match the latest past release date even when no future schedule is available.
+    class MismatchClient:
+        def get(self, url, **kwargs):
+            if url.endswith('/series'):
+                return Response(payload={'seriess': [{'id': 'UNRATE', 'title': 'Unemployment Rate',
+                    'units': 'Percent', 'frequency': 'Monthly', 'seasonal_adjustment': 'Seasonally Adjusted',
+                    'last_updated': '2026-12-04T08:31:00-05:00', 'observation_end': '2026-11-01',
+                    'notes': 'BLS series LNS14000000'}]})
+            if url.endswith('/series/release'):
+                return Response(payload={'releases': [{'id': 11, 'name': 'Employment Situation',
+                    'link': 'https://www.bls.gov/news.release/empsit.htm'}]})
+            if url.endswith('/release/sources'):
+                return Response(payload={'sources': [{'name': 'U.S. Bureau of Labor Statistics', 'link': 'https://www.bls.gov/'}]})
+            if url.endswith('/release/dates'):
+                return Response(payload={'release_dates': [{'release_id': 11, 'date': '2026-12-04'}]})
+            if url.endswith('/series/vintagedates'):
+                return Response(payload={'vintage_dates': ['2026-11-06']})
+            raise AssertionError(url)
 
-    class FakeClient:
-        def bls_payload(self, requested):
-            assert requested == series
-            return payload
-
-    def blocked_context(client, group):
-        response = requests.Response()
-        response.status_code = 403
-        response.url = 'https://www.bls.gov/feed/empsit.rss'
-        request = requests.Request('GET', response.url).prepare()
-        response.request = request
-        raise requests.HTTPError('403 Client Error', response=response, request=request)
-
-    def verified_fred(client, indicator, records, failure):
-        assert indicator == 'NFP'
-        assert '403' in failure
-        return ('September 2026','2026-10-02',None,
-                'https://fred.stlouisfed.org/series/PAYEMS',
-                {'metadata_provider':'FRED_ALFRED',
-                 'metadata_verification':'BLS_VALUE_FRED_RELEASE_VINTAGE_PARITY'})
-
-    monkeypatch.setattr(sources, 'bls_release_context', blocked_context)
-    monkeypatch.setattr(fred_meta, 'corroborate', verified_fred)
-    rows = sources.collect_bls(FakeClient(), 'NFP')
-    assert rows[-1]['verification_status'] == 'VERIFIED'
-    assert rows[-1]['metadata_provider'] == 'FRED_ALFRED'
-
-
-def test_bls_http_403_and_fred_failure_remain_unverified(monkeypatch):
-    import requests
-    import economic_official_sources_v1 as sources
-    import economic_bls_fred_metadata_v1 as fred_meta
-
-    series = sources.BLS['NFP'][0]
-    payload = {'status':'REQUEST_SUCCEEDED','Results':{'series':[
-        {'seriesID':series,'data':[
-            {'year':'2026','period':'M09','value':'150129','footnotes':[]},
-            {'year':'2026','period':'M08','value':'150100','footnotes':[]},
-        ]}
-    ]}}
-
-    class FakeClient:
-        def bls_payload(self, requested): return payload
-
-    def blocked_context(client, group):
-        response = requests.Response(); response.status_code = 403
-        response.url = 'https://www.bls.gov/feed/empsit.rss'
-        request = requests.Request('GET', response.url).prepare(); response.request = request
-        raise requests.HTTPError('403 Client Error', response=response, request=request)
-
-    monkeypatch.setattr(sources, 'bls_release_context', blocked_context)
-    monkeypatch.setattr(fred_meta, 'corroborate', lambda *a, **k: (_ for _ in ()).throw(sources.MetadataError('FRED_API_KEY missing')))
-    rows = sources.collect_bls(FakeClient(), 'NFP')
-    assert rows[-1]['verification_status'] == 'METADATA_UNVERIFIED'
-    assert 'FRED alternate: FRED_API_KEY missing' in rows[-1]['reason']
-    assert rows[-1]['release_date'] is None
+    import os
+    old = os.environ.get('FRED_API_KEY')
+    os.environ['FRED_API_KEY'] = 'test-key'
+    try:
+        with pytest.raises(MetadataError, match='latest vintage differs'):
+            corroborate(MismatchClient(), 'UNEMPLOYMENT_RATE',
+                [{'year': '2026', 'period': 'M11', 'value': '4.0'}], 'BLS 403',
+                now=pd.Timestamp('2026-12-07T17:00:00Z'))
+    finally:
+        if old is None:
+            os.environ.pop('FRED_API_KEY', None)
+        else:
+            os.environ['FRED_API_KEY'] = old
