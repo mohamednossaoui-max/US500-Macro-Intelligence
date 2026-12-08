@@ -1,13 +1,13 @@
 {
   "asset_coverage": {
-    "BITCOIN": 0.9998,
-    "DXY": 0.8303,
-    "GOLD": 0.8218,
-    "NASDAQ": 0.8267,
-    "SP500": 0.8267,
-    "US10Y": 0.826,
-    "VIX": 0.8271,
-    "WTI": 0.8223
+    "BITCOIN": 1.0,
+    "DXY": 0.8301,
+    "GOLD": 0.8217,
+    "NASDAQ": 0.8266,
+    "SP500": 0.8266,
+    "US10Y": 0.8259,
+    "VIX": 0.827,
+    "WTI": 0.8222
   },
   "asset_first_dates": {
     "BITCOIN": "2014-09-17",
@@ -20,24 +20,24 @@
     "WTI": "2000-08-23"
   },
   "asset_last_dates": {
-    "BITCOIN": "2026-12-03",
-    "DXY": "2026-12-02",
-    "GOLD": "2026-12-02",
-    "NASDAQ": "2026-12-02",
-    "SP500": "2026-12-02",
-    "US10Y": "2026-12-02",
-    "VIX": "2026-12-02",
-    "WTI": "2026-12-02"
+    "BITCOIN": "2026-12-08",
+    "DXY": "2026-12-08",
+    "GOLD": "2026-12-08",
+    "NASDAQ": "2026-12-08",
+    "SP500": "2026-12-08",
+    "US10Y": "2026-12-08",
+    "VIX": "2026-12-08",
+    "WTI": "2026-12-08"
   },
   "asset_observation_counts": {
-    "BITCOIN": 4460,
-    "DXY": 6799,
-    "GOLD": 6590,
-    "NASDAQ": 6770,
-    "SP500": 6770,
-    "US10Y": 6764,
-    "VIX": 6773,
-    "WTI": 6598
+    "BITCOIN": 4466,
+    "DXY": 6803,
+    "GOLD": 6594,
+    "NASDAQ": 6774,
+    "SP500": 6774,
+    "US10Y": 6768,
+    "VIX": 6777,
+    "WTI": 6602
   },
   "available_assets": [
     "SP500",
@@ -51,7 +51,7 @@
   ],
   "columns": 46,
   "correlation_feature_count": 10,
-  "date_end": "2026-12-03",
+  "date_end": "2026-12-08",
   "date_start": "2000-01-03",
   "decision_engine_ready": false,
   "forecast_generated": false,
@@ -60,7 +60,7 @@
   "pit_status": "PIT_LIMITED",
   "point_in_time_safe": false,
   "research_only": true,
-  "rows": 8190,
+  "rows": 8195,
   "session_aware_pit_safe": false,
   "trading_signal_generated": false,
   "unified_decision_generated": false,

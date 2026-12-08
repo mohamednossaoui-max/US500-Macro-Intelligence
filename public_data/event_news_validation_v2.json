@@ -3,7 +3,7 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-03T08:40:22.191279+00:00",
+  "generated_at": "2026-12-08T23:08:26.667875+00:00",
   "rows": 99,
   "source_counts": {
     "OFFICIAL_RSS": 99
@@ -18,7 +18,7 @@
   "gdelt": {
     "ok": false,
     "rows": 0,
-    "error": "HTTP 429",
+    "error": "ParseError('syntax error: line 1, column 0')",
     "query_requests": 1,
     "fallback_required": true
   },
@@ -161,6 +161,15 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "Federal Reserve Board announces approval of application by First Bancorp",
+        "description": "Federal Reserve Board announces approval of application by First Bancorp",
+        "published_at": "2026-12-04T21:30:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
         "description": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow&reg; Service, the Federal Reserve’s instant payments infrastructure",
         "published_at": "2026-12-01T21:00:00+00:00",
@@ -170,19 +179,19 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -332,12 +341,12 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Federal Reserve Board announces enforcement action against American Express Company to address, among other things, the firm’s failure to sufficiently detect and report certain suspicious activity related to money laundering",
-        "description": "Federal Reserve Board announces enforcement action against American Express Company to address, among other things, the firm’s failure to sufficiently detect and report certain suspicious activity related to money laundering",
-        "published_at": "2026-10-08T20:30:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261008a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
+        "title": "U.S. International Trade in Goods and Services, October 2026",
+        "description": "<p>The U.S. goods and services trade deficit increased in October 2026 according to the U.S. Bureau of Economic Analysis and the U.S. Census Bureau. The deficit increased from $104.5 billion in September (revised) to $120.3 billion in October, as imports increased more than exports. The goods deficit increased $14.6 billion in October to $150.3 billion. The services surplus decreased $1.2 billion in October to $30.0 billion.</p>",
+        "published_at": "2026-12-08T13:30:00+00:00",
+        "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+        "topic": "growth",
+        "source": "BEA",
         "source_type": "OFFICIAL_RSS"
       },
       {
@@ -381,15 +390,6 @@
         "description": "The value added of the outdoor recreation economy accounted for 2.3 percent ($704.2 billion) of current-dollar gross domestic product (GDP) for the nation in 2025. Across states and the District of Columbia, value added for outdoor recreation as a share of state GDP ranged from 6.1 percent in Hawaii to 1.0 percent in the District of Columbia.",
         "published_at": "2026-11-18T15:00:00+00:00",
         "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
-        "topic": "growth",
-        "source": "BEA",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "U.S. International Trade in Goods and Services, September 2026",
-        "description": "<p>The U.S. goods and services trade deficit decreased in September 2026 according to the U.S. Bureau of Economic Analysis and the U.S. Census Bureau. The deficit decreased from $105.7 billion in August (revised) to $105.0 billion in September, as exports increased more than imports. The goods deficit decreased $0.7 billion in September to $135.9 billion. The services surplus decreased less than $0.1 billion in September to $30.9 billion.</p>",
-        "published_at": "2026-11-04T13:30:00+00:00",
-        "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-september-2026",
         "topic": "growth",
         "source": "BEA",
         "source_type": "OFFICIAL_RSS"
@@ -800,6 +800,42 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "U.S. International Trade in Goods and Services",
+        "description": "The nation's international trade deficit in goods and services increased to $120.3 billion in October from $104.5 billion in September (revised), as imports increased more than exports.<p><br>October 2026: 15.0° % Change<br>September 2026 (r): -0.8° % Change<br></p>",
+        "published_at": "2026-12-08T13:30:00+00:00",
+        "url": "https://www.census.gov/foreign-trade/index.html",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
+        "title": "Quarterly Financial Report",
+        "description": "Manufacturing corporations' not seasonally adjusted after-tax profits were $466.8 billion for the third quarter of 2026, up $100.1 (+/- 2.5) billion from second quarter of 2026.<p><br>3rd Qtr 2026: +100.1 Billions of Dollars<br>2nd Qtr 2026 (r): +81.1 Billions of Dollars<br></p>",
+        "published_at": "2026-12-07T15:00:00+00:00",
+        "url": "https://www.census.gov/econ/qfr/",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
+        "title": "Quarterly Financial Report - Retail",
+        "description": "Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $59.5 billion for the third quarter 2026 (the 3 months ending October 31, 2026), down $53.6 (+/- 0.8) billion from second quarter 2026 (the 3 months ending July 31, 2026).<p><br>3rd Qtr 2026: -53.6 Billions of Dollars<br>2nd Qtr 2026 (r): +47.6 Billions of Dollars<br></p>",
+        "published_at": "2026-12-07T15:00:00+00:00",
+        "url": "https://www.census.gov/econ/qfr/",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
+        "title": "Manufacturers' Shipments, Inventories, and Orders",
+        "description": "New orders for manufactured goods in October, up four consecutive months, increased $6.8 billion or 1.0 percent to $685.4 billion.<p><br>October 2026: +1.0° % Change<br>September 2026 (r): +2.0° % Change<br></p>",
+        "published_at": "2026-12-03T15:00:00+00:00",
+        "url": "https://www.census.gov/manufacturing/m3/",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "Construction Spending",
         "description": "Total construction spending for October 2026 ($2,215.7 billion) was 1.7 percent (+/- 0.8 percent) above the revised September 2026 ($2,179.7 billion) estimate.<p><br>October 2026: 1.7 % Change<br>September 2026 (r): -1.2* % Change<br></p>",
         "published_at": "2026-12-01T15:00:00+00:00",
@@ -809,8 +845,8 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Advance Retail Inventories",
-        "description": "October 2026 end-of-month inventories were $893.2 billion, up 0.8 percent (+/-0.2 percent) from last month.<p><br>October 2026: +0.8 % Change in Inventories<br>September 2026 (r): +0.7 % Change in Inventories<br></p>",
+        "title": "Advance Wholesale Inventories",
+        "description": "October end-of-month inventories were $1,023.4 billion, up 0.9 percent (+/- 0.4 percent) from last month.<p><br>October 2026: +0.9 % Change in Inventories<br>September 2026 (r): +0.8 % Change in Inventories<br></p>",
         "published_at": "2026-11-27T13:30:00+00:00",
         "url": "https://www.census.gov/econ/indicators/index.html",
         "topic": "growth",
@@ -827,8 +863,8 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Advance Wholesale Inventories",
-        "description": "October end-of-month inventories were $1,023.4 billion, up 0.9 percent (+/- 0.4 percent) from last month.<p><br>October 2026: +0.9 % Change in Inventories<br>September 2026 (r): +0.8 % Change in Inventories<br></p>",
+        "title": "Advance Retail Inventories",
+        "description": "October 2026 end-of-month inventories were $893.2 billion, up 0.8 percent (+/-0.2 percent) from last month.<p><br>October 2026: +0.8 % Change in Inventories<br>September 2026 (r): +0.7 % Change in Inventories<br></p>",
         "published_at": "2026-11-27T13:30:00+00:00",
         "url": "https://www.census.gov/econ/indicators/index.html",
         "topic": "growth",
@@ -908,33 +944,6 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "U.S. International Trade in Goods and Services",
-        "description": "The nation's international trade deficit in goods and services decreased to $105.0 billion in September from $105.7 billion in August (revised), as exports increased more than imports.<p><br>September 2026: -0.7° % Change<br>August 2026 (r): 13.9° % Change<br></p>",
-        "published_at": "2026-11-04T13:30:00+00:00",
-        "url": "https://www.census.gov/foreign-trade/index.html",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Manufacturers' Shipments, Inventories, and Orders",
-        "description": "New orders for manufactured goods in September, up three consecutive months, increased $12.2 billion or 1.8 percent to $677.2 billion.<p><br>September 2026: +1.8° % Change<br>August 2026 (r): +0.3° % Change<br></p>",
-        "published_at": "2026-11-03T15:00:00+00:00",
-        "url": "https://www.census.gov/manufacturing/m3/",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Rental Vacancy Rate",
-        "description": "The rental vacancy rate of 7.6 percent was higher than the rate in the third quarter 2025. Compared to the third quarter 2025, the rental vacancy rates were higher in the Northeast and West, and they were not statistically different in the Midwest and South.<p><br>3rd Qtr 2026: +0.5 Percentage Points<br>3rd Qtr 2025: +0.2* Percentage Points<br></p>",
-        "published_at": "2026-10-28T14:00:00+00:00",
-        "url": "https://www.census.gov/housing/hvs/",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
         "title": "Housing Vacancies and Homeownership",
         "description": "The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.<p><br>3rd Qtr 2026: +0.2* Percentage Points<br>3rd Qtr 2025: -0.3* Percentage Points<br></p>",
         "published_at": "2026-10-28T14:00:00+00:00",
@@ -944,19 +953,10 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Quarterly Financial Report - Retail",
-        "description": "Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $112.3 billion for the second quarter 2026 (the 3 months ending July 31, 2026), up $47.2 (+/- 0.5) billion from first quarter 2026 (the 3 months ending April 30, 2026).<p><br>2nd Qtr 2026: +47.2 Billions of Dollars<br>1st Qtr 2026 (r): +1.7 Billions of Dollars<br></p>",
-        "published_at": "2026-09-08T14:00:00+00:00",
-        "url": "https://www.census.gov/econ/qfr/",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Quarterly Financial Report",
-        "description": "Manufacturing corporations' not seasonally adjusted after-tax profits were $370.1 billion for the second quarter of 2026, up $82.8 (+/- 1.2) billion from first quarter of 2026.<p><br>2nd Qtr 2026: +82.8 Billions of Dollars<br>1st Qtr 2026 (r): +50.6 Billions of Dollars<br></p>",
-        "published_at": "2026-09-08T14:00:00+00:00",
-        "url": "https://www.census.gov/econ/qfr/",
+        "title": "Rental Vacancy Rate",
+        "description": "The rental vacancy rate of 7.6 percent was higher than the rate in the third quarter 2025. Compared to the third quarter 2025, the rental vacancy rates were higher in the Northeast and West, and they were not statistically different in the Midwest and South.<p><br>3rd Qtr 2026: +0.5 Percentage Points<br>3rd Qtr 2025: +0.2* Percentage Points<br></p>",
+        "published_at": "2026-10-28T14:00:00+00:00",
+        "url": "https://www.census.gov/housing/hvs/",
         "topic": "growth",
         "source": "U.S. Census Bureau",
         "source_type": "OFFICIAL_RSS"

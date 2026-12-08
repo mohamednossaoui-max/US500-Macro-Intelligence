@@ -1,5 +1,5 @@
 raw_column,z_column,recomputed_rows,compared_rows,max_abs_difference,mean_abs_difference,no_lookahead_check
-net_advances,net_advances_z_252d,1791,1791,7.549516567451064e-15,1.0622684023461211e-15,True
-net_advances_20d,net_advances_20d_z_252d,1772,1772,1.5987211554602254e-14,1.3513703907621543e-15,True
-pct_advancing_20d_avg,pct_advancing_20d_z_252d,1772,1772,3.019806626980426e-14,4.215497939070424e-15,True
-ad_line_change_20d,ad_line_change_20d_z_252d,1771,1771,1.687538997430238e-14,1.5199275063950783e-15,True
+net_advances,net_advances_z_252d,1791,1791,1.1102230246251565e-14,1.5305105159614171e-15,True
+net_advances_20d,net_advances_20d_z_252d,1772,1772,3.9968028886505635e-15,2.8602556555442663e-16,True
+pct_advancing_20d_avg,pct_advancing_20d_z_252d,1772,1772,4.085620730620576e-14,5.899827704188627e-15,True
+ad_line_change_20d,ad_line_change_20d_z_252d,1771,1771,5.773159728050814e-15,4.0159267824305293e-16,True
