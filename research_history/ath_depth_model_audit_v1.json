@@ -7,11 +7,11 @@
   "source_pit_status": "PIT_LIMITED_HISTORICAL_RESEARCH_PROXIES",
   "source_hashes": {
     "technical_intelligence_research_v1.csv": "e3502c4a14b84c2447da0e8c0cb3ee9f5e8edaff90ab59ee4fa427ccf0ccb5ac",
-    "financial_stress_research_v1.csv": "7016b79100b4f38a8f96fe9a4ccfc0cd783a2e963599328fb5997d087c5ca621",
-    "sentiment_engine_research_v1.csv": "1f3e53485e0b1f516c525003974dcaf5a3ba5efc7c7b4f8bca40cedd19ca0bfa",
-    "liquidity_intelligence_research_v1.csv": "4a75cd8d5bcb95421999521ccff7b6b540c10afd1b6e458266120e1274ec6276"
+    "financial_stress_research_v1.csv": "f3508909269eafd1dbbf4636d489d6242481b4fdf60f9b478482cc30130f2db8",
+    "sentiment_engine_research_v1.csv": "eeefb82bc05fae276c9febf9f2bd2a2d1624a60904eea40e5ef1655ae2a2d2c2",
+    "liquidity_intelligence_research_v1.csv": "45f11b9af2d7438cbe699a515a9e58031ef6fbda2b4dec41faa732c696ded880"
   },
-  "source_snapshot_count": 105,
+  "source_snapshot_count": 106,
   "archive_snapshot_ids": [
     "fd4307aa01bb9997cb4c28fe34a9d9a6ab76be7936ad2c7fb4ce0bc2340be5d4",
     "cd3c3b10f577e514ef66c7b719862194175170533bd2ca2669b19c6713c6a7ac",
@@ -117,7 +117,8 @@
     "50ee97dccdf9293df393b4021b22ce001dcc721cb12961d7de74c8cbdf1038e4",
     "38d52a9b96b6bef07b512659459b101e566809c261798e750f126493bad95ca6",
     "b9fab7307eee75e697c21cd3981e855bc6c3c6d8353724609c5b34c65fc23983",
-    "62e627dbf1096a6f60de0535d2c35a28cbd20575bdcabe6439fffd28acbd6776"
+    "62e627dbf1096a6f60de0535d2c35a28cbd20575bdcabe6439fffd28acbd6776",
+    "d296050e120a551a9396faf2140eb669c4807b6fdd50dd1e04ad2bd0e54b420f"
   ],
   "snapshot_first_available_at": "2026-10-04T19:00:18.670929+00:00",
   "analyses": [

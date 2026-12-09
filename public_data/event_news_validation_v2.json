@@ -3,14 +3,14 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-08T23:08:26.667875+00:00",
-  "rows": 99,
+  "generated_at": "2026-12-09T19:00:48.092290+00:00",
+  "rows": 98,
   "source_counts": {
-    "OFFICIAL_RSS": 99
+    "OFFICIAL_RSS": 98
   },
   "topic_counts": {
     "growth": 66,
-    "fed": 30,
+    "fed": 29,
     "labor": 2,
     "inflation": 1
   },
@@ -18,13 +18,31 @@
   "gdelt": {
     "ok": false,
     "rows": 0,
-    "error": "ParseError('syntax error: line 1, column 0')",
+    "error": "HTTP 429",
     "query_requests": 1,
     "fallback_required": true
   },
   "official_rss": {
     "ok": true,
     "rows": [
+      {
+        "title": "Federal Reserve issues FOMC statement",
+        "description": "Federal Reserve issues FOMC statement",
+        "published_at": "2026-12-09T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
+        "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+        "description": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+        "published_at": "2026-12-09T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
       {
         "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
         "description": "Minutes of the Board&#39;s discount rate meetings on October 19 and October 28, 2026",
@@ -143,19 +161,19 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Minutes of the Federal Open Market Committee, June 16-17, 2026",
-        "description": "Minutes of the Federal Open Market Committee, June 16-17, 2026",
-        "published_at": "2026-07-08T18:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260708a.htm",
+        "title": "Federal Reserve issues FOMC statement",
+        "description": "Federal Reserve issues FOMC statement",
+        "published_at": "2026-12-09T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Federal Reserve issues FOMC statement",
-        "description": "Federal Reserve issues FOMC statement",
-        "published_at": "2026-06-17T18:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+        "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+        "description": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+        "published_at": "2026-12-09T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -179,19 +197,19 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -318,24 +336,6 @@
         "description": "Federal Reserve Board announces termination of enforcement actions with Gardner Bancshares, Inc. and Small Business Bank",
         "published_at": "2026-10-16T15:00:00+00:00",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261016a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
-        "description": "Minutes of the Board&#39;s discount rate meetings on August 17, September 9, and September 16, 2026",
-        "published_at": "2026-10-13T18:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Federal Reserve Board releases results of the 2025 Survey of Consumer Finances, which provides the public and policymakers with detailed insights into the economic condition of American families",
-        "description": "Federal Reserve Board releases results of the 2025 Survey of Consumer Finances, which provides the public and policymakers with detailed insights into the economic condition of American families",
-        "published_at": "2026-10-09T14:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -800,6 +800,15 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "Monthly Wholesale Trade: Sales and Inventories",
+        "description": "October 2026 sales of merchant wholesalers were $849.3 billion, up 1.1 percent (+/- 0.4 percent) from last month. End-of-month inventories were $1,024.5 billion, up 1.0 percent (+/- 0.4 percent) from last month.<p><br>October 2026: +1.0 % Change in Inventories<br>September 2026 (r): +0.8 % Change in Inventories<br></p>",
+        "published_at": "2026-12-09T15:00:00+00:00",
+        "url": "https://www.census.gov/wholesale/index.html",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "U.S. International Trade in Goods and Services",
         "description": "The nation's international trade deficit in goods and services increased to $120.3 billion in October from $104.5 billion in September (revised), as imports increased more than exports.<p><br>October 2026: 15.0° % Change<br>September 2026 (r): -0.8° % Change<br></p>",
         "published_at": "2026-12-08T13:30:00+00:00",
@@ -935,15 +944,6 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Monthly Wholesale Trade: Sales and Inventories",
-        "description": "September 2026 sales of merchant wholesalers were $840.1 billion, up 2.8 percent (+/- 0.4 percent) from last month. End-of-month inventories were $1,013.1 billion, up 0.7 percent (+/- 0.2 percent) from last month.<p><br>September 2026: +0.7 % Change in Inventories<br>August 2026 (r): +0.6 % Change in Inventories<br></p>",
-        "published_at": "2026-11-09T15:00:00+00:00",
-        "url": "https://www.census.gov/wholesale/index.html",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
         "title": "Housing Vacancies and Homeownership",
         "description": "The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.<p><br>3rd Qtr 2026: +0.2* Percentage Points<br>3rd Qtr 2025: -0.3* Percentage Points<br></p>",
         "published_at": "2026-10-28T14:00:00+00:00",
@@ -1000,12 +1000,12 @@
     {
       "check": "minimum_dataset_rows",
       "pass": true,
-      "detail": "rows=99"
+      "detail": "rows=98"
     },
     {
       "check": "unique_event_ids",
       "pass": true,
-      "detail": "unique_ids=99"
+      "detail": "unique_ids=98"
     },
     {
       "check": "timestamps",
