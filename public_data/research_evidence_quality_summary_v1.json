@@ -1,11 +1,11 @@
 {
-  "as_of_date": "2026-12-09",
+  "as_of_date": "2026-12-10",
   "evidence_total": 42,
   "available": 42,
   "eligible": 28,
   "pit_safe_pct": 66.67,
   "current_pct": 97.62,
-  "high_quality_pct": 35.71,
+  "high_quality_pct": 33.33,
   "modules": {
     "CROSS_ASSET": 8,
     "ECONOMIC": 14,

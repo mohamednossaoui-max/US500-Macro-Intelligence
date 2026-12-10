@@ -9,6 +9,9 @@
   "trading_field_violations": 0,
   "warnings": [
     "Calendar-day availability proxy only; exchange/session-aware availability is not represented. No cross-session forward-fill.",
-    "Historical constituent membership is a free-public reconstruction; pit_perfect=false; membership_quality=RESEARCH_GRADE; price_pit_perfect=false"
+    "Historical constituent membership is a free-public reconstruction; pit_perfect=false; membership_quality=RESEARCH_GRADE; price_pit_perfect=false",
+    "PUBLICATION_DATE_ONLY;INTRADAY_NOT_CERTIFIED",
+    "PUBLICATION_DATE_ONLY;INTRADAY_NOT_CERTIFIED;CONTEXTUAL_ONLY;QUALITY_GATE=DEGRADED",
+    "PUBLICATION_DATE_ONLY;INTRADAY_NOT_CERTIFIED;DIRECTIONAL_COMPARISON_NOT_POLICY_PROBABILITY"
   ]
 }

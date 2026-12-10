@@ -1,23 +1,23 @@
 {
   "methodology_version": "macro_context_v1",
-  "context_date": "2026-12-09",
+  "context_date": "2026-12-10",
   "research_only": true,
   "decision_engine_ready": false,
   "trade_signal": null,
   "forecast": null,
   "economic": {
-    "source_date": "2026-12-08",
-    "age_days": 1,
+    "source_date": "2026-12-10",
+    "age_days": 0,
     "economic_regime": "MIXED",
     "inflation_score": -0.8661057056087809,
-    "labor_score": 0.0503788763148645,
-    "growth_score": 0.0008860308626278,
+    "labor_score": -0.2610685355490483,
+    "growth_score": 0.2079811054356894,
     "dimensions_available": 3,
     "pit_safe": true
   },
   "fed": {
-    "as_of_date": "2026-12-09",
-    "latest_fomc": "2026-10-28",
+    "as_of_date": "2026-12-10",
+    "latest_fomc": "2026-12-09",
     "fed_chair": "Kevin Warsh",
     "statement_tone": "NEUTRAL",
     "statement_tone_score": 2,
@@ -29,13 +29,13 @@
       },
       "document_score_eligibility": {
         "statement": true,
-        "minutes": true,
+        "minutes": false,
         "chair": true
       },
       "document_weights": {
-        "statement": 0.35,
-        "minutes": 0.4,
-        "chair": 0.25
+        "statement": 0.583333,
+        "minutes": 0.0,
+        "chair": 0.416667
       },
       "statement": {
         "inflation": {
@@ -150,7 +150,7 @@
       },
       "combined": {
         "inflation": {
-          "score_100": 65.0,
+          "score_100": 55.0,
           "classification": "MODERATELY HAWKISH",
           "statement": {
             "score": 1,
@@ -175,7 +175,7 @@
           }
         },
         "labor": {
-          "score_100": 57.0,
+          "score_100": 55.0,
           "classification": "MODERATELY HAWKISH",
           "statement": {
             "score": 1,
@@ -250,8 +250,8 @@
           }
         },
         "policy": {
-          "score_100": 56.0,
-          "classification": "MODERATELY HAWKISH",
+          "score_100": 50.0,
+          "classification": "NEUTRAL",
           "statement": {
             "score": 0,
             "classification": "NEUTRAL",
@@ -276,51 +276,50 @@
         }
       },
       "fed_score": {
-        "score": 61.9,
-        "base_score": 56.9,
-        "sep_adjustment": 5.0,
-        "classification": "MODERATELY HAWKISH"
+        "score": 52.0,
+        "base_score": 52.0,
+        "sep_adjustment": 0.0,
+        "classification": "NEUTRAL"
       },
       "reasons": [
-        "- Inflation: None (+3.75)",
-        "- Labor: None (+1.05)",
+        "- Inflation: None (+1.25)",
+        "- Labor: None (+0.75)",
         "- Growth: None (+0.00)",
         "- Financial: None (+0.00)",
-        "- Policy: None (+2.10)",
-        "- SEP: HAWKISH SHIFT"
+        "- Policy: None (+0.00)"
       ],
       "method": "Statement/Minutes/Chair base weights are 35/40/25. Missing documents are excluded and the remaining weights are renormalized. Published Minutes from a prior meeting remain research evidence but receive zero weight in the current-meeting score. SEP is a directional adjustment, not a probability or trading signal."
     },
-    "fed_score": 61.9,
+    "fed_score": 52.0,
     "sep_shift": {
-      "classification": "HAWKISH SHIFT",
-      "hawkish_points": 5,
-      "dovish_points": 0,
+      "classification": "MIXED / NEUTRAL SHIFT",
+      "hawkish_points": 1,
+      "dovish_points": 1,
       "fields": {
         "gdp": {
-          "current": 2.3,
-          "previous": 2.2,
-          "change": 0.1
+          "current": 2.9,
+          "previous": 2.3,
+          "change": 0.6
         },
         "unemployment": {
           "current": 4.1,
-          "previous": 4.3,
-          "change": -0.2
+          "previous": 4.1,
+          "change": 0.0
         },
         "pce": {
           "current": 3.7,
-          "previous": 3.6,
-          "change": 0.1
+          "previous": 3.7,
+          "change": 0.0
         },
         "core_pce": {
-          "current": 3.4,
-          "previous": 3.3,
-          "change": 0.1
+          "current": 3.3,
+          "previous": 3.4,
+          "change": -0.1
         },
         "fed_funds": {
           "current": 4.1,
-          "previous": 3.8,
-          "change": 0.3
+          "previous": 4.1,
+          "change": 0.0
         }
       }
     },
@@ -329,22 +328,22 @@
   },
   "financial_stress": {
     "source_date": "2026-12-09",
-    "age_days": 0,
-    "composite_stress_score": 1.499260041415666,
+    "age_days": 1,
+    "composite_stress_score": 1.5248599869153154,
     "research_regime": "HIGH_RESEARCH_STRESS",
-    "vix": 21.83,
-    "treasury_2y": 4.79,
+    "vix": 20.73,
+    "treasury_2y": 4.83,
     "treasury_10y": 5.01,
-    "yield_10y_2y_spread": 0.2199999999999997,
+    "yield_10y_2y_spread": 0.1799999999999997,
     "pit_safe": true
   },
   "event_news": {
-    "source_date": "2026-12-09",
+    "source_date": "2026-12-10",
     "age_days": 0,
-    "latest_published_at": "2026-12-09T19:00:00+00:00",
-    "latest_title": "Federal Reserve issues FOMC statement",
-    "latest_source": "Federal Reserve",
-    "latest_topic": "fed",
+    "latest_published_at": "2026-12-10T13:30:00+00:00",
+    "latest_title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+    "latest_source": "BEA",
+    "latest_topic": "growth",
     "events_available": 98,
     "topic_counts": {
       "growth": 66,
@@ -355,8 +354,8 @@
     "pit_safe": true
   },
   "temporal_alignment": {
-    "economic_age_days": 1,
-    "financial_stress_age_days": 0,
+    "economic_age_days": 0,
+    "financial_stress_age_days": 1,
     "event_news_age_days": 0,
     "fed_is_current_snapshot": true,
     "anti_lookahead": true,

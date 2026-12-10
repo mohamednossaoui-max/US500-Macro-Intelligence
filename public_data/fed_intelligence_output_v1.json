@@ -1,10 +1,10 @@
 {
   "available": true,
   "schema_version": "fed-comparison-3",
-  "generated_at": "2026-12-09T18:58:44.232639+00:00",
-  "as_of_date": "2026-12-09",
-  "latest_fomc": "2026-10-28",
-  "current_date": "2026-12-09",
+  "generated_at": "2026-12-10T14:38:28.938777+00:00",
+  "as_of_date": "2026-12-10",
+  "latest_fomc": "2026-12-09",
+  "current_date": "2026-12-10",
   "fed_chair": "Kevin Warsh",
   "statement": {
     "name": "FOMC Statement",
@@ -15,9 +15,9 @@
     "labor_mentions": 3,
     "growth_mentions": 2,
     "financial_mentions": 1,
-    "text_length": 1099
+    "text_length": 858
   },
-  "statement_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+  "statement_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
   "minutes": {
     "name": "FOMC Minutes",
     "available": true,
@@ -31,75 +31,75 @@
   },
   "minutes_source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
   "minutes_meeting_date": "2026-10-28",
-  "minutes_is_latest_meeting": true,
+  "minutes_is_latest_meeting": false,
   "minutes_publication_date": "2026-11-18",
   "chair_press": {
     "name": "Kevin Warsh Press Conference",
     "available": true,
     "tone": "NEUTRAL",
     "tone_score": 1,
-    "inflation_mentions": 34,
-    "labor_mentions": 7,
-    "growth_mentions": 14,
-    "financial_mentions": 6,
-    "text_length": 23855
+    "inflation_mentions": 20,
+    "labor_mentions": 9,
+    "growth_mentions": 6,
+    "financial_mentions": 4,
+    "text_length": 9654
   },
-  "chair_page": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-  "chair_pdf": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+  "chair_page": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+  "chair_pdf": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
   "powell": {
     "name": "Kevin Warsh Press Conference",
     "available": true,
     "tone": "NEUTRAL",
     "tone_score": 1,
-    "inflation_mentions": 34,
-    "labor_mentions": 7,
-    "growth_mentions": 14,
-    "financial_mentions": 6,
-    "text_length": 23855
+    "inflation_mentions": 20,
+    "labor_mentions": 9,
+    "growth_mentions": 6,
+    "financial_mentions": 4,
+    "text_length": 9654
   },
-  "powell_page": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-  "powell_pdf": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+  "powell_page": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+  "powell_pdf": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
   "document_status": {
     "statement": {
       "available": true,
-      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     },
     "minutes": {
       "available": true,
       "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
       "meeting_date": "2026-10-28",
-      "latest_fomc_date": "2026-10-28",
-      "lagged": false
+      "latest_fomc_date": "2026-12-09",
+      "lagged": true
     },
     "chair_press": {
       "available": true,
-      "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+      "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "source_status": "VERIFIED_TRANSCRIPT",
-      "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
-      "retrieved_at": "2026-12-09T18:58:42.375377+00:00"
+      "scope": "OPENING_STATEMENT",
+      "retrieved_at": "2026-12-10T14:38:26.978457+00:00"
     }
   },
   "communication_comparison": {
     "statement": {
-      "current_date": "2026-10-28",
-      "previous_date": "2026-09-16",
+      "current_date": "2026-12-09",
+      "previous_date": "2026-10-28",
       "previous": {
         "name": "Previous FOMC Statement",
         "available": true,
         "tone": "NEUTRAL",
         "tone_score": 2,
-        "inflation_mentions": 1,
+        "inflation_mentions": 2,
         "labor_mentions": 3,
         "growth_mentions": 2,
         "financial_mentions": 1,
-        "text_length": 843
+        "text_length": 1099
       },
       "comparison": {
         "available": true,
         "classification": "BROADLY UNCHANGED",
         "tone_score_change": 0,
         "mention_changes": {
-          "inflation_mentions": 1,
+          "inflation_mentions": 0,
           "labor_mentions": 0,
           "growth_mentions": 0,
           "financial_mentions": 0
@@ -107,8 +107,8 @@
         "legacy_only": true,
         "method": "Legacy tone model; not used for evidence comparisons"
       },
-      "current_publication_date": "2026-10-28",
-      "previous_publication_date": "2026-09-16",
+      "current_publication_date": "2026-12-09",
+      "previous_publication_date": "2026-10-28",
       "evidence_comparison_ref": "report_comparison.statement"
     },
     "minutes": {
@@ -144,40 +144,51 @@
       "evidence_comparison_ref": "report_comparison.minutes"
     },
     "chair_press": {
-      "current_date": "2026-10-28",
-      "previous_date": "2026-09-16",
+      "current_date": "2026-12-09",
+      "previous_date": "2026-10-28",
       "previous": {
         "name": "Previous Press Conference",
         "available": true,
-        "tone": "MODERATELY HAWKISH",
-        "tone_score": 6,
-        "inflation_mentions": 41,
-        "labor_mentions": 23,
-        "growth_mentions": 12,
-        "financial_mentions": 5,
-        "text_length": 18821
+        "tone": "NEUTRAL",
+        "tone_score": 1,
+        "inflation_mentions": 34,
+        "labor_mentions": 7,
+        "growth_mentions": 14,
+        "financial_mentions": 6,
+        "text_length": 23855
       },
       "comparison": {
         "available": true,
-        "classification": "MORE DOVISH",
-        "tone_score_change": -5,
+        "classification": "BROADLY UNCHANGED",
+        "tone_score_change": 0,
         "mention_changes": {
-          "inflation_mentions": -7,
-          "labor_mentions": -16,
-          "growth_mentions": 2,
-          "financial_mentions": 1
+          "inflation_mentions": -14,
+          "labor_mentions": 2,
+          "growth_mentions": -8,
+          "financial_mentions": -2
         },
         "legacy_only": true,
         "method": "Legacy tone model; not used for evidence comparisons"
       },
-      "current_publication_date": null,
+      "current_publication_date": "2026-12-09",
       "previous_publication_date": null,
       "evidence_comparison_ref": "report_comparison.chair_press"
     }
   },
-  "latest_sep_date": "2026-09-16",
-  "previous_sep_date": "2026-06-17",
+  "latest_sep_date": "2026-12-09",
+  "previous_sep_date": "2026-09-16",
   "sep_current": {
+    "sep_date": "2026-12-09",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+    "available": true,
+    "year": 2026,
+    "gdp": 2.9,
+    "unemployment": 4.1,
+    "pce": 3.7,
+    "core_pce": 3.3,
+    "fed_funds": 4.1
+  },
+  "sep_previous": {
     "sep_date": "2026-09-16",
     "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
     "available": true,
@@ -188,46 +199,35 @@
     "core_pce": 3.4,
     "fed_funds": 4.1
   },
-  "sep_previous": {
-    "sep_date": "2026-06-17",
-    "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm",
-    "available": true,
-    "year": 2026,
-    "gdp": 2.2,
-    "unemployment": 4.3,
-    "pce": 3.6,
-    "core_pce": 3.3,
-    "fed_funds": 3.8
-  },
   "sep_shift": {
-    "classification": "HAWKISH SHIFT",
-    "hawkish_points": 5,
-    "dovish_points": 0,
+    "classification": "MIXED / NEUTRAL SHIFT",
+    "hawkish_points": 1,
+    "dovish_points": 1,
     "fields": {
       "gdp": {
-        "current": 2.3,
-        "previous": 2.2,
-        "change": 0.1
+        "current": 2.9,
+        "previous": 2.3,
+        "change": 0.6
       },
       "unemployment": {
         "current": 4.1,
-        "previous": 4.3,
-        "change": -0.2
+        "previous": 4.1,
+        "change": 0.0
       },
       "pce": {
         "current": 3.7,
-        "previous": 3.6,
-        "change": 0.1
+        "previous": 3.7,
+        "change": 0.0
       },
       "core_pce": {
-        "current": 3.4,
-        "previous": 3.3,
-        "change": 0.1
+        "current": 3.3,
+        "previous": 3.4,
+        "change": -0.1
       },
       "fed_funds": {
         "current": 4.1,
-        "previous": 3.8,
-        "change": 0.3
+        "previous": 4.1,
+        "change": 0.0
       }
     }
   },
@@ -239,13 +239,13 @@
     },
     "document_score_eligibility": {
       "statement": true,
-      "minutes": true,
+      "minutes": false,
       "chair": true
     },
     "document_weights": {
-      "statement": 0.35,
-      "minutes": 0.4,
-      "chair": 0.25
+      "statement": 0.583333,
+      "minutes": 0.0,
+      "chair": 0.416667
     },
     "statement": {
       "inflation": {
@@ -360,7 +360,7 @@
     },
     "combined": {
       "inflation": {
-        "score_100": 65.0,
+        "score_100": 55.0,
         "classification": "MODERATELY HAWKISH",
         "statement": {
           "score": 1,
@@ -385,7 +385,7 @@
         }
       },
       "labor": {
-        "score_100": 57.0,
+        "score_100": 55.0,
         "classification": "MODERATELY HAWKISH",
         "statement": {
           "score": 1,
@@ -460,8 +460,8 @@
         }
       },
       "policy": {
-        "score_100": 56.0,
-        "classification": "MODERATELY HAWKISH",
+        "score_100": 50.0,
+        "classification": "NEUTRAL",
         "statement": {
           "score": 0,
           "classification": "NEUTRAL",
@@ -486,26 +486,25 @@
       }
     },
     "fed_score": {
-      "score": 61.9,
-      "base_score": 56.9,
-      "sep_adjustment": 5.0,
-      "classification": "MODERATELY HAWKISH"
+      "score": 52.0,
+      "base_score": 52.0,
+      "sep_adjustment": 0.0,
+      "classification": "NEUTRAL"
     },
     "reasons": [
-      "- Inflation: None (+3.75)",
-      "- Labor: None (+1.05)",
+      "- Inflation: None (+1.25)",
+      "- Labor: None (+0.75)",
       "- Growth: None (+0.00)",
       "- Financial: None (+0.00)",
-      "- Policy: None (+2.10)",
-      "- SEP: HAWKISH SHIFT"
+      "- Policy: None (+0.00)"
     ],
     "method": "Statement/Minutes/Chair base weights are 35/40/25. Missing documents are excluded and the remaining weights are renormalized. Published Minutes from a prior meeting remain research evidence but receive zero weight in the current-meeting score. SEP is a directional adjustment, not a probability or trading signal."
   },
   "fed_score": {
-    "score": 61.9,
-    "base_score": 56.9,
-    "sep_adjustment": 5.0,
-    "classification": "MODERATELY HAWKISH"
+    "score": 52.0,
+    "base_score": 52.0,
+    "sep_adjustment": 0.0,
+    "classification": "NEUTRAL"
   },
   "beige_book": {
     "issue_date": null,
@@ -516,7 +515,7 @@
     "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
     "available": true,
     "information_cutoff_date": "2026-11-16",
-    "retrieved_at": "2026-12-09T18:58:44.047665+00:00",
+    "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
     "catalog_verified": true,
     "latest_publication_date": "2026-11-25",
     "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -600,7 +599,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-11-16",
-      "retrieved_at": "2026-12-09T18:58:44.047665+00:00",
+      "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -614,7 +613,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-10-05",
-      "retrieved_at": "2026-12-09T18:58:44.227636+00:00",
+      "retrieved_at": "2026-12-10T14:38:28.932160+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "379f3c32a6a6a251fa1acac6b4edd45d2bc865b1ff6533a30e71fa28e79a72ef"
@@ -675,10 +674,10 @@
   "evidence_dates": {
     "statement": {
       "available": true,
-      "meeting_date": "2026-10-28",
-      "publication_date": "2026-10-28",
-      "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-      "latest_publication_date": "2026-10-28",
+      "meeting_date": "2026-12-09",
+      "publication_date": "2026-12-09",
+      "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+      "latest_publication_date": "2026-12-09",
       "catalog_verified": true
     },
     "minutes": {
@@ -691,24 +690,24 @@
     },
     "chair_press": {
       "available": true,
-      "meeting_date": "2026-10-28",
-      "publication_date": null,
-      "publication_date_source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
-      "latest_publication_date": null,
+      "meeting_date": "2026-12-09",
+      "publication_date": "2026-12-09",
+      "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+      "latest_publication_date": "2026-12-09",
       "catalog_verified": true,
-      "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+      "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "meeting_verified": true,
-      "latest_meeting_date": "2026-10-28",
-      "retrieved_at": "2026-12-09T18:58:42.375377+00:00",
-      "pdf_sha256": "c3a57e922ff5db0f6ca37c79c6fb34b8a8feb4f5a89fcd8f05eea740d7fc4da0",
+      "latest_meeting_date": "2026-12-09",
+      "retrieved_at": "2026-12-10T14:38:26.978457+00:00",
+      "pdf_sha256": "e2c481b5ae132a80ec981da691da20795c61b4b79f5c2fe1dde1db029cf9b097",
       "availability_basis": "VERIFIED_PDF_RETRIEVAL"
     },
     "sep": {
       "available": true,
-      "meeting_date": "2026-09-16",
-      "publication_date": "2026-09-16",
-      "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
-      "latest_publication_date": "2026-09-16",
+      "meeting_date": "2026-12-09",
+      "publication_date": "2026-12-09",
+      "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+      "latest_publication_date": "2026-12-09",
       "catalog_verified": true
     },
     "beige_book": {
@@ -720,7 +719,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-11-16",
-      "retrieved_at": "2026-12-09T18:58:44.047665+00:00",
+      "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -730,82 +729,11 @@
     "statement": {
       "available": true,
       "previous": {
-        "meeting_date": "2026-09-16",
-        "publication_date": "2026-09-16",
-        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
-        "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20260916.htm",
-        "retrieved_at": "2026-12-09T18:58:44.232639+00:00",
-        "available": true,
-        "scope": "OFFICIAL_STATEMENT",
-        "content_sha256": "fc27d85fa8d02c2afe3ef5e54416802aac2fa1d2b926b26424f0fbf70842367b",
-        "facts": {
-          "policy_action": {
-            "value": "RAISE",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
-          },
-          "target_range": {
-            "value": [
-              3.75,
-              4.0
-            ],
-            "unit": "percent",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
-          },
-          "vote": {
-            "value": "12–0",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
-          }
-        },
-        "topics": {
-          "inflation": {
-            "label": "Inflation and prices",
-            "evidence": [
-              "Inflation remains elevated."
-            ]
-          },
-          "labor": {
-            "label": "Labor market",
-            "evidence": [
-              "Job gains have kept pace with the workforce, and the unemployment rate has changed little."
-            ]
-          },
-          "growth": {
-            "label": "Growth and demand",
-            "evidence": [
-              "Economic activity is expanding at a solid pace.",
-              "Productivity growth is strong, and capital investment is robust."
-            ]
-          },
-          "risks": {
-            "label": "Balance of risks",
-            "evidence": [
-              "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient."
-            ]
-          },
-          "policy": {
-            "label": "Policy and guidance",
-            "evidence": [
-              "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
-            ]
-          },
-          "liquidity": {
-            "label": "Balance sheet and liquidity",
-            "evidence": [
-              "The Committee is continuing its policy of maintaining ample reserves in the banking system."
-            ]
-          },
-          "credit": {
-            "label": "Credit and financial conditions",
-            "evidence": []
-          }
-        }
-      },
-      "current": {
         "meeting_date": "2026-10-28",
         "publication_date": "2026-10-28",
         "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-        "retrieved_at": "2026-12-09T18:58:44.232639+00:00",
+        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
         "available": true,
         "scope": "OFFICIAL_STATEMENT",
         "content_sha256": "e22a52d380060ec6baf0af35114f3d5d8ee9f4930ad5f6dcbce0e8af782bfbe2",
@@ -874,15 +802,87 @@
           }
         }
       },
+      "current": {
+        "meeting_date": "2026-12-09",
+        "publication_date": "2026-12-09",
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
+        "available": true,
+        "scope": "OFFICIAL_STATEMENT",
+        "content_sha256": "fd846edc204ad141ea827be3ae845ab39360ca365942b0a59fb66e9834ef5483",
+        "facts": {
+          "policy_action": {
+            "value": "RAISE",
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+          },
+          "target_range": {
+            "value": [
+              4.0,
+              4.25
+            ],
+            "unit": "percent",
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+          },
+          "vote": {
+            "value": "12–0",
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+          }
+        },
+        "topics": {
+          "inflation": {
+            "label": "Inflation and prices",
+            "evidence": [
+              "Inflation remains elevated.",
+              "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal."
+            ]
+          },
+          "labor": {
+            "label": "Labor market",
+            "evidence": [
+              "Job gains have kept pace with the workforce, and the unemployment rate has changed little."
+            ]
+          },
+          "growth": {
+            "label": "Growth and demand",
+            "evidence": [
+              "Economic activity is expanding at a strong pace.",
+              "Productivity growth is strong, and capital investment is robust."
+            ]
+          },
+          "risks": {
+            "label": "Balance of risks",
+            "evidence": [
+              "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient."
+            ]
+          },
+          "policy": {
+            "label": "Policy and guidance",
+            "evidence": [
+              "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+            ]
+          },
+          "liquidity": {
+            "label": "Balance sheet and liquidity",
+            "evidence": [
+              "The Committee is continuing its policy of maintaining ample reserves in the banking system."
+            ]
+          },
+          "credit": {
+            "label": "Credit and financial conditions",
+            "evidence": []
+          }
+        }
+      },
       "metrics": {
         "policy_action": {
           "previous": {
-            "value": "RAISE",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
-          },
-          "current": {
             "value": "HOLD",
             "evidence": "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+          },
+          "current": {
+            "value": "RAISE",
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
           },
           "change": null,
           "status": "CHANGED"
@@ -894,31 +894,31 @@
               4.0
             ],
             "unit": "percent",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
           },
           "current": {
             "value": [
-              3.75,
-              4.0
+              4.0,
+              4.25
             ],
             "unit": "percent",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
           },
           "change": [
-            0.0,
-            0.0
+            25.0,
+            25.0
           ],
           "change_unit": "basis points",
-          "status": "UNCHANGED"
+          "status": "CHANGED"
         },
         "vote": {
           "previous": {
-            "value": "12–0",
-            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
-          },
-          "current": {
             "value": "10–2",
             "evidence": "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+          },
+          "current": {
+            "value": "12–0",
+            "evidence": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
           },
           "change": null,
           "status": "CHANGED"
@@ -934,9 +934,9 @@
               "status": "SAME_WORDING"
             },
             {
-              "previous": null,
-              "current": "The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "previous": "The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal.",
+              "current": "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+              "status": "WORDING_CHANGED"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -956,9 +956,9 @@
           "label": "Growth and demand",
           "pairs": [
             {
-              "previous": "Economic activity is expanding at a solid pace.",
+              "previous": "Economic activity is expanding at a strong pace.",
               "current": "Economic activity is expanding at a strong pace.",
-              "status": "WORDING_CHANGED"
+              "status": "SAME_WORDING"
             },
             {
               "previous": "Productivity growth is strong, and capital investment is robust.",
@@ -983,19 +983,19 @@
           "label": "Policy and guidance",
           "pairs": [
             {
-              "previous": "The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
-              "current": "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+              "previous": "The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote: The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+              "current": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
-              "current": "Voting against the monetary policy action were Lisa D.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "previous": "Voting against the monetary policy action were Lisa D.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
             },
             {
-              "previous": null,
-              "current": "Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "previous": "Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -1027,7 +1027,7 @@
         "publication_date": "2026-10-07",
         "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "retrieved_at": "2026-12-09T18:58:44.232639+00:00",
+        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
         "available": true,
         "scope": "OFFICIAL_MINUTES",
         "content_sha256": "4f0b4e408957310dcb4c60fc83d12a4afdd57399be1ae7bb1a8d47db22972407",
@@ -1262,7 +1262,7 @@
         "publication_date": "2026-11-18",
         "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "retrieved_at": "2026-12-09T18:58:44.232639+00:00",
+        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
         "available": true,
         "scope": "OFFICIAL_MINUTES",
         "content_sha256": "8c6177a4713326f4d0445f92035e18bc40b6fadd98435af54cb7350eb3021381",
@@ -2792,147 +2792,14 @@
     "chair_press": {
       "available": true,
       "previous": {
-        "meeting_date": "2026-09-16",
-        "publication_date": null,
-        "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260916.pdf",
-        "publication_date_source": null,
-        "retrieved_at": "2026-12-09T18:58:43.131814+00:00",
-        "available": true,
-        "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
-        "content_sha256": "b96650f08db348d43dd5e24d2fa0610fb4192aaeec7b9ad3ea9432705f5f86e1",
-        "facts": {
-          "policy_action": {
-            "value": "RAISE",
-            "evidence": "In the meeting just concluded, the FOMC decided to raise the target range for the federal funds rate by a ¼ percentage point to 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate."
-          },
-          "target_range": {
-            "value": [
-              3.75,
-              4.0
-            ],
-            "unit": "percent",
-            "evidence": "In the meeting just concluded, the FOMC decided to raise the target range for the federal funds rate by a ¼ percentage point to 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate."
-          },
-          "vote": {
-            "value": "UNANIMOUS",
-            "evidence": "The Committee’s unanimous vote shows our resolve to achieve price stability on a timelier basis."
-          }
-        },
-        "topics": {
-          "inflation": {
-            "label": "Inflation and prices",
-            "evidence": [
-              "But inflation remains elevated.",
-              "Yet, for more than five years, inflation has been running above target.",
-              "The plain fact is that inflation is too high and has been for too long.",
-              "This summer’s inflation readings do not tell me that underlying trends have meaningfully improved.",
-              "Based on the most recent CPI and PPI data, the 12-month change in total PCE prices likely was around 3.6 percent in August.",
-              "Core PCE and CPI prices are running at about 3.2 and 2.4 percent, respectively.",
-              "Since my first FOMC meeting as Chairman in June, my colleagues and I have been unequivocal in our commitment to price stability and to our 2 percent PCE inflation objective.",
-              "At our July meeting, we all agreed that inflation remained too high, and we expressed our joint readiness to act as circumstances might require.",
-              "We must be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
-              "We aim to ensure that credit and financial conditions are consistent over time with our mandate, that relative price changes in some sectors of the economy do not broaden, that inflation compensation in market prices stays low, and that inflation expectations remain well anchored.",
-              "Total PCE inflation runs at 3.7 percent this year and falls to 2.3 percent next year.",
-              "Inflation risks are to the upside while labor risks are roughly balanced.",
-              "In my meetings these last few weeks—i n Jackson Hole; in Asheville at the G-20 meeting, which the U.S. hosted; and at a central bank conference in Basel—i t was evident that most advanced economies are facing price pressures.",
-              "Second, inflation trends— I said in Jackson Hole, trends matter.",
-              "My judgment some weeks ago was, the inflation summer trends weren’t passing the test.",
-              "I was not waiting breathlessly on what any particular data was, whether it was retail sales this morning or a CPI “print” last week.",
-              "In the macroeconomics, we tend to look at aggregates around here, aggregate GDP, overall labor market trends, the state of inflation.",
-              "And stable prices, an environment where inflation is running consistent with our 2 percent objective, offers good news.",
-              "But we do have responsibility for stable prices— as I’ve said before, inflation is a, is a choice—and today we took a step in delivering it.",
-              "What I heard around the table from most of the advanced economies is they’re suffering from price pressures, too.",
-              "When foreign central banks make decisions, where they’re confronted with higher prices, and they choose, consistent with their remit, to raise rates, then they’re helping to quash inflation in their countries.",
-              "Inflation is the problem."
-            ]
-          },
-          "labor": {
-            "label": "Labor market",
-            "evidence": [
-              "Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
-              "The jobless—the jobless rate remains low at around 4.1 percent, and both job openings and weekly hours have been increasing.",
-              "Unemployment claims, on a four-week moving average, are running at levels consistent with full employment.",
-              "The unemployment rate holds steady at about 4.1 percent.",
-              "Those who are least well off have the most to gain from a durable expansion, a solid labor market, and stable prices.",
-              "We at the Fed are unwavering in our vital and straightforward purpose: full employment and price stability, and a thriving American economy that sets the standard for the world.",
-              "We made this decision today based on our assessment of the situation, based on our assessment of the trajectory for employment, based on our judgment on the strength of the economy.",
-              "Moreover, I would say, because of the underlying strength of the economy, because we are, as I mentioned, largely acting consistent with full employment, we can be focused on stable prices.",
-              "In the macroeconomics, we tend to look at aggregates around here, aggregate GDP, overall labor market trends, the state of inflation.",
-              "Ask ourselves, is the country running more or less at full employment?",
-              "That doesn’t mean that individuals aren’t searching for a job, but in aggregate, we’re running more or less at full employment.",
-              "Because that way, when they get their wages, they can put their head above water and deliver real take-home pay increases.",
-              "First, we believe that the unemployment rate is basically running consistent with full employment.",
-              "I don’t believe that the two parts of our mandate, price stability and full employment, are working at cross purposes over the medium term."
-            ]
-          },
-          "growth": {
-            "label": "Growth and demand",
-            "evidence": [
-              "As noted in the policy statement, released just a short while ago, economic activity is expanding at a solid pace.",
-              "Productivity growth—strong; and capital investment is robust.",
-              "New hiring, private-sector earnings, business capital investment—each of these markers ha s improved in recent months and is pointing in a good direction.",
-              "In the summary’s median projections, real GDP rises at 2.3 percent this year, 2.4 percent next year.",
-              "First, I would say a good majority of my colleagues seven weeks ago thought seven weeks is a good investment.",
-              "In the macroeconomics, we tend to look at aggregates around here, aggregate GDP, overall labor market trends, the state of inflation.",
-              "Price stability is foundational to economic growth, and I think we took an important step today to deliver it.",
-              "So economic growth—that is ensuring continuous, sustainable, durable, economic growth—that ’s the business we’re in.",
-              "And the job we did today, the job we’ll continue to do, is to ensure price stability, which can mean that sustainable, durable, economic growth can go on for longer."
-            ]
-          },
-          "risks": {
-            "label": "Balance of risks",
-            "evidence": [
-              "While uncertainty remains elevated—owing, in part, to geopolitical developments—domestic spending has been resilient .",
-              "Consider the geopolitical landscape of shocks and uncertainty, and you begin to appreciate the resilience of the U.S. economy.",
-              "Inflation risks are to the upside while labor risks are roughly balanced.",
-              "It’s the risk-free asset upon which every price of virtually every asset in the world is related to.",
-              "But the policy decisions that are made about the risks and rewards, the challenges and opportunities, those are decisions made by other parts of the government."
-            ]
-          },
-          "policy": {
-            "label": "Policy and guidance",
-            "evidence": [
-              "In the meeting just concluded, the FOMC decided to raise the target range for the federal funds rate by a ¼ percentage point to 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate.",
-              "So we removed a dose of accommodation.",
-              "Last month in Wyoming, I expressed my commitment to a monetary policy discipline, not to a decision.",
-              "This won’t surprise you: I’m not in the forward guidance business.",
-              "We removed a dose of accommodation so that financial and credit conditions would be more consistent with our ultimate objectives.",
-              "And we did it in part by removing the dose of accommodation that I—that I mentioned before.",
-              "My business is to not give forward guidance."
-            ]
-          },
-          "liquidity": {
-            "label": "Balance sheet and liquidity",
-            "evidence": [
-              "The Committee is continuing its policy of maintaining ample reserves in the banking system."
-            ]
-          },
-          "credit": {
-            "label": "Credit and financial conditions",
-            "evidence": [
-              "Credit flows have been robust, particularly for businesses.",
-              "And, as I said at the policy symposium in Jackson Hole, I would be hard pressed to describe broad financial conditions as restrictive.",
-              "We aim to ensure that credit and financial conditions are consistent over time with our mandate, that relative price changes in some sectors of the economy do not broaden, that inflation compensation in market prices stays low, and that inflation expectations remain well anchored.",
-              "I’ve described previously I found it difficult to describe financial conditions as restrictive.",
-              "We removed a dose of accommodation so that financial and credit conditions would be more consistent with our ultimate objectives.",
-              "But why did yields rise, let’s say, since the last FOMC meeting until this?",
-              "This is a complicated set of things that are affecting the most important asset anywhere in the world, the 10-year Treasury.",
-              "Part of the reason why we’ve seen, over the course of 2026, long-term yields go up is, the economy has strengthened.",
-              "And so the competition for capital is real, and I think it partly explains the increase in yields.",
-              "The situation hot spots around the world are driving long-term yields."
-            ]
-          }
-        }
-      },
-      "current": {
         "meeting_date": "2026-10-28",
         "publication_date": null,
         "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
         "publication_date_source": null,
-        "retrieved_at": "2026-12-09T18:58:42.375377+00:00",
+        "retrieved_at": "2026-12-10T14:38:27.895668+00:00",
         "available": true,
-        "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
-        "content_sha256": "04fc6b1cf796ff93e36c6b7109c881d1ef9337e505f84b882111edb462f90376",
+        "scope": "OPENING_STATEMENT",
+        "content_sha256": "0dd77042dee3044b712689293560374bcc70b3c79644654cf9d04de68613845e",
         "facts": {
           "policy_action": {
             "value": "HOLD",
@@ -2956,21 +2823,7 @@
               "And yet Americans, of course, are still dealing with inflation that has been running above the Committee’s objective for close to six years.",
               "It’s our responsibility to get inflation down.",
               "But inflation is too high.",
-              "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored.",
-              "Ensuring price stability, Colby, quashing inflation is not about some fixed individual date on a calendar.",
-              "If it were about those two things, this job would be easier and we wouldn’t be suffering from nearly six years of inflation above target.",
-              "First thing we did when we showed up, with my colleagues, is we doubled down on the 2 percent inflation target.",
-              "We said: “We own it, we’re taking responsibility for it, and if you think that we’re tolerating some inflation target somewhere in the 2s, let us disabuse you of it.” That was the first part of this new monetary medicine.",
-              "Inflation compensation as measured by swaps prices, many other measures—inflation compensation is going in the right way.",
-              "Inflation expectations—the world is quite unsettled.",
-              "I mentioned, I think at a prior press conference, if you were trying to do the most harm to the least well-off among us, you would let the last six years of inflation above the Fed’s target—usually well above the Fed’s target —you’d let that continue.",
-              "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
-              "Yeah, so what I can do is tell you there’s no soft inflation target.",
-              "There’s no implicit inflation target.",
-              "There’s a target of price stability, and it’s 2 percent as measured by PCE.",
-              "It took six years to—for inflation to have the effect on consumers that you reference.",
-              "And so inflation’s gone up and expectations in the very near term, because they’re doing what we’re doing—interrogating reality.",
-              "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder."
+              "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored."
             ]
           },
           "labor": {
@@ -2980,8 +2833,7 @@
               "What about the jobless rate?",
               "The jobless rate is lower than a year ago, and payroll growth is noticeably above last year’s pace.",
               "The four-week moving average of unemployment insurance claims continues to run at the lowest level in generations.",
-              "So on the employment side of the Fed’s dual mandate, conditions are quite positive.",
-              "The mandate was: Deliver stable prices and deliver full employment, all in the context of financial stability."
+              "So on the employment side of the Fed’s dual mandate, conditions are quite positive."
             ]
           },
           "growth": {
@@ -2994,22 +2846,13 @@
               "And the third quarter appears to have brought an even more rapid advance, led by healthy consumer spending, likely running above 3 percent growth, and business investment—investment , likely rising at about a double-digit pace.",
               "Capital expenditures are at a historically high share of GDP.",
               "High-tech investment is leading the acceleration.",
-              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
-              "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
-              "On November 16th, the Productivity and Jobs Task Force will be doing a field hearing, inviting a broad range of people who have strong views.",
-              "Is this a productivity miracle that’s going to happen, or will it happen slowly?",
-              "So on the thrust of your question of— with respect to the new technology and this investment surge, do interest rates matter?",
-              "My judgment is we have seen an improvement in productivity; we can’t measure it precisely.",
-              "I think most of that change in productivity precedes everything we’re talking about— super intelligence.",
-              "But productivity has been moving higher in the economy, however imperfectly measured, I think, for a couple of years.",
-              "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder."
+              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability."
             ]
           },
           "risks": {
             "label": "Balance of risks",
             "evidence": [
-              "While uncertainty remains—owing, in part, to geopolitical developments—domestic spending has been resilient.",
-              "Interest rates have rolled over to the downside."
+              "While uncertainty remains—owing, in part, to geopolitical developments—domestic spending has been resilient."
             ]
           },
           "policy": {
@@ -3017,34 +2860,120 @@
             "evidence": [
               "And at every turn, good or bad, our job is to get monetary policy right.",
               "But in 2027, one meeting will focus exclusively on broad monetary policy strategy, with neither a vote on the federal funds rate nor a policy statement anticipated.",
-              "It’s yet another change to get the conduct of monetary policy on the right track.",
-              "And it’s about a monetary policy strategy.",
-              "This is how we think about how monetary policy should work.",
-              "We removed a dose of accommodation.",
-              "If we had a firm conclusion about the conduct of monetary policy, we’d announce it to much fanfare today.",
-              "Now, they gave us some other homework to do on supervision and regulation and payments, but I presume you’re talking about monetary policy.",
-              "I don’t believe in forward guidance, absent exigent circumstances, absent a crisis.",
-              "I have to give that caveat because in the darkest days of the 2008 financial crisis, in part using some literature and thinking from a very recent Nobel Prize winner, that kind of forward guidance is actually quite helpful.",
-              "When we removed a dose of accommodation, I don’t know, six weeks ago—we don’t have perfect foresight on what financial markets are going to do with it—but broadly I would say, the effects on financial markets, on financial market conditions broadly, were consistent with my expectations."
+              "It’s yet another change to get the conduct of monetary policy on the right track."
             ]
           },
           "liquidity": {
             "label": "Balance sheet and liquidity",
-            "evidence": [
-              "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
-              "He and I met actually about 20 years ago amid the Global Financial Crisis, as it would come to be known, and I remember—this is a generation ago—discussions with him about the use of the balance sheet in exigent circumstances like we had then.",
-              "At this point, the balance sheet is solely within the four walls of the Balance Sheet Task Force.",
-              "And, and if we decide to make changes in the balance sheet, it’ll be after a serious consideration of their proposals and their recommendations."
-            ]
+            "evidence": []
           },
           "credit": {
             "label": "Credit and financial conditions",
             "evidence": [
               "Since our policy action in September, we have started to see some changes in financial and credit conditions.",
-              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
-              "You’ve seen credit spreads for certain assets widen out, gap out.",
-              "For others, you’ve seen some tightening in financial conditions but not significantly.",
-              "The dominant means in which this policy is going to be put into practice is we are tightening financial conditions."
+              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability."
+            ]
+          }
+        }
+      },
+      "current": {
+        "meeting_date": "2026-12-09",
+        "publication_date": "2026-12-09",
+        "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+        "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+        "retrieved_at": "2026-12-10T14:38:26.978457+00:00",
+        "available": true,
+        "scope": "OPENING_STATEMENT",
+        "content_sha256": "37d7e4d63711a6cb7eae166785a64afba50a78e2706d4cf086781b72fb24af2f",
+        "facts": {
+          "vote": {
+            "value": "UNANIMOUS",
+            "evidence": "This morning, by unanimous vote, the FOMC decided to raise the federal funds rate by ¼ percentage point to 4 to 4¼ percent, in support of the Federal Reserve’s dual mandate."
+          }
+        },
+        "topics": {
+          "inflation": {
+            "label": "Inflation and prices",
+            "evidence": [
+              "But inflation remains elevated.",
+              "Today’s policy action will help support a timely return of inflation to the Committee’s 2 percent goal.",
+              "Total PCE inflation runs at 3.7 percent this year, falling to 2.4 percent next year.",
+              "Inflation, meanwhile, has remained too high.",
+              "The most recent headline numbers show the 12-month change in PCE prices rose at 3.8 percent, and core prices 3.3 percent.",
+              "If I were to look at the 199 individual components of PCE price measures over the past 12 months, what do we find?",
+              "Fifty-two percent of those goods and services showed price increases above 3 percent.",
+              "But consumers are showing their resilience, and they will be the biggest beneficiaries of lower inflation.",
+              "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
+              "Since our rate decision in September, the dollar has appreciated by nearly 5 percent on a trade- weighted basis, putting downward pressure on inflation largely through lower import prices.",
+              "Beyond that, however, forward-looking market-based measures of inflation have moved in the right direction.",
+              "The decline in inflation compensation has coincided with declines in energy and a broad range of other commodity prices.",
+              "And longer-term measures of inflation compensation?",
+              "My standard for policy action is the one I defined in the Jackson Hole framework: We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
+              "We’re using our tools to lower inflation.",
+              "Inflation is a problem not confined to our shores."
+            ]
+          },
+          "labor": {
+            "label": "Labor market",
+            "evidence": [
+              "Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
+              "The unemployment rate ends this year at 4.1 percent and next year, just a touch higher, at 4.2.",
+              "We observe a labor market that’s close to full employment.",
+              "Last Friday’s report shows a jobless rate that remains around 4 percent, a testament to economic strength.",
+              "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
+              "In a vigorous, resilient economy quite near full employment, our aim is to make this period of expansion longer, more durable, and more far- reaching."
+            ]
+          },
+          "growth": {
+            "label": "Growth and demand",
+            "evidence": [
+              "Economic activity is expanding at a strong pace.",
+              "Productivity growth is strong, and capital investment remains robust.",
+              "In the Summary’s median projections, real GDP rises at 2.9 percent this year and 2.5 percent next year.",
+              "Real GDP advanced in the third quarter at an annual rate over 4 percent, and growth in the fourth quarter appears to be quite strong as well.",
+              "Consumer spending remains resilient, and business fixed investment—a subject we’ve talked about frequently—continues to expand at a remarkable pace.",
+              "While investment growth is relatively broad-based, the technology sector remains the largest driver.",
+              "Financial markets, too—they’re experiencing bouts of volatility, as market participants scrutinize some individual firms and some sectors, querying in some cases whether the scale of investment will be justified by expected revenues."
+            ]
+          },
+          "risks": {
+            "label": "Balance of risks",
+            "evidence": [
+              "But uncertainty remains elevated— owing, in part, to geopolitical developments.",
+              "At the Fed we are alert to these risks.",
+              "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
+              "Tighter policy might also cause higher and more disparate risk premiums in certain parts of the equity and debt markets."
+            ]
+          },
+          "policy": {
+            "label": "Policy and guidance",
+            "evidence": [
+              "Among these principles, I emphasized that monetary policy must do its part to ensure that the aggregate demand side of the economy is broadly consistent with aggregate supply.",
+              "Now, again, these numbers aren’t perfect, and they’re backward-looking by definition, but they point to an economy that, while quite strong overall, has some supply and demand imbalances—a result, in part, of shocks and past monetary policy decisions.",
+              "To understand how our recent policies are working to reduce inflationary pressures, let’s assess common transmission mechanisms of monetary policy.",
+              "Monetary policy affects borrowing costs throughout the economy.",
+              "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
+              "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
+              "So, by unanimous vote just earlier today, we removed a second dose of accommodation.",
+              "In the weeks to come, we’ll start to receive some of the findings of the Task Forces you’ve heard me speak about from this podium, we’ll be considering changes to improve the conduct of monetary policy, and taking appropriate action as circumstances require."
+            ]
+          },
+          "liquidity": {
+            "label": "Balance sheet and liquidity",
+            "evidence": []
+          },
+          "credit": {
+            "label": "Credit and financial conditions",
+            "evidence": [
+              "Most transmission channels operate through financial conditions of one kind or another.",
+              "It might also bring about stricter bank lending standards to certain firms and for some activities.",
+              "Since our policy action in September, it’s clear that financial conditions have tightened for some businesses and households.",
+              "While 10-year yields are basically flat since then, what do we see?",
+              "Spreads on the lowest-rated corporate bonds have increased rather considerably—that is, the least capitalized firms are finding credit somewhat harder to come by.",
+              "Borrowing costs for mortgages and consumer credit are up just a bit.",
+              "Now, it’s not the Fed’s role to make pronouncements on the dollar—that’s the province of the Treasury Secretary and, of course, of the President.",
+              "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
+              "And while the tightening has been substantial for some firms and some sectors, I would be hard-pressed to characterize overall financial conditions as tight."
             ]
           }
         }
@@ -3052,15 +2981,12 @@
       "metrics": {
         "policy_action": {
           "previous": {
-            "value": "RAISE",
-            "evidence": "In the meeting just concluded, the FOMC decided to raise the target range for the federal funds rate by a ¼ percentage point to 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate."
-          },
-          "current": {
             "value": "HOLD",
             "evidence": "This morning, the FOMC decided to maintain the target rate for the federal funds rate at 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate."
           },
+          "current": null,
           "change": null,
-          "status": "CHANGED"
+          "status": "NOT_COMPARABLE"
         },
         "target_range": {
           "previous": {
@@ -3069,29 +2995,18 @@
               4.0
             ],
             "unit": "percent",
-            "evidence": "In the meeting just concluded, the FOMC decided to raise the target range for the federal funds rate by a ¼ percentage point to 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate."
-          },
-          "current": {
-            "value": [
-              3.75,
-              4.0
-            ],
-            "unit": "percent",
             "evidence": "This morning, the FOMC decided to maintain the target rate for the federal funds rate at 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate."
           },
-          "change": [
-            0.0,
-            0.0
-          ],
-          "change_unit": "basis points",
-          "status": "UNCHANGED"
+          "current": null,
+          "change": null,
+          "status": "NOT_COMPARABLE"
         },
         "vote": {
-          "previous": {
+          "previous": null,
+          "current": {
             "value": "UNANIMOUS",
-            "evidence": "The Committee’s unanimous vote shows our resolve to achieve price stability on a timelier basis."
+            "evidence": "This morning, by unanimous vote, the FOMC decided to raise the federal funds rate by ¼ percentage point to 4 to 4¼ percent, in support of the Federal Reserve’s dual mandate."
           },
-          "current": null,
           "change": null,
           "status": "NOT_COMPARABLE"
         }
@@ -3106,119 +3021,79 @@
               "status": "SAME_WORDING"
             },
             {
-              "previous": "When foreign central banks make decisions, where they’re confronted with higher prices, and they choose, consistent with their remit, to raise rates, then they’re helping to quash inflation in their countries.",
-              "current": "The Committee believes that the accumulation of more information will help it determine the policy stance appropriate to ensure a timely return of inflation to the 2 percent goal.",
+              "previous": "The Committee believes that the accumulation of more information will help it determine the policy stance appropriate to ensure a timely return of inflation to the 2 percent goal.",
+              "current": "Today’s policy action will help support a timely return of inflation to the Committee’s 2 percent goal.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "Yet, for more than five years, inflation has been running above target.",
-              "current": "And yet Americans, of course, are still dealing with inflation that has been running above the Committee’s objective for close to six years.",
+              "previous": "But inflation is too high.",
+              "current": "Total PCE inflation runs at 3.7 percent this year, falling to 2.4 percent next year.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "But we do have responsibility for stable prices— as I’ve said before, inflation is a, is a choice—and today we took a step in delivering it.",
-              "current": "It’s our responsibility to get inflation down.",
+              "previous": "It’s our responsibility to get inflation down.",
+              "current": "Inflation, meanwhile, has remained too high.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "Inflation is the problem.",
-              "current": "But inflation is too high.",
+              "previous": "And yet Americans, of course, are still dealing with inflation that has been running above the Committee’s objective for close to six years.",
+              "current": "The most recent headline numbers show the 12-month change in PCE prices rose at 3.8 percent, and core prices 3.3 percent.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "We aim to ensure that credit and financial conditions are consistent over time with our mandate, that relative price changes in some sectors of the economy do not broaden, that inflation compensation in market prices stays low, and that inflation expectations remain well anchored.",
-              "current": "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "Second, inflation trends— I said in Jackson Hole, trends matter.",
-              "current": "Ensuring price stability, Colby, quashing inflation is not about some fixed individual date on a calendar.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "What I heard around the table from most of the advanced economies is they’re suffering from price pressures, too.",
-              "current": "If it were about those two things, this job would be easier and we wouldn’t be suffering from nearly six years of inflation above target.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "Since my first FOMC meeting as Chairman in June, my colleagues and I have been unequivocal in our commitment to price stability and to our 2 percent PCE inflation objective.",
-              "current": "First thing we did when we showed up, with my colleagues, is we doubled down on the 2 percent inflation target.",
+              "previous": "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored.",
+              "current": "If I were to look at the 199 individual components of PCE price measures over the past 12 months, what do we find?",
               "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
-              "current": "We said: “We own it, we’re taking responsibility for it, and if you think that we’re tolerating some inflation target somewhere in the 2s, let us disabuse you of it.” That was the first part of this new monetary medicine.",
+              "current": "Fifty-two percent of those goods and services showed price increases above 3 percent.",
               "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "This summer’s inflation readings do not tell me that underlying trends have meaningfully improved.",
-              "current": "Inflation compensation as measured by swaps prices, many other measures—inflation compensation is going in the right way.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "Inflation risks are to the upside while labor risks are roughly balanced.",
-              "current": "Inflation expectations—the world is quite unsettled.",
-              "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
-              "current": "I mentioned, I think at a prior press conference, if you were trying to do the most harm to the least well-off among us, you would let the last six years of inflation above the Fed’s target—usually well above the Fed’s target —you’d let that continue.",
+              "current": "But consumers are showing their resilience, and they will be the biggest beneficiaries of lower inflation.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "At our July meeting, we all agreed that inflation remained too high, and we expressed our joint readiness to act as circumstances might require.",
-              "current": "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "The plain fact is that inflation is too high and has been for too long.",
-              "current": "Yeah, so what I can do is tell you there’s no soft inflation target.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "Since our rate decision in September, the dollar has appreciated by nearly 5 percent on a trade- weighted basis, putting downward pressure on inflation largely through lower import prices.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "Total PCE inflation runs at 3.7 percent this year and falls to 2.3 percent next year.",
-              "current": "There’s no implicit inflation target.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "Beyond that, however, forward-looking market-based measures of inflation have moved in the right direction.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "Core PCE and CPI prices are running at about 3.2 and 2.4 percent, respectively.",
-              "current": "There’s a target of price stability, and it’s 2 percent as measured by PCE.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "The decline in inflation compensation has coincided with declines in energy and a broad range of other commodity prices.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "We must be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
-              "current": "It took six years to—for inflation to have the effect on consumers that you reference.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "And longer-term measures of inflation compensation?",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "My judgment some weeks ago was, the inflation summer trends weren’t passing the test.",
-              "current": "And so inflation’s gone up and expectations in the very near term, because they’re doing what we’re doing—interrogating reality.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "My standard for policy action is the one I defined in the Jackson Hole framework: We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "And stable prices, an environment where inflation is running consistent with our 2 percent objective, offers good news.",
-              "current": "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "We’re using our tools to lower inflation.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "Based on the most recent CPI and PPI data, the 12-month change in total PCE prices likely was around 3.6 percent in August.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "In my meetings these last few weeks—i n Jackson Hole; in Asheville at the G-20 meeting, which the U.S. hosted; and at a central bank conference in Basel—i t was evident that most advanced economies are facing price pressures.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "I was not waiting breathlessly on what any particular data was, whether it was retail sales this morning or a CPI “print” last week.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "In the macroeconomics, we tend to look at aggregates around here, aggregate GDP, overall labor market trends, the state of inflation.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "Inflation is a problem not confined to our shores.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -3232,69 +3107,29 @@
               "status": "SAME_WORDING"
             },
             {
-              "previous": "Ask ourselves, is the country running more or less at full employment?",
-              "current": "What about the jobless rate?",
+              "previous": "The four-week moving average of unemployment insurance claims continues to run at the lowest level in generations.",
+              "current": "The unemployment rate ends this year at 4.1 percent and next year, just a touch higher, at 4.2.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "The jobless—the jobless rate remains low at around 4.1 percent, and both job openings and weekly hours have been increasing.",
-              "current": "The jobless rate is lower than a year ago, and payroll growth is noticeably above last year’s pace.",
+              "previous": "What about the jobless rate?",
+              "current": "We observe a labor market that’s close to full employment.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "The unemployment rate holds steady at about 4.1 percent.",
-              "current": "The four-week moving average of unemployment insurance claims continues to run at the lowest level in generations.",
+              "previous": "The jobless rate is lower than a year ago, and payroll growth is noticeably above last year’s pace.",
+              "current": "Last Friday’s report shows a jobless rate that remains around 4 percent, a testament to economic strength.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "Unemployment claims, on a four-week moving average, are running at levels consistent with full employment.",
-              "current": "So on the employment side of the Fed’s dual mandate, conditions are quite positive.",
+              "previous": null,
+              "current": "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "So on the employment side of the Fed’s dual mandate, conditions are quite positive.",
+              "current": "In a vigorous, resilient economy quite near full employment, our aim is to make this period of expansion longer, more durable, and more far- reaching.",
               "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "I don’t believe that the two parts of our mandate, price stability and full employment, are working at cross purposes over the medium term.",
-              "current": "The mandate was: Deliver stable prices and deliver full employment, all in the context of financial stability.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "Those who are least well off have the most to gain from a durable expansion, a solid labor market, and stable prices.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "We at the Fed are unwavering in our vital and straightforward purpose: full employment and price stability, and a thriving American economy that sets the standard for the world.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "We made this decision today based on our assessment of the situation, based on our assessment of the trajectory for employment, based on our judgment on the strength of the economy.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "Moreover, I would say, because of the underlying strength of the economy, because we are, as I mentioned, largely acting consistent with full employment, we can be focused on stable prices.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "In the macroeconomics, we tend to look at aggregates around here, aggregate GDP, overall labor market trends, the state of inflation.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "That doesn’t mean that individuals aren’t searching for a job, but in aggregate, we’re running more or less at full employment.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "Because that way, when they get their wages, they can put their head above water and deliver real take-home pay increases.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "First, we believe that the unemployment rate is basically running consistent with full employment.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -3303,87 +3138,52 @@
           "label": "Growth and demand",
           "pairs": [
             {
-              "previous": "As noted in the policy statement, released just a short while ago, economic activity is expanding at a solid pace.",
+              "previous": "Economic activity is expanding at a strong pace.",
               "current": "Economic activity is expanding at a strong pace.",
+              "status": "SAME_WORDING"
+            },
+            {
+              "previous": "Productivity growth is strong and capital investment robust.",
+              "current": "Productivity growth is strong, and capital investment remains robust.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "Productivity growth—strong; and capital investment is robust.",
-              "current": "Productivity growth is strong and capital investment robust.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "So economic growth—that is ensuring continuous, sustainable, durable, economic growth—that ’s the business we’re in.",
-              "current": "Economic growth has strengthened.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "In the summary’s median projections, real GDP rises at 2.3 percent this year, 2.4 percent next year.",
-              "current": "The GDP increase in the first half of this year was revised up from an earlier estimate of 1.8 percent up to 2.4 percent.",
+              "previous": "The GDP increase in the first half of this year was revised up from an earlier estimate of 1.8 percent up to 2.4 percent.",
+              "current": "In the Summary’s median projections, real GDP rises at 2.9 percent this year and 2.5 percent next year.",
               "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
-              "current": "And the third quarter appears to have brought an even more rapid advance, led by healthy consumer spending, likely running above 3 percent growth, and business investment—investment , likely rising at about a double-digit pace.",
+              "current": "Real GDP advanced in the third quarter at an annual rate over 4 percent, and growth in the fourth quarter appears to be quite strong as well.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "In the macroeconomics, we tend to look at aggregates around here, aggregate GDP, overall labor market trends, the state of inflation.",
-              "current": "Capital expenditures are at a historically high share of GDP.",
+              "previous": "And the third quarter appears to have brought an even more rapid advance, led by healthy consumer spending, likely running above 3 percent growth, and business investment—investment , likely rising at about a double-digit pace.",
+              "current": "Consumer spending remains resilient, and business fixed investment—a subject we’ve talked about frequently—continues to expand at a remarkable pace.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "New hiring, private-sector earnings, business capital investment—each of these markers ha s improved in recent months and is pointing in a good direction.",
-              "current": "High-tech investment is leading the acceleration.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": null,
-              "current": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "Price stability is foundational to economic growth, and I think we took an important step today to deliver it.",
-              "current": "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "previous": "High-tech investment is leading the acceleration.",
+              "current": "While investment growth is relatively broad-based, the technology sector remains the largest driver.",
               "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
-              "current": "On November 16th, the Productivity and Jobs Task Force will be doing a field hearing, inviting a broad range of people who have strong views.",
+              "current": "Financial markets, too—they’re experiencing bouts of volatility, as market participants scrutinize some individual firms and some sectors, querying in some cases whether the scale of investment will be justified by expected revenues.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": null,
-              "current": "Is this a productivity miracle that’s going to happen, or will it happen slowly?",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "previous": "Economic growth has strengthened.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
             },
             {
-              "previous": "First, I would say a good majority of my colleagues seven weeks ago thought seven weeks is a good investment.",
-              "current": "So on the thrust of your question of— with respect to the new technology and this investment surge, do interest rates matter?",
-              "status": "WORDING_CHANGED"
+              "previous": "Capital expenditures are at a historically high share of GDP.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
             },
             {
-              "previous": null,
-              "current": "My judgment is we have seen an improvement in productivity; we can’t measure it precisely.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": null,
-              "current": "I think most of that change in productivity precedes everything we’re talking about— super intelligence.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": null,
-              "current": "But productivity has been moving higher in the economy, however imperfectly measured, I think, for a couple of years.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": null,
-              "current": "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "And the job we did today, the job we’ll continue to do, is to ensure price stability, which can mean that sustainable, durable, economic growth can go on for longer.",
+              "previous": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
               "current": null,
               "status": "PREVIOUS_ONLY_EVIDENCE"
             }
@@ -3394,29 +3194,24 @@
           "label": "Balance of risks",
           "pairs": [
             {
-              "previous": "While uncertainty remains elevated—owing, in part, to geopolitical developments—domestic spending has been resilient .",
-              "current": "While uncertainty remains—owing, in part, to geopolitical developments—domestic spending has been resilient.",
+              "previous": "While uncertainty remains—owing, in part, to geopolitical developments—domestic spending has been resilient.",
+              "current": "But uncertainty remains elevated— owing, in part, to geopolitical developments.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "Inflation risks are to the upside while labor risks are roughly balanced.",
-              "current": "Interest rates have rolled over to the downside.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "At the Fed we are alert to these risks.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "Consider the geopolitical landscape of shocks and uncertainty, and you begin to appreciate the resilience of the U.S. economy.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "It’s the risk-free asset upon which every price of virtually every asset in the world is related to.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "But the policy decisions that are made about the risks and rewards, the challenges and opportunities, those are decisions made by other parts of the government.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "Tighter policy might also cause higher and more disparate risk premiums in certain parts of the equity and debt markets.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -3425,58 +3220,43 @@
           "label": "Policy and guidance",
           "pairs": [
             {
-              "previous": "Last month in Wyoming, I expressed my commitment to a monetary policy discipline, not to a decision.",
-              "current": "And at every turn, good or bad, our job is to get monetary policy right.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "In the meeting just concluded, the FOMC decided to raise the target range for the federal funds rate by a ¼ percentage point to 3¾ to 4 percent, in support of the Federal Reserve’s dual mandate.",
-              "current": "But in 2027, one meeting will focus exclusively on broad monetary policy strategy, with neither a vote on the federal funds rate nor a policy statement anticipated.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "And we did it in part by removing the dose of accommodation that I—that I mentioned before.",
-              "current": "It’s yet another change to get the conduct of monetary policy on the right track.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "We removed a dose of accommodation so that financial and credit conditions would be more consistent with our ultimate objectives.",
-              "current": "And it’s about a monetary policy strategy.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "My business is to not give forward guidance.",
-              "current": "This is how we think about how monetary policy should work.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "So we removed a dose of accommodation.",
-              "current": "We removed a dose of accommodation.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": "This won’t surprise you: I’m not in the forward guidance business.",
-              "current": "If we had a firm conclusion about the conduct of monetary policy, we’d announce it to much fanfare today.",
+              "previous": "It’s yet another change to get the conduct of monetary policy on the right track.",
+              "current": "Among these principles, I emphasized that monetary policy must do its part to ensure that the aggregate demand side of the economy is broadly consistent with aggregate supply.",
               "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
-              "current": "Now, they gave us some other homework to do on supervision and regulation and payments, but I presume you’re talking about monetary policy.",
+              "current": "Now, again, these numbers aren’t perfect, and they’re backward-looking by definition, but they point to an economy that, while quite strong overall, has some supply and demand imbalances—a result, in part, of shocks and past monetary policy decisions.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "And at every turn, good or bad, our job is to get monetary policy right.",
+              "current": "To understand how our recent policies are working to reduce inflationary pressures, let’s assess common transmission mechanisms of monetary policy.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "But in 2027, one meeting will focus exclusively on broad monetary policy strategy, with neither a vote on the federal funds rate nor a policy statement anticipated.",
+              "current": "Monetary policy affects borrowing costs throughout the economy.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
               "previous": null,
-              "current": "I don’t believe in forward guidance, absent exigent circumstances, absent a crisis.",
+              "current": "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
               "previous": null,
-              "current": "I have to give that caveat because in the darkest days of the 2008 financial crisis, in part using some literature and thinking from a very recent Nobel Prize winner, that kind of forward guidance is actually quite helpful.",
+              "current": "So, by unanimous vote just earlier today, we removed a second dose of accommodation.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
               "previous": null,
-              "current": "When we removed a dose of accommodation, I don’t know, six weeks ago—we don’t have perfect foresight on what financial markets are going to do with it—but broadly I would say, the effects on financial markets, on financial market conditions broadly, were consistent with my expectations.",
+              "current": "In the weeks to come, we’ll start to receive some of the findings of the Task Forces you’ve heard me speak about from this podium, we’ll be considering changes to improve the conduct of monetary policy, and taking appropriate action as circumstances require.",
               "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
@@ -3484,87 +3264,56 @@
         },
         "liquidity": {
           "label": "Balance sheet and liquidity",
-          "pairs": [
-            {
-              "previous": null,
-              "current": "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": null,
-              "current": "He and I met actually about 20 years ago amid the Global Financial Crisis, as it would come to be known, and I remember—this is a generation ago—discussions with him about the use of the balance sheet in exigent circumstances like we had then.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
-              "current": "At this point, the balance sheet is solely within the four walls of the Balance Sheet Task Force.",
-              "status": "WORDING_CHANGED"
-            },
-            {
-              "previous": null,
-              "current": "And, and if we decide to make changes in the balance sheet, it’ll be after a serious consideration of their proposals and their recommendations.",
-              "status": "CURRENT_ONLY_EVIDENCE"
-            }
-          ],
-          "status": "EVIDENCE_AVAILABLE"
+          "pairs": [],
+          "status": "PARTIAL_TOPIC_EVIDENCE"
         },
         "credit": {
           "label": "Credit and financial conditions",
           "pairs": [
             {
-              "previous": "And, as I said at the policy symposium in Jackson Hole, I would be hard pressed to describe broad financial conditions as restrictive.",
-              "current": "Since our policy action in September, we have started to see some changes in financial and credit conditions.",
+              "previous": "Since our policy action in September, we have started to see some changes in financial and credit conditions.",
+              "current": "Most transmission channels operate through financial conditions of one kind or another.",
               "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
-              "current": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
+              "current": "It might also bring about stricter bank lending standards to certain firms and for some activities.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "I’ve described previously I found it difficult to describe financial conditions as restrictive.",
-              "current": "You’ve seen credit spreads for certain assets widen out, gap out.",
+              "previous": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
+              "current": "Since our policy action in September, it’s clear that financial conditions have tightened for some businesses and households.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "We removed a dose of accommodation so that financial and credit conditions would be more consistent with our ultimate objectives.",
-              "current": "For others, you’ve seen some tightening in financial conditions but not significantly.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "While 10-year yields are basically flat since then, what do we see?",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "The situation hot spots around the world are driving long-term yields.",
-              "current": "The dominant means in which this policy is going to be put into practice is we are tightening financial conditions.",
-              "status": "WORDING_CHANGED"
+              "previous": null,
+              "current": "Spreads on the lowest-rated corporate bonds have increased rather considerably—that is, the least capitalized firms are finding credit somewhat harder to come by.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "Credit flows have been robust, particularly for businesses.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "Borrowing costs for mortgages and consumer credit are up just a bit.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "We aim to ensure that credit and financial conditions are consistent over time with our mandate, that relative price changes in some sectors of the economy do not broaden, that inflation compensation in market prices stays low, and that inflation expectations remain well anchored.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "Now, it’s not the Fed’s role to make pronouncements on the dollar—that’s the province of the Treasury Secretary and, of course, of the President.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "But why did yields rise, let’s say, since the last FOMC meeting until this?",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "This is a complicated set of things that are affecting the most important asset anywhere in the world, the 10-year Treasury.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "Part of the reason why we’ve seen, over the course of 2026, long-term yields go up is, the economy has strengthened.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
-            },
-            {
-              "previous": "And so the competition for capital is real, and I think it partly explains the increase in yields.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": null,
+              "current": "And while the tightening has been substantial for some firms and some sectors, I would be hard-pressed to characterize overall financial conditions as tight.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -3584,7 +3333,7 @@
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
         "available": true,
         "information_cutoff_date": "2026-10-05",
-        "retrieved_at": "2026-12-09T18:58:44.227636+00:00",
+        "retrieved_at": "2026-12-10T14:38:28.932160+00:00",
         "catalog_verified": true,
         "latest_publication_date": "2026-11-25",
         "content_sha256": "379f3c32a6a6a251fa1acac6b4edd45d2bc865b1ff6533a30e71fa28e79a72ef",
@@ -3647,7 +3396,7 @@
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
         "available": true,
         "information_cutoff_date": "2026-11-16",
-        "retrieved_at": "2026-12-09T18:58:44.047665+00:00",
+        "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
         "catalog_verified": true,
         "latest_publication_date": "2026-11-25",
         "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa",
@@ -3844,21 +3593,22 @@
     }
   },
   "press_transcript": {
-    "page_url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-    "pdf_url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+    "page_url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+    "pdf_url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
     "available": true,
     "source_status": "VERIFIED_TRANSCRIPT",
-    "publication_date": null,
-    "publication_date_source": null,
-    "retrieved_at": "2026-12-09T18:58:42.375377+00:00",
-    "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
+    "publication_date": "2026-12-09",
+    "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
+    "retrieved_at": "2026-12-10T14:38:26.978457+00:00",
+    "scope": "OPENING_STATEMENT",
     "related_release_dates": {
-      "statement": "2026-10-28",
-      "minutes": "2026-11-18"
+      "statement": "2026-12-09",
+      "sep": "2026-12-09",
+      "chair_press": "2026-12-09"
     },
-    "meeting_date": "2026-10-28",
-    "content_sha256": "04fc6b1cf796ff93e36c6b7109c881d1ef9337e505f84b882111edb462f90376",
-    "pdf_sha256": "c3a57e922ff5db0f6ca37c79c6fb34b8a8feb4f5a89fcd8f05eea740d7fc4da0"
+    "meeting_date": "2026-12-09",
+    "content_sha256": "37d7e4d63711a6cb7eae166785a64afba50a78e2706d4cf086781b72fb24af2f",
+    "pdf_sha256": "e2c481b5ae132a80ec981da691da20795c61b4b79f5c2fe1dde1db029cf9b097"
   },
   "report_coverage": {
     "statement": {
@@ -3883,26 +3633,24 @@
     }
   },
   "quality": {
-    "quality_gate": "ELIGIBLE",
-    "quality_status": "HIGH",
-    "quality_reason": null,
-    "pit_status": "OBSERVATION_CHECKED",
+    "quality_gate": "DEGRADED",
+    "quality_status": "MEDIUM",
+    "quality_reason": "LATEST_MINUTES_LAG_LATEST_FOMC",
+    "pit_status": "DATE_CHECKED",
     "freshness_status": "CURRENT",
     "document_checks": {
       "statement": "CURRENT",
       "minutes": "CURRENT",
-      "chair_press": "CURRENT_OBSERVED",
+      "chair_press": "CURRENT",
       "sep": "CURRENT",
       "beige_book": "CURRENT"
     },
-    "pit_scope": "Date-level publication/observation ordering only. Transcript usable from its UTC retrieval timestamp; its publication date remains unknown. No intraday or archived-vintage guarantee.",
-    "availability_bounds": {
-      "chair_press": "2026-12-09T18:58:42.375377+00:00"
-    },
+    "pit_scope": "Publication-date ordering only; no intraday or archived-vintage guarantee.",
+    "availability_bounds": {},
     "research_only": true,
     "forecast": false,
     "trading_signal": false,
-    "as_of_date": "2026-12-09",
+    "as_of_date": "2026-12-10",
     "communication_documents_available": 3,
     "sep_available": true,
     "beige_book_available": true,
