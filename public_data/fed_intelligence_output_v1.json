@@ -1,7 +1,7 @@
 {
   "available": true,
   "schema_version": "fed-comparison-3",
-  "generated_at": "2026-12-10T14:38:28.938777+00:00",
+  "generated_at": "2026-12-10T20:52:58.681873+00:00",
   "as_of_date": "2026-12-10",
   "latest_fomc": "2026-12-09",
   "current_date": "2026-12-10",
@@ -38,11 +38,11 @@
     "available": true,
     "tone": "NEUTRAL",
     "tone_score": 1,
-    "inflation_mentions": 20,
-    "labor_mentions": 9,
-    "growth_mentions": 6,
-    "financial_mentions": 4,
-    "text_length": 9654
+    "inflation_mentions": 41,
+    "labor_mentions": 20,
+    "growth_mentions": 9,
+    "financial_mentions": 11,
+    "text_length": 27768
   },
   "chair_page": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
   "chair_pdf": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
@@ -51,11 +51,11 @@
     "available": true,
     "tone": "NEUTRAL",
     "tone_score": 1,
-    "inflation_mentions": 20,
-    "labor_mentions": 9,
-    "growth_mentions": 6,
-    "financial_mentions": 4,
-    "text_length": 9654
+    "inflation_mentions": 41,
+    "labor_mentions": 20,
+    "growth_mentions": 9,
+    "financial_mentions": 11,
+    "text_length": 27768
   },
   "powell_page": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
   "powell_pdf": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
@@ -75,8 +75,8 @@
       "available": true,
       "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "source_status": "VERIFIED_TRANSCRIPT",
-      "scope": "OPENING_STATEMENT",
-      "retrieved_at": "2026-12-10T14:38:26.978457+00:00"
+      "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
+      "retrieved_at": "2026-12-10T20:52:56.693702+00:00"
     }
   },
   "communication_comparison": {
@@ -162,10 +162,10 @@
         "classification": "BROADLY UNCHANGED",
         "tone_score_change": 0,
         "mention_changes": {
-          "inflation_mentions": -14,
-          "labor_mentions": 2,
-          "growth_mentions": -8,
-          "financial_mentions": -2
+          "inflation_mentions": 7,
+          "labor_mentions": 13,
+          "growth_mentions": -5,
+          "financial_mentions": 5
         },
         "legacy_only": true,
         "method": "Legacy tone model; not used for evidence comparisons"
@@ -515,7 +515,7 @@
     "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
     "available": true,
     "information_cutoff_date": "2026-11-16",
-    "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
+    "retrieved_at": "2026-12-10T20:52:58.478493+00:00",
     "catalog_verified": true,
     "latest_publication_date": "2026-11-25",
     "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -599,7 +599,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-11-16",
-      "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
+      "retrieved_at": "2026-12-10T20:52:58.478493+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -613,7 +613,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-10-05",
-      "retrieved_at": "2026-12-10T14:38:28.932160+00:00",
+      "retrieved_at": "2026-12-10T20:52:58.676691+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "379f3c32a6a6a251fa1acac6b4edd45d2bc865b1ff6533a30e71fa28e79a72ef"
@@ -698,8 +698,8 @@
       "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "meeting_verified": true,
       "latest_meeting_date": "2026-12-09",
-      "retrieved_at": "2026-12-10T14:38:26.978457+00:00",
-      "pdf_sha256": "e2c481b5ae132a80ec981da691da20795c61b4b79f5c2fe1dde1db029cf9b097",
+      "retrieved_at": "2026-12-10T20:52:56.693702+00:00",
+      "pdf_sha256": "bd907668dd797cf18844f3daa00a143d038e4c68476283cfcfcfda648c6d0e24",
       "availability_basis": "VERIFIED_PDF_RETRIEVAL"
     },
     "sep": {
@@ -719,7 +719,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-11-16",
-      "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
+      "retrieved_at": "2026-12-10T20:52:58.478493+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -733,7 +733,7 @@
         "publication_date": "2026-10-28",
         "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
+        "retrieved_at": "2026-12-10T20:52:58.681873+00:00",
         "available": true,
         "scope": "OFFICIAL_STATEMENT",
         "content_sha256": "e22a52d380060ec6baf0af35114f3d5d8ee9f4930ad5f6dcbce0e8af782bfbe2",
@@ -807,7 +807,7 @@
         "publication_date": "2026-12-09",
         "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
-        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
+        "retrieved_at": "2026-12-10T20:52:58.681873+00:00",
         "available": true,
         "scope": "OFFICIAL_STATEMENT",
         "content_sha256": "fd846edc204ad141ea827be3ae845ab39360ca365942b0a59fb66e9834ef5483",
@@ -1027,7 +1027,7 @@
         "publication_date": "2026-10-07",
         "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
+        "retrieved_at": "2026-12-10T20:52:58.681873+00:00",
         "available": true,
         "scope": "OFFICIAL_MINUTES",
         "content_sha256": "4f0b4e408957310dcb4c60fc83d12a4afdd57399be1ae7bb1a8d47db22972407",
@@ -1262,7 +1262,7 @@
         "publication_date": "2026-11-18",
         "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "retrieved_at": "2026-12-10T14:38:28.938777+00:00",
+        "retrieved_at": "2026-12-10T20:52:58.681873+00:00",
         "available": true,
         "scope": "OFFICIAL_MINUTES",
         "content_sha256": "8c6177a4713326f4d0445f92035e18bc40b6fadd98435af54cb7350eb3021381",
@@ -2796,10 +2796,10 @@
         "publication_date": null,
         "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
         "publication_date_source": null,
-        "retrieved_at": "2026-12-10T14:38:27.895668+00:00",
+        "retrieved_at": "2026-12-10T20:52:57.599091+00:00",
         "available": true,
-        "scope": "OPENING_STATEMENT",
-        "content_sha256": "0dd77042dee3044b712689293560374bcc70b3c79644654cf9d04de68613845e",
+        "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
+        "content_sha256": "04fc6b1cf796ff93e36c6b7109c881d1ef9337e505f84b882111edb462f90376",
         "facts": {
           "policy_action": {
             "value": "HOLD",
@@ -2823,7 +2823,21 @@
               "And yet Americans, of course, are still dealing with inflation that has been running above the Committee’s objective for close to six years.",
               "It’s our responsibility to get inflation down.",
               "But inflation is too high.",
-              "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored."
+              "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored.",
+              "Ensuring price stability, Colby, quashing inflation is not about some fixed individual date on a calendar.",
+              "If it were about those two things, this job would be easier and we wouldn’t be suffering from nearly six years of inflation above target.",
+              "First thing we did when we showed up, with my colleagues, is we doubled down on the 2 percent inflation target.",
+              "We said: “We own it, we’re taking responsibility for it, and if you think that we’re tolerating some inflation target somewhere in the 2s, let us disabuse you of it.” That was the first part of this new monetary medicine.",
+              "Inflation compensation as measured by swaps prices, many other measures—inflation compensation is going in the right way.",
+              "Inflation expectations—the world is quite unsettled.",
+              "I mentioned, I think at a prior press conference, if you were trying to do the most harm to the least well-off among us, you would let the last six years of inflation above the Fed’s target—usually well above the Fed’s target —you’d let that continue.",
+              "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "Yeah, so what I can do is tell you there’s no soft inflation target.",
+              "There’s no implicit inflation target.",
+              "There’s a target of price stability, and it’s 2 percent as measured by PCE.",
+              "It took six years to—for inflation to have the effect on consumers that you reference.",
+              "And so inflation’s gone up and expectations in the very near term, because they’re doing what we’re doing—interrogating reality.",
+              "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder."
             ]
           },
           "labor": {
@@ -2833,7 +2847,8 @@
               "What about the jobless rate?",
               "The jobless rate is lower than a year ago, and payroll growth is noticeably above last year’s pace.",
               "The four-week moving average of unemployment insurance claims continues to run at the lowest level in generations.",
-              "So on the employment side of the Fed’s dual mandate, conditions are quite positive."
+              "So on the employment side of the Fed’s dual mandate, conditions are quite positive.",
+              "The mandate was: Deliver stable prices and deliver full employment, all in the context of financial stability."
             ]
           },
           "growth": {
@@ -2846,13 +2861,22 @@
               "And the third quarter appears to have brought an even more rapid advance, led by healthy consumer spending, likely running above 3 percent growth, and business investment—investment , likely rising at about a double-digit pace.",
               "Capital expenditures are at a historically high share of GDP.",
               "High-tech investment is leading the acceleration.",
-              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability."
+              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
+              "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "On November 16th, the Productivity and Jobs Task Force will be doing a field hearing, inviting a broad range of people who have strong views.",
+              "Is this a productivity miracle that’s going to happen, or will it happen slowly?",
+              "So on the thrust of your question of— with respect to the new technology and this investment surge, do interest rates matter?",
+              "My judgment is we have seen an improvement in productivity; we can’t measure it precisely.",
+              "I think most of that change in productivity precedes everything we’re talking about— super intelligence.",
+              "But productivity has been moving higher in the economy, however imperfectly measured, I think, for a couple of years.",
+              "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder."
             ]
           },
           "risks": {
             "label": "Balance of risks",
             "evidence": [
-              "While uncertainty remains—owing, in part, to geopolitical developments—domestic spending has been resilient."
+              "While uncertainty remains—owing, in part, to geopolitical developments—domestic spending has been resilient.",
+              "Interest rates have rolled over to the downside."
             ]
           },
           "policy": {
@@ -2860,18 +2884,34 @@
             "evidence": [
               "And at every turn, good or bad, our job is to get monetary policy right.",
               "But in 2027, one meeting will focus exclusively on broad monetary policy strategy, with neither a vote on the federal funds rate nor a policy statement anticipated.",
-              "It’s yet another change to get the conduct of monetary policy on the right track."
+              "It’s yet another change to get the conduct of monetary policy on the right track.",
+              "And it’s about a monetary policy strategy.",
+              "This is how we think about how monetary policy should work.",
+              "We removed a dose of accommodation.",
+              "If we had a firm conclusion about the conduct of monetary policy, we’d announce it to much fanfare today.",
+              "Now, they gave us some other homework to do on supervision and regulation and payments, but I presume you’re talking about monetary policy.",
+              "I don’t believe in forward guidance, absent exigent circumstances, absent a crisis.",
+              "I have to give that caveat because in the darkest days of the 2008 financial crisis, in part using some literature and thinking from a very recent Nobel Prize winner, that kind of forward guidance is actually quite helpful.",
+              "When we removed a dose of accommodation, I don’t know, six weeks ago—we don’t have perfect foresight on what financial markets are going to do with it—but broadly I would say, the effects on financial markets, on financial market conditions broadly, were consistent with my expectations."
             ]
           },
           "liquidity": {
             "label": "Balance sheet and liquidity",
-            "evidence": []
+            "evidence": [
+              "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "He and I met actually about 20 years ago amid the Global Financial Crisis, as it would come to be known, and I remember—this is a generation ago—discussions with him about the use of the balance sheet in exigent circumstances like we had then.",
+              "At this point, the balance sheet is solely within the four walls of the Balance Sheet Task Force.",
+              "And, and if we decide to make changes in the balance sheet, it’ll be after a serious consideration of their proposals and their recommendations."
+            ]
           },
           "credit": {
             "label": "Credit and financial conditions",
             "evidence": [
               "Since our policy action in September, we have started to see some changes in financial and credit conditions.",
-              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability."
+              "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
+              "You’ve seen credit spreads for certain assets widen out, gap out.",
+              "For others, you’ve seen some tightening in financial conditions but not significantly.",
+              "The dominant means in which this policy is going to be put into practice is we are tightening financial conditions."
             ]
           }
         }
@@ -2881,10 +2921,10 @@
         "publication_date": "2026-12-09",
         "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
-        "retrieved_at": "2026-12-10T14:38:26.978457+00:00",
+        "retrieved_at": "2026-12-10T20:52:56.693702+00:00",
         "available": true,
-        "scope": "OPENING_STATEMENT",
-        "content_sha256": "37d7e4d63711a6cb7eae166785a64afba50a78e2706d4cf086781b72fb24af2f",
+        "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
+        "content_sha256": "ce2266911c252c8b60382275f9f24c4660740eecd137e6cefb996b4367d9e0c6",
         "facts": {
           "vote": {
             "value": "UNANIMOUS",
@@ -2910,7 +2950,26 @@
               "And longer-term measures of inflation compensation?",
               "My standard for policy action is the one I defined in the Jackson Hole framework: We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
               "We’re using our tools to lower inflation.",
-              "Inflation is a problem not confined to our shores."
+              "Inflation is a problem not confined to our shores.",
+              "But what do we think about inflation?",
+              "Labor markets stayed solid, well balanced, and inflation stayed above target.",
+              "Inflation stayed a bit too high.",
+              "Inflation is elevated.",
+              "We have to be confident that underlying inflation is moving to our objective clearly and at sufficient speed.",
+              "When you speak to banks over the last several months and you were to ask them about what's going on with the economy, what's going on with inflation, they would immediately turn the discussion around to cyber meaning I think it's top of mind for them.",
+              "So, first of all, inflation erodes people's sense of well- being that's what I said in my remarks to make it concrete for the economists among us, it erodes their purchasing power.",
+              "It's because inflation is making it harder for them to pay their bills.",
+              "We are going to bring inflation to target well within the forecasted period.",
+              "What I would say is first, during the period that I've been here or back here, I think inflation has been elevated.",
+              "I do not, in my judgment, think that inflation has gotten worse.",
+              "Now there are contemporaneous measures that would show to the right of the decimal point and inflation situation that might appear worse by some measure of CPI or PCE.",
+              "Inflation's too high and our job is to get it down.",
+              "But I don't believe that the that the inflation situation is deteriorating.",
+              "I think that inflation is at a level which is too high.",
+              "As for prior periods and why and why inflation has moved up and down during that period, as I said, my prepared remarks, Nick, I think it's a mix of shocks and past policy decisions, decisions that preceded my time in this post.",
+              "The question is really inflation, which doesn't look as good.",
+              "I think what we can do at the, at the Federal Reserve is we can get price levels down, we can get inflation down.",
+              "More broadly, my judgment about the broad conduct of monetary policy is it's helping bring inflation down."
             ]
           },
           "labor": {
@@ -2921,7 +2980,12 @@
               "We observe a labor market that’s close to full employment.",
               "Last Friday’s report shows a jobless rate that remains around 4 percent, a testament to economic strength.",
               "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
-              "In a vigorous, resilient economy quite near full employment, our aim is to make this period of expansion longer, more durable, and more far- reaching."
+              "In a vigorous, resilient economy quite near full employment, our aim is to make this period of expansion longer, more durable, and more far- reaching.",
+              "We are in the business of doing what we can to hit our dual mandate to ensure full employment and stable prices.",
+              "I have long found that the best indicator of the underlying strength of the labor market is jobless claims.",
+              "The four-week moving average of jobless claims is about as good as it has been in a few generations.",
+              "I said in my prepared remarks, it doesn't take a lot of positive payrolls to keep the unemployment rate down in an environment where there is not a, that large of a growing of a workforce.",
+              "And when I do, I feel pretty comfortable about the state of the labor market."
             ]
           },
           "growth": {
@@ -2933,7 +2997,11 @@
               "Real GDP advanced in the third quarter at an annual rate over 4 percent, and growth in the fourth quarter appears to be quite strong as well.",
               "Consumer spending remains resilient, and business fixed investment—a subject we’ve talked about frequently—continues to expand at a remarkable pace.",
               "While investment growth is relatively broad-based, the technology sector remains the largest driver.",
-              "Financial markets, too—they’re experiencing bouts of volatility, as market participants scrutinize some individual firms and some sectors, querying in some cases whether the scale of investment will be justified by expected revenues."
+              "Financial markets, too—they’re experiencing bouts of volatility, as market participants scrutinize some individual firms and some sectors, querying in some cases whether the scale of investment will be justified by expected revenues.",
+              "But I will say this, Steve, as I look to see what's happening in the economy, productivity has been moving up for the last couple of years.",
+              "As a result, potential GDP has moved up, and I don't want that to be misinterpreted.",
+              "GDP potential GDP productivity has moved up nicely over the last couple of years.",
+              "U.S. economic growth I think, is on a very strong trajectory."
             ]
           },
           "risks": {
@@ -2942,7 +3010,9 @@
               "But uncertainty remains elevated— owing, in part, to geopolitical developments.",
               "At the Fed we are alert to these risks.",
               "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
-              "Tighter policy might also cause higher and more disparate risk premiums in certain parts of the equity and debt markets."
+              "Tighter policy might also cause higher and more disparate risk premiums in certain parts of the equity and debt markets.",
+              "We’re alert to those risks.",
+              "As I mentioned, the risk-free rate for a typical 30-year fixed rate mortgage is the ten year."
             ]
           },
           "policy": {
@@ -2955,7 +3025,13 @@
               "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
               "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
               "So, by unanimous vote just earlier today, we removed a second dose of accommodation.",
-              "In the weeks to come, we’ll start to receive some of the findings of the Task Forces you’ve heard me speak about from this podium, we’ll be considering changes to improve the conduct of monetary policy, and taking appropriate action as circumstances require."
+              "In the weeks to come, we’ll start to receive some of the findings of the Task Forces you’ve heard me speak about from this podium, we’ll be considering changes to improve the conduct of monetary policy, and taking appropriate action as circumstances require.",
+              "The message that's important, I can express very clear to the American people, I showed up, I don't know, six and a half, seven months ago, I said that we would be independent in the conduct of monetary policy, and that's exactly what we've been.",
+              "The president, leaders in Congress, the Treasury secretary, they can express their views on a whole range of matters, including monetary policy.",
+              "The conduct of monetary policy is independent.",
+              "So, by unanimous vote, we removed a second dose of accommodation.",
+              "So first of all, I've got to correct you, you cut and pasted quite well from things that I said, but I did say by unanimous vote today we removed a second dose of accommodation.",
+              "More broadly, my judgment about the broad conduct of monetary policy is it's helping bring inflation down."
             ]
           },
           "liquidity": {
@@ -2973,7 +3049,16 @@
               "Borrowing costs for mortgages and consumer credit are up just a bit.",
               "Now, it’s not the Fed’s role to make pronouncements on the dollar—that’s the province of the Treasury Secretary and, of course, of the President.",
               "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
-              "And while the tightening has been substantial for some firms and some sectors, I would be hard-pressed to characterize overall financial conditions as tight."
+              "And while the tightening has been substantial for some firms and some sectors, I would be hard-pressed to characterize overall financial conditions as tight.",
+              "And I'm quite secure speaking for myself communicating with the president, communicating with the Treasury secretary as I do frequently, and communicating with oversight committees in the Congress.",
+              "The president, leaders in Congress, the Treasury secretary, they can express their views on a whole range of matters, including monetary policy.",
+              "So, it's a fair question just to see if I can broaden it out for public consumption among the financial conditions that that drive the conduct of policy that are the transmission for the conduct of policy.",
+              "It's not just credit spreads and debt markets.",
+              "When I think, Colby, about financial conditions, my first look isn’t to what's happening in the stock market.",
+              "I'm looking at financial conditions with a much broader measure than all of that.",
+              "What we've got to do here is tighten financial conditions and I'll add where we've been tightening financial conditions, as I mentioned in my prepared remarks, is in some of the, the, sections of the economy where the credits are lower, sections of the economy, like during the, the build out in, in, data centers and the like, there what are we seeing?",
+              "And then if you try to get me to parse this statement, Victoria more, I think I can just restate what I said before, which is, financial conditions are tighter.",
+              "But overall, I said I would be hard pressed to call financial conditions as tight."
             ]
           }
         }
@@ -3026,73 +3111,168 @@
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "But inflation is too high.",
+              "previous": "Inflation expectations—the world is quite unsettled.",
               "current": "Total PCE inflation runs at 3.7 percent this year, falling to 2.4 percent next year.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "It’s our responsibility to get inflation down.",
+              "previous": "But inflation is too high.",
               "current": "Inflation, meanwhile, has remained too high.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "And yet Americans, of course, are still dealing with inflation that has been running above the Committee’s objective for close to six years.",
+              "previous": "There’s a target of price stability, and it’s 2 percent as measured by PCE.",
               "current": "The most recent headline numbers show the 12-month change in PCE prices rose at 3.8 percent, and core prices 3.3 percent.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored.",
+              "previous": "It took six years to—for inflation to have the effect on consumers that you reference.",
               "current": "If I were to look at the 199 individual components of PCE price measures over the past 12 months, what do we find?",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "Inflation compensation as measured by swaps prices, many other measures—inflation compensation is going in the right way.",
               "current": "Fifty-two percent of those goods and services showed price increases above 3 percent.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "It’s our responsibility to get inflation down.",
               "current": "But consumers are showing their resilience, and they will be the biggest beneficiaries of lower inflation.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "If it were about those two things, this job would be easier and we wouldn’t be suffering from nearly six years of inflation above target.",
               "current": "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder.",
               "current": "Since our rate decision in September, the dollar has appreciated by nearly 5 percent on a trade- weighted basis, putting downward pressure on inflation largely through lower import prices.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "And yet Americans, of course, are still dealing with inflation that has been running above the Committee’s objective for close to six years.",
               "current": "Beyond that, however, forward-looking market-based measures of inflation have moved in the right direction.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "Ensuring price stability, Colby, quashing inflation is not about some fixed individual date on a calendar.",
               "current": "The decline in inflation compensation has coincided with declines in energy and a broad range of other commodity prices.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "There’s no implicit inflation target.",
               "current": "And longer-term measures of inflation compensation?",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "Yeah, so what I can do is tell you there’s no soft inflation target.",
               "current": "My standard for policy action is the one I defined in the Jackson Hole framework: We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "First thing we did when we showed up, with my colleagues, is we doubled down on the 2 percent inflation target.",
               "current": "We’re using our tools to lower inflation.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "And so inflation’s gone up and expectations in the very near term, because they’re doing what we’re doing—interrogating reality.",
+              "current": "Inflation is a problem not confined to our shores.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "But what do we think about inflation?",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "And our job is to ensure that relative price changes in some sectors do not broaden out across the economy and that inflation expectations remain as they are—anchored.",
+              "current": "Labor markets stayed solid, well balanced, and inflation stayed above target.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "Inflation stayed a bit too high.",
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
               "previous": null,
-              "current": "Inflation is a problem not confined to our shores.",
+              "current": "Inflation is elevated.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "We said: “We own it, we’re taking responsibility for it, and if you think that we’re tolerating some inflation target somewhere in the 2s, let us disabuse you of it.” That was the first part of this new monetary medicine.",
+              "current": "We have to be confident that underlying inflation is moving to our objective clearly and at sufficient speed.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "When you speak to banks over the last several months and you were to ask them about what's going on with the economy, what's going on with inflation, they would immediately turn the discussion around to cyber meaning I think it's top of mind for them.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "So, first of all, inflation erodes people's sense of well- being that's what I said in my remarks to make it concrete for the economists among us, it erodes their purchasing power.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "current": "It's because inflation is making it harder for them to pay their bills.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "I mentioned, I think at a prior press conference, if you were trying to do the most harm to the least well-off among us, you would let the last six years of inflation above the Fed’s target—usually well above the Fed’s target —you’d let that continue.",
+              "current": "We are going to bring inflation to target well within the forecasted period.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "What I would say is first, during the period that I've been here or back here, I think inflation has been elevated.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "I do not, in my judgment, think that inflation has gotten worse.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "Now there are contemporaneous measures that would show to the right of the decimal point and inflation situation that might appear worse by some measure of CPI or PCE.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "Inflation's too high and our job is to get it down.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "But I don't believe that the that the inflation situation is deteriorating.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "I think that inflation is at a level which is too high.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "As for prior periods and why and why inflation has moved up and down during that period, as I said, my prepared remarks, Nick, I think it's a mix of shocks and past policy decisions, decisions that preceded my time in this post.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "The question is really inflation, which doesn't look as good.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "I think what we can do at the, at the Federal Reserve is we can get price levels down, we can get inflation down.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "More broadly, my judgment about the broad conduct of monetary policy is it's helping bring inflation down.",
               "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
@@ -3117,19 +3297,44 @@
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "The jobless rate is lower than a year ago, and payroll growth is noticeably above last year’s pace.",
+              "previous": "The mandate was: Deliver stable prices and deliver full employment, all in the context of financial stability.",
               "current": "Last Friday’s report shows a jobless rate that remains around 4 percent, a testament to economic strength.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "The jobless rate is lower than a year ago, and payroll growth is noticeably above last year’s pace.",
               "current": "But we do monitor the foreign- exchange value of the dollar and its implications for output, for employment, and for inflation.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
               "previous": "So on the employment side of the Fed’s dual mandate, conditions are quite positive.",
               "current": "In a vigorous, resilient economy quite near full employment, our aim is to make this period of expansion longer, more durable, and more far- reaching.",
               "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "We are in the business of doing what we can to hit our dual mandate to ensure full employment and stable prices.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "I have long found that the best indicator of the underlying strength of the labor market is jobless claims.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "The four-week moving average of jobless claims is about as good as it has been in a few generations.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "I said in my prepared remarks, it doesn't take a lot of positive payrolls to keep the unemployment rate down in an environment where there is not a, that large of a growing of a workforce.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "And when I do, I feel pretty comfortable about the state of the labor market.",
+              "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
@@ -3148,14 +3353,14 @@
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "The GDP increase in the first half of this year was revised up from an earlier estimate of 1.8 percent up to 2.4 percent.",
+              "previous": "I think most of that change in productivity precedes everything we’re talking about— super intelligence.",
               "current": "In the Summary’s median projections, real GDP rises at 2.9 percent this year and 2.5 percent next year.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "So on the thrust of your question of— with respect to the new technology and this investment surge, do interest rates matter?",
               "current": "Real GDP advanced in the third quarter at an annual rate over 4 percent, and growth in the fourth quarter appears to be quite strong as well.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
               "previous": "And the third quarter appears to have brought an even more rapid advance, led by healthy consumer spending, likely running above 3 percent growth, and business investment—investment , likely rising at about a double-digit pace.",
@@ -3173,17 +3378,52 @@
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "Economic growth has strengthened.",
-              "current": null,
-              "status": "PREVIOUS_ONLY_EVIDENCE"
+              "previous": "But productivity has been moving higher in the economy, however imperfectly measured, I think, for a couple of years.",
+              "current": "But I will say this, Steve, as I look to see what's happening in the economy, productivity has been moving up for the last couple of years.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "The GDP increase in the first half of this year was revised up from an earlier estimate of 1.8 percent up to 2.4 percent.",
+              "current": "As a result, potential GDP has moved up, and I don't want that to be misinterpreted.",
+              "status": "WORDING_CHANGED"
             },
             {
               "previous": "Capital expenditures are at a historically high share of GDP.",
+              "current": "GDP potential GDP productivity has moved up nicely over the last couple of years.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "Economic growth has strengthened.",
+              "current": "U.S. economic growth I think, is on a very strong trajectory.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
               "current": null,
               "status": "PREVIOUS_ONLY_EVIDENCE"
             },
             {
-              "previous": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
+              "previous": "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "On November 16th, the Productivity and Jobs Task Force will be doing a field hearing, inviting a broad range of people who have strong views.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "Is this a productivity miracle that’s going to happen, or will it happen slowly?",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "My judgment is we have seen an improvement in productivity; we can’t measure it precisely.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "And so economic growth is higher, but that doesn’t tell me that economic growth is somehow causing inflation and making our job harder.",
               "current": null,
               "status": "PREVIOUS_ONLY_EVIDENCE"
             }
@@ -3199,9 +3439,9 @@
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "Interest rates have rolled over to the downside.",
               "current": "At the Fed we are alert to these risks.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
@@ -3211,6 +3451,16 @@
             {
               "previous": null,
               "current": "Tighter policy might also cause higher and more disparate risk premiums in certain parts of the equity and debt markets.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "We’re alert to those risks.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "As I mentioned, the risk-free rate for a typical 30-year fixed rate mortgage is the ten year.",
               "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
@@ -3230,58 +3480,124 @@
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": "And at every turn, good or bad, our job is to get monetary policy right.",
+              "previous": "Now, they gave us some other homework to do on supervision and regulation and payments, but I presume you’re talking about monetary policy.",
               "current": "To understand how our recent policies are working to reduce inflationary pressures, let’s assess common transmission mechanisms of monetary policy.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": "But in 2027, one meeting will focus exclusively on broad monetary policy strategy, with neither a vote on the federal funds rate nor a policy statement anticipated.",
+              "previous": "And it’s about a monetary policy strategy.",
               "current": "Monetary policy affects borrowing costs throughout the economy.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "This is how we think about how monetary policy should work.",
               "current": "Tighter monetary policy should temper elevated investor risk-taking, including heightened leverage.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "If we had a firm conclusion about the conduct of monetary policy, we’d announce it to much fanfare today.",
               "current": "In short, financial conditions are tighter, partly in response to our conduct of monetary policy.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "We removed a dose of accommodation.",
               "current": "So, by unanimous vote just earlier today, we removed a second dose of accommodation.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
               "current": "In the weeks to come, we’ll start to receive some of the findings of the Task Forces you’ve heard me speak about from this podium, we’ll be considering changes to improve the conduct of monetary policy, and taking appropriate action as circumstances require.",
               "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "The message that's important, I can express very clear to the American people, I showed up, I don't know, six and a half, seven months ago, I said that we would be independent in the conduct of monetary policy, and that's exactly what we've been.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "And at every turn, good or bad, our job is to get monetary policy right.",
+              "current": "The president, leaders in Congress, the Treasury secretary, they can express their views on a whole range of matters, including monetary policy.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": "But in 2027, one meeting will focus exclusively on broad monetary policy strategy, with neither a vote on the federal funds rate nor a policy statement anticipated.",
+              "current": "The conduct of monetary policy is independent.",
+              "status": "WORDING_CHANGED"
+            },
+            {
+              "previous": null,
+              "current": "So, by unanimous vote, we removed a second dose of accommodation.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "So first of all, I've got to correct you, you cut and pasted quite well from things that I said, but I did say by unanimous vote today we removed a second dose of accommodation.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "More broadly, my judgment about the broad conduct of monetary policy is it's helping bring inflation down.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "I don’t believe in forward guidance, absent exigent circumstances, absent a crisis.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "I have to give that caveat because in the darkest days of the 2008 financial crisis, in part using some literature and thinking from a very recent Nobel Prize winner, that kind of forward guidance is actually quite helpful.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "When we removed a dose of accommodation, I don’t know, six weeks ago—we don’t have perfect foresight on what financial markets are going to do with it—but broadly I would say, the effects on financial markets, on financial market conditions broadly, were consistent with my expectations.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
             }
           ],
           "status": "EVIDENCE_AVAILABLE"
         },
         "liquidity": {
           "label": "Balance sheet and liquidity",
-          "pairs": [],
+          "pairs": [
+            {
+              "previous": "That’s a catalyst for us to think anew about productivity and jobs and an inflation framework and what’s the best data to help us do our job—how to think about the Balance Sheet Task Force.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "He and I met actually about 20 years ago amid the Global Financial Crisis, as it would come to be known, and I remember—this is a generation ago—discussions with him about the use of the balance sheet in exigent circumstances like we had then.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "At this point, the balance sheet is solely within the four walls of the Balance Sheet Task Force.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            },
+            {
+              "previous": "And, and if we decide to make changes in the balance sheet, it’ll be after a serious consideration of their proposals and their recommendations.",
+              "current": null,
+              "status": "PREVIOUS_ONLY_EVIDENCE"
+            }
+          ],
           "status": "PARTIAL_TOPIC_EVIDENCE"
         },
         "credit": {
           "label": "Credit and financial conditions",
           "pairs": [
             {
-              "previous": "Since our policy action in September, we have started to see some changes in financial and credit conditions.",
+              "previous": "For others, you’ve seen some tightening in financial conditions but not significantly.",
               "current": "Most transmission channels operate through financial conditions of one kind or another.",
               "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "Since our policy action in September, we have started to see some changes in financial and credit conditions.",
               "current": "It might also bring about stricter bank lending standards to certain firms and for some activities.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
+              "previous": "The dominant means in which this policy is going to be put into practice is we are tightening financial conditions.",
               "current": "Since our policy action in September, it’s clear that financial conditions have tightened for some businesses and households.",
               "status": "WORDING_CHANGED"
             },
@@ -3296,14 +3612,14 @@
               "status": "CURRENT_ONLY_EVIDENCE"
             },
             {
-              "previous": null,
+              "previous": "You’ve seen credit spreads for certain assets widen out, gap out.",
               "current": "Borrowing costs for mortgages and consumer credit are up just a bit.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
-              "previous": null,
+              "previous": "And while overall financial conditions are tighter, I’m unwilling and unable to call them “tight.” But broadly, these developments go in the direction of achieving a longer, more durable period of economic growth and price stability.",
               "current": "Now, it’s not the Fed’s role to make pronouncements on the dollar—that’s the province of the Treasury Secretary and, of course, of the President.",
-              "status": "CURRENT_ONLY_EVIDENCE"
+              "status": "WORDING_CHANGED"
             },
             {
               "previous": null,
@@ -3313,6 +3629,51 @@
             {
               "previous": null,
               "current": "And while the tightening has been substantial for some firms and some sectors, I would be hard-pressed to characterize overall financial conditions as tight.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "And I'm quite secure speaking for myself communicating with the president, communicating with the Treasury secretary as I do frequently, and communicating with oversight committees in the Congress.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "The president, leaders in Congress, the Treasury secretary, they can express their views on a whole range of matters, including monetary policy.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "So, it's a fair question just to see if I can broaden it out for public consumption among the financial conditions that that drive the conduct of policy that are the transmission for the conduct of policy.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "It's not just credit spreads and debt markets.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "When I think, Colby, about financial conditions, my first look isn’t to what's happening in the stock market.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "I'm looking at financial conditions with a much broader measure than all of that.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "What we've got to do here is tighten financial conditions and I'll add where we've been tightening financial conditions, as I mentioned in my prepared remarks, is in some of the, the, sections of the economy where the credits are lower, sections of the economy, like during the, the build out in, in, data centers and the like, there what are we seeing?",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "And then if you try to get me to parse this statement, Victoria more, I think I can just restate what I said before, which is, financial conditions are tighter.",
+              "status": "CURRENT_ONLY_EVIDENCE"
+            },
+            {
+              "previous": null,
+              "current": "But overall, I said I would be hard pressed to call financial conditions as tight.",
               "status": "CURRENT_ONLY_EVIDENCE"
             }
           ],
@@ -3333,7 +3694,7 @@
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
         "available": true,
         "information_cutoff_date": "2026-10-05",
-        "retrieved_at": "2026-12-10T14:38:28.932160+00:00",
+        "retrieved_at": "2026-12-10T20:52:58.676691+00:00",
         "catalog_verified": true,
         "latest_publication_date": "2026-11-25",
         "content_sha256": "379f3c32a6a6a251fa1acac6b4edd45d2bc865b1ff6533a30e71fa28e79a72ef",
@@ -3396,7 +3757,7 @@
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
         "available": true,
         "information_cutoff_date": "2026-11-16",
-        "retrieved_at": "2026-12-10T14:38:28.774858+00:00",
+        "retrieved_at": "2026-12-10T20:52:58.478493+00:00",
         "catalog_verified": true,
         "latest_publication_date": "2026-11-25",
         "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa",
@@ -3599,16 +3960,16 @@
     "source_status": "VERIFIED_TRANSCRIPT",
     "publication_date": "2026-12-09",
     "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
-    "retrieved_at": "2026-12-10T14:38:26.978457+00:00",
-    "scope": "OPENING_STATEMENT",
+    "retrieved_at": "2026-12-10T20:52:56.693702+00:00",
+    "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
     "related_release_dates": {
       "statement": "2026-12-09",
       "sep": "2026-12-09",
       "chair_press": "2026-12-09"
     },
     "meeting_date": "2026-12-09",
-    "content_sha256": "37d7e4d63711a6cb7eae166785a64afba50a78e2706d4cf086781b72fb24af2f",
-    "pdf_sha256": "e2c481b5ae132a80ec981da691da20795c61b4b79f5c2fe1dde1db029cf9b097"
+    "content_sha256": "ce2266911c252c8b60382275f9f24c4660740eecd137e6cefb996b4367d9e0c6",
+    "pdf_sha256": "bd907668dd797cf18844f3daa00a143d038e4c68476283cfcfcfda648c6d0e24"
   },
   "report_coverage": {
     "statement": {

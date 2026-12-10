@@ -1,7 +1,7 @@
 {
   "provider": "official",
   "as_of_date": "2026-12-10",
-  "retrieved_at": "2026-12-10T14:35:32.031012+00:00",
+  "retrieved_at": "2026-12-10T20:49:50.345605+00:00",
   "indicators": [
     {
       "indicator": "NFP",
@@ -89,11 +89,11 @@
       "metadata_verification": "BLS_VALUE_FRED_RELEASE_VINTAGE_PARITY",
       "metadata_source_url": "https://api.stlouisfed.org/fred/release/dates",
       "metadata_series": "CPIAUCSL",
-      "before_merge_canonical_latest_reference_period": "October 2026",
-      "before_merge_canonical_release_date": "2026-11-10",
-      "before_merge_canonical_value": 0.4,
-      "ingestion_status": "NEW_RELEASE",
-      "ingestion_reason": "New official release/vintage requires canonical merge"
+      "before_merge_canonical_latest_reference_period": "November 2026",
+      "before_merge_canonical_release_date": "2026-12-10",
+      "before_merge_canonical_value": -0.1,
+      "ingestion_status": "CURRENT",
+      "ingestion_reason": "Official period, release and value match canonical"
     },
     {
       "indicator": "CORE_CPI",
@@ -112,11 +112,11 @@
       "metadata_verification": "BLS_VALUE_FRED_RELEASE_VINTAGE_PARITY",
       "metadata_source_url": "https://api.stlouisfed.org/fred/release/dates",
       "metadata_series": "CPILFESL",
-      "before_merge_canonical_latest_reference_period": "October 2026",
-      "before_merge_canonical_release_date": "2026-11-10",
-      "before_merge_canonical_value": 0.3,
-      "ingestion_status": "NEW_RELEASE",
-      "ingestion_reason": "New official release/vintage requires canonical merge"
+      "before_merge_canonical_latest_reference_period": "November 2026",
+      "before_merge_canonical_release_date": "2026-12-10",
+      "before_merge_canonical_value": 0.2,
+      "ingestion_status": "CURRENT",
+      "ingestion_reason": "Official period, release and value match canonical"
     },
     {
       "indicator": "PPI_FINAL_DEMAND",
@@ -266,18 +266,18 @@
       "canonical_release_date": "2026-12-10",
       "canonical_value": 193000.0,
       "status": "CURRENT",
-      "revision_detected": true,
+      "revision_detected": false,
       "source_verification": "VERIFIED",
       "reason": "Official period, release and value match merged canonical",
       "metadata_provider": "DOL",
       "metadata_verification": null,
       "metadata_source_url": null,
       "metadata_series": null,
-      "before_merge_canonical_latest_reference_period": "Week ending November 28, 2026",
-      "before_merge_canonical_release_date": "2026-12-03",
-      "before_merge_canonical_value": 181000.0,
-      "ingestion_status": "NEW_RELEASE",
-      "ingestion_reason": "New official release/vintage requires canonical merge"
+      "before_merge_canonical_latest_reference_period": "Week ending December 05, 2026",
+      "before_merge_canonical_release_date": "2026-12-10",
+      "before_merge_canonical_value": 193000.0,
+      "ingestion_status": "CURRENT",
+      "ingestion_reason": "Official period, release and value match canonical"
     },
     {
       "indicator": "ISM_MANUFACTURING_PMI",
@@ -290,15 +290,17 @@
       "canonical_value": 55.4,
       "status": "CURRENT",
       "revision_detected": false,
-      "source_verification": "CANONICAL_NO_NEWER_RELEASE_POSSIBLE",
-      "evidence_basis": "CANONICAL_MONTHLY_CALENDAR_INVARIANT",
-      "metadata_provider": "ISM",
+      "source_verification": "VERIFIED",
       "reason": "Official period, release and value match merged canonical",
+      "metadata_provider": "PR_NEWSWIRE_ISM_ISSUER",
+      "metadata_verification": "ISM_ISSUER_VERIFIED_DISTRIBUTED_PUBLICATION_TIMESTAMP",
+      "metadata_source_url": "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
+      "metadata_series": null,
       "before_merge_canonical_latest_reference_period": "November 2026",
       "before_merge_canonical_release_date": "2026-12-01",
       "before_merge_canonical_value": 55.4,
       "ingestion_status": "CURRENT",
-      "ingestion_reason": "Source unreachable but canonical already holds this month's release; no newer release can exist before next month. Source failure: ISM direct source failed: ISM official current report redirects to authenticated/licensed access | ISM official month-page fallback failed: ISM explicit release calendar unavailable for current year | ISM distributor failed: HTTPError status=403 method=GET endpoint=https://www.prnewswire.com/news/institute-for-supply-management/"
+      "ingestion_reason": "Official period, release and value match canonical"
     },
     {
       "indicator": "ISM_SERVICES_PMI",
@@ -311,15 +313,17 @@
       "canonical_value": 55.8,
       "status": "CURRENT",
       "revision_detected": false,
-      "source_verification": "CANONICAL_NO_NEWER_RELEASE_POSSIBLE",
-      "evidence_basis": "CANONICAL_MONTHLY_CALENDAR_INVARIANT",
-      "metadata_provider": "ISM",
+      "source_verification": "VERIFIED",
       "reason": "Official period, release and value match merged canonical",
+      "metadata_provider": "PR_NEWSWIRE_ISM_ISSUER",
+      "metadata_verification": "ISM_ISSUER_VERIFIED_DISTRIBUTED_PUBLICATION_TIMESTAMP",
+      "metadata_source_url": "https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html",
+      "metadata_series": null,
       "before_merge_canonical_latest_reference_period": "November 2026",
       "before_merge_canonical_release_date": "2026-12-03",
       "before_merge_canonical_value": 55.8,
       "ingestion_status": "CURRENT",
-      "ingestion_reason": "Source unreachable but canonical already holds this month's release; no newer release can exist before next month. Source failure: ISM direct source failed: ISM explicit release calendar unavailable for current year | ISM official month-page fallback failed: ISM explicit release calendar unavailable for current year | ISM distributor failed: HTTPError status=403 method=GET endpoint=https://www.prnewswire.com/news/institute-for-supply-management/"
+      "ingestion_reason": "Official period, release and value match canonical"
     }
   ],
   "source_verification": "VERIFIED"
