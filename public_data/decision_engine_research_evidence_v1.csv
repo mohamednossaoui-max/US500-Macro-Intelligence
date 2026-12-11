@@ -1,5 +1,5 @@
 source,category,stance,reason,value
 Macro Context,economic,MIXED,Economic regime is MIXED.,MIXED
-Financial Stress,financial_stress,CONTRADICTORY,Financial stress regime is HIGH_RESEARCH_STRESS.,HIGH_RESEARCH_STRESS
-Sentiment Engine,sentiment,MIXED,Unified sentiment regime is NEUTRAL.,NEUTRAL
+Financial Stress,financial_stress,CONTRADICTORY,Financial stress regime is EXTREME_RESEARCH_STRESS.,EXTREME_RESEARCH_STRESS
+Sentiment Engine,sentiment,CONTRADICTORY,Unified sentiment regime is BEARISH.,BEARISH
 Technical Intelligence,technical,CONTRADICTORY,Technical research regime is BEARISH.,BEARISH

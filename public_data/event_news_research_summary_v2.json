@@ -1,14 +1,14 @@
 {
   "module": "Event / News Intelligence",
   "version": "2.1",
-  "generated_at": "2026-12-10T20:54:42.735409+00:00",
-  "rows": 98,
+  "generated_at": "2026-12-11T17:55:27.176712+00:00",
+  "rows": 99,
   "source_counts": {
-    "OFFICIAL_RSS": 98
+    "OFFICIAL_RSS": 99
   },
   "topic_counts": {
     "growth": 66,
-    "fed": 29,
+    "fed": 30,
     "labor": 2,
     "inflation": 1
   },
@@ -25,10 +25,10 @@
     "OTHER_OFFICIAL": 45,
     "MACRO_RELEASE": 33,
     "POLICY_EVENT": 15,
-    "ADMINISTRATIVE": 5
+    "ADMINISTRATIVE": 6
   },
   "research_relevance_counts": {
-    "MEDIUM": 50,
+    "MEDIUM": 51,
     "HIGH": 48
   },
   "duplicate_rows": 5,

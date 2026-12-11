@@ -1,13 +1,13 @@
 {
   "methodology_version": "macro_context_v1",
-  "context_date": "2026-12-10",
+  "context_date": "2026-12-11",
   "research_only": true,
   "decision_engine_ready": false,
   "trade_signal": null,
   "forecast": null,
   "economic": {
     "source_date": "2026-12-10",
-    "age_days": 0,
+    "age_days": 1,
     "economic_regime": "MIXED",
     "inflation_score": -0.8661057056087809,
     "labor_score": -0.2610685355490483,
@@ -16,7 +16,7 @@
     "pit_safe": true
   },
   "fed": {
-    "as_of_date": "2026-12-10",
+    "as_of_date": "2026-12-11",
     "latest_fomc": "2026-12-09",
     "fed_chair": "Kevin Warsh",
     "statement_tone": "NEUTRAL",
@@ -327,34 +327,34 @@
     "pit_safe": true
   },
   "financial_stress": {
-    "source_date": "2026-12-09",
+    "source_date": "2026-12-10",
     "age_days": 1,
-    "composite_stress_score": 1.5248599869153154,
-    "research_regime": "HIGH_RESEARCH_STRESS",
-    "vix": 20.73,
-    "treasury_2y": 4.83,
-    "treasury_10y": 5.01,
-    "yield_10y_2y_spread": 0.1799999999999997,
+    "composite_stress_score": 2.002854285268172,
+    "research_regime": "EXTREME_RESEARCH_STRESS",
+    "vix": 26.23,
+    "treasury_2y": 4.78,
+    "treasury_10y": 4.92,
+    "yield_10y_2y_spread": 0.1399999999999996,
     "pit_safe": true
   },
   "event_news": {
-    "source_date": "2026-12-10",
+    "source_date": "2026-12-11",
     "age_days": 0,
-    "latest_published_at": "2026-12-10T16:45:00+00:00",
-    "latest_title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+    "latest_published_at": "2026-12-11T16:00:00+00:00",
+    "latest_title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
     "latest_source": "Federal Reserve",
     "latest_topic": "fed",
-    "events_available": 98,
+    "events_available": 99,
     "topic_counts": {
       "growth": 66,
-      "fed": 29,
+      "fed": 30,
       "labor": 2,
       "inflation": 1
     },
     "pit_safe": true
   },
   "temporal_alignment": {
-    "economic_age_days": 0,
+    "economic_age_days": 1,
     "financial_stress_age_days": 1,
     "event_news_age_days": 0,
     "fed_is_current_snapshot": true,

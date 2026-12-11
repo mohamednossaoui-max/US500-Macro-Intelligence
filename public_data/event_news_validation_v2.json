@@ -3,14 +3,14 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-10T20:54:42.735389+00:00",
-  "rows": 98,
+  "generated_at": "2026-12-11T17:55:27.176674+00:00",
+  "rows": 99,
   "source_counts": {
-    "OFFICIAL_RSS": 98
+    "OFFICIAL_RSS": 99
   },
   "topic_counts": {
     "growth": 66,
-    "fed": 29,
+    "fed": 30,
     "labor": 2,
     "inflation": 1
   },
@@ -18,7 +18,7 @@
   "gdelt": {
     "ok": false,
     "rows": 0,
-    "error": "ParseError('syntax error: line 1, column 0')",
+    "error": "HTTP 429",
     "query_requests": 1,
     "fallback_required": true
   },
@@ -161,6 +161,15 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+        "description": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+        "published_at": "2026-12-11T16:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
         "description": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
         "published_at": "2026-12-10T16:45:00+00:00",
@@ -206,19 +215,19 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -327,15 +336,6 @@
         "description": "Federal Reserve Board announces approval of application by The Bank of Nova Scotia",
         "published_at": "2026-10-29T20:30:00+00:00",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261029a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Federal Reserve issues FOMC statement",
-        "description": "Federal Reserve issues FOMC statement",
-        "published_at": "2026-10-28T18:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -800,6 +800,15 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "Business Formation Statistics",
+        "description": "Total U.S. Business Applications were 513,508 in November 2026, up 2.5% from October 2026.<p><br>November 2026: +2.5° % Change<br>October 2026 (r): -5.9° % Change<br></p>",
+        "published_at": "2026-12-11T15:00:00+00:00",
+        "url": "https://www.census.gov/econ/bfs/",
+        "topic": "growth",
+        "source": "U.S. Census Bureau",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "Quarterly Services Survey",
         "description": "U.S. selected services total revenue for the third quarter of 2026, adjusted for seasonal variation but not for price changes, was $6,527.1 billion, an increase of 1.0 percent (+/- 0.4 percent) from the second quarter of 2026 and up 6.5 percent (+/- 0.6 percent) from the third quarter of 2025. The second quarter of 2026 to third quarter of 2026 percentage change was not revised from the advance estimate.<p><br>3rd Qtr 2026: +1.0 % Change<br>2nd Qtr 2026 (r): +2.9 % Change<br></p>",
         "published_at": "2026-12-10T15:00:00+00:00",
@@ -935,15 +944,6 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Business Formation Statistics",
-        "description": "Total U.S. Business Applications were 501,609 in October 2026, down 6.0% from September 2026.<p><br>October 2026: -6.0° % Change<br>September 2026 (r): +0.6° % Change<br></p>",
-        "published_at": "2026-11-12T15:00:00+00:00",
-        "url": "https://www.census.gov/econ/bfs/",
-        "topic": "growth",
-        "source": "U.S. Census Bureau",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
         "title": "Housing Vacancies and Homeownership",
         "description": "The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.<p><br>3rd Qtr 2026: +0.2* Percentage Points<br>3rd Qtr 2025: -0.3* Percentage Points<br></p>",
         "published_at": "2026-10-28T14:00:00+00:00",
@@ -1000,12 +1000,12 @@
     {
       "check": "minimum_dataset_rows",
       "pass": true,
-      "detail": "rows=98"
+      "detail": "rows=99"
     },
     {
       "check": "unique_event_ids",
       "pass": true,
-      "detail": "unique_ids=98"
+      "detail": "unique_ids=99"
     },
     {
       "check": "timestamps",

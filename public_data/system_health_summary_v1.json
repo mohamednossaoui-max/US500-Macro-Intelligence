@@ -1,17 +1,17 @@
 {
-  "as_of": "2026-12-10T21:06:50.467761+00:00",
+  "as_of": "2026-12-11T18:13:31.251155+00:00",
   "assessed_layer_count": 24,
-  "attention": 2,
+  "attention": 3,
   "excluded_attention": 2,
   "excluded_from_overall": [
     "breadth",
     "cross_asset"
   ],
   "failed": 0,
-  "healthy": 24,
+  "healthy": 23,
   "layer_count": 26,
   "lkg_available": 26,
-  "overall_health": "HEALTHY",
+  "overall_health": "DEGRADED",
   "overall_health_scope": "Registry-selected layers; all layer states and counts remain visible",
   "research_only": true,
   "stale": 1

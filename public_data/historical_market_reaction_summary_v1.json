@@ -1,6 +1,6 @@
 {
   "reaction_engine_version": "HMR1.0",
-  "context_date": "2026-12-10",
+  "context_date": "2026-12-11",
   "analog_engine_version": "HAE1.0",
   "analog_count": 9,
   "analog_selection_locked": true,
@@ -22,50 +22,50 @@
     "5d": {
       "available_analogs": 9,
       "total_analogs": 9,
-      "mean_return_pct": 0.68851,
+      "mean_return_pct": 0.850029,
       "median_return_pct": 0.204242,
-      "positive_hit_rate_pct": 55.5556,
+      "positive_hit_rate_pct": 66.6667,
       "min_return_pct": -4.020024,
       "max_return_pct": 5.701128,
-      "return_std_pct": 2.912205,
-      "median_max_drawdown_pct": -1.261702,
-      "median_realized_volatility_pct": 11.105144
+      "return_std_pct": 2.90227,
+      "median_max_drawdown_pct": -1.373517,
+      "median_realized_volatility_pct": 18.617283
     },
     "20d": {
       "available_analogs": 9,
       "total_analogs": 9,
-      "mean_return_pct": 2.138694,
-      "median_return_pct": 2.018551,
+      "mean_return_pct": 2.427342,
+      "median_return_pct": 2.562861,
       "positive_hit_rate_pct": 66.6667,
       "min_return_pct": -4.06635,
       "max_return_pct": 11.35772,
-      "return_std_pct": 4.491782,
+      "return_std_pct": 4.505093,
       "median_max_drawdown_pct": -2.582183,
       "median_realized_volatility_pct": 12.971659
     },
     "60d": {
       "available_analogs": 9,
       "total_analogs": 9,
-      "mean_return_pct": 3.798629,
-      "median_return_pct": 4.294967,
+      "mean_return_pct": 4.077571,
+      "median_return_pct": 5.108846,
       "positive_hit_rate_pct": 66.6667,
       "min_return_pct": -8.934356,
       "max_return_pct": 22.730028,
-      "return_std_pct": 9.490529,
+      "return_std_pct": 9.551,
       "median_max_drawdown_pct": -5.473799,
       "median_realized_volatility_pct": 15.445961
     },
     "120d": {
       "available_analogs": 8,
       "total_analogs": 9,
-      "mean_return_pct": 12.086527,
-      "median_return_pct": 8.860862,
+      "mean_return_pct": 12.607648,
+      "median_return_pct": 9.661568,
       "positive_hit_rate_pct": 100.0,
-      "min_return_pct": 3.692461,
+      "min_return_pct": 4.812584,
       "max_return_pct": 30.934082,
-      "return_std_pct": 9.4114,
+      "return_std_pct": 9.018763,
       "median_max_drawdown_pct": -5.291942,
-      "median_realized_volatility_pct": 13.049573
+      "median_realized_volatility_pct": 13.000427
     }
   }
 }
