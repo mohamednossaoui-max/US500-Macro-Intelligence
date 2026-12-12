@@ -11,7 +11,7 @@
     "sentiment_engine_research_v1.csv": "5ad1bb56a02ab9a1ea8368e002631727d080837053e8f2963ec0e3061de5b551",
     "liquidity_intelligence_research_v1.csv": "ce9a0549bf86d16ac4491dcd8173b698e2551a9bf5f7c34c197c88acd449191a"
   },
-  "source_snapshot_count": 110,
+  "source_snapshot_count": 111,
   "archive_snapshot_ids": [
     "fd4307aa01bb9997cb4c28fe34a9d9a6ab76be7936ad2c7fb4ce0bc2340be5d4",
     "cd3c3b10f577e514ef66c7b719862194175170533bd2ca2669b19c6713c6a7ac",
@@ -122,7 +122,8 @@
     "c9fc72ef6cb8399fa50e2a8d3dcc698021aa5f38394230c639c9b34b4a9ccc7f",
     "a5540c91755124d1573d831853bf8e37d01cba85e989da0ef27cabec939796d5",
     "8e147bf07e42a87d3fc5b4f218a83470bcc27459a5bb4aec38759c9bc8123ff3",
-    "5de57778005078acd37fc7942d4ab4d41c2dcb6b0e5715cc89ed58d44dc9a984"
+    "5de57778005078acd37fc7942d4ab4d41c2dcb6b0e5715cc89ed58d44dc9a984",
+    "23e3aebbd491134a3a4d94918b54fe188aa7f21591bfdd37e5fa6833bf90f2f5"
   ],
   "snapshot_first_available_at": "2026-10-04T19:00:18.670929+00:00",
   "analyses": [
