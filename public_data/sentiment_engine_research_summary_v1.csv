@@ -1,9 +1,9 @@
 metric,value
-total_asof_rows,14385
+total_asof_rows,14386
 first_asof_date,1987-07-25
-last_asof_date,2026-12-11
+last_asof_date,2026-12-12
 minimum_components,2
-latest_unified_sentiment_score,36.27899877899878
+latest_unified_sentiment_score,39.05677655677656
 latest_research_regime,BEARISH
 latest_component_count,3
 latest_eligible_component_count,3
@@ -17,6 +17,6 @@ forecast_generated,False
 regime_EXTREME_BULLISH_rows,1709
 regime_BULLISH_rows,3669
 regime_NEUTRAL_rows,3848
-regime_BEARISH_rows,2882
+regime_BEARISH_rows,2883
 regime_EXTREME_BEARISH_rows,1199
 regime_INSUFFICIENT_DATA_rows,1078

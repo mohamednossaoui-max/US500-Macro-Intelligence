@@ -1,7 +1,7 @@
 {
   "engine": "decision-engine-v1",
   "engine_version": "decision-engine-v1",
-  "as_of_date": "2026-12-11",
+  "as_of_date": "2026-12-12",
   "state": "CONTRADICTORY",
   "confidence": 1.0,
   "confidence_type": "evidence_coverage",
@@ -40,8 +40,8 @@
       "source": "Financial Stress",
       "category": "financial_stress",
       "stance": "CONTRADICTORY",
-      "reason": "Financial stress regime is EXTREME_RESEARCH_STRESS.",
-      "value": "EXTREME_RESEARCH_STRESS"
+      "reason": "Financial stress regime is HIGH_RESEARCH_STRESS.",
+      "value": "HIGH_RESEARCH_STRESS"
     },
     {
       "source": "Sentiment Engine",

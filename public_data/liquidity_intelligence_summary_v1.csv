@@ -2,7 +2,7 @@ asof_date,indicator,latest_value,latest_observation_date,latest_available_at,age
 2026-12-11,EFFR,4.14,2026-12-10,2026-12-11,0,True,True,True,True,False,False,False,False
 2026-12-11,FED_TOTAL_ASSETS,6743107.0,2026-12-09,2026-12-10,1,True,True,True,True,False,False,False,False
 2026-12-11,MBS,1869590.0,2026-12-09,2026-12-10,1,True,True,True,True,False,False,False,False
-2026-12-11,ON_RRP,2.645,2026-12-10,2026-12-10,1,True,True,True,True,False,False,False,False
+2026-12-11,ON_RRP,0.376,2026-12-11,2026-12-11,0,True,True,True,True,False,False,False,False
 2026-12-11,RESERVE_BALANCES,2992295.0,2026-12-09,2026-12-10,1,True,True,True,True,False,False,False,False
 2026-12-11,SOFR,4.15,2026-12-10,2026-12-11,0,True,True,True,True,False,False,False,False
 2026-12-11,TREASURY_GENERAL_ACCOUNT,867519.0,2026-12-09,2026-12-10,1,True,True,True,True,False,False,False,False

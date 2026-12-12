@@ -1,14 +1,14 @@
 state_vector_version,context_date,feature,module,role,value,state,as_of,available_at,age_days,freshness,pit_status,quality,eligible,source,notes
-USV1.0,2026-12-11,economic_inflation,ECONOMIC,CORE,-0.8661057056087809,MIXED,2026-12-11,2026-12-11,27,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,economic_labor,ECONOMIC,CORE,-0.2610685355490483,MIXED,2026-12-11,2026-12-11,27,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,economic_growth,ECONOMIC,CORE,0.2079811054356894,MIXED,2026-12-11,2026-12-11,27,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,economic_regime,ECONOMIC,CORE,,MIXED,2026-12-11,2026-12-11,27,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,fed_stance,FED,CORE,52.0,NEUTRAL,2026-12-11,2026-12-11,23,CURRENT,PIT_LIMITED,MEDIUM,False,fed_intelligence_output_v1.json,Independent Fed feature; legacy Macro Fed field intentionally not duplicated.
-USV1.0,2026-12-11,financial_stress,FINANCIAL_STRESS,CORE,2.002854285268172,EXTREME_RESEARCH_STRESS,2026-12-11,2026-12-11,1,CURRENT,PIT_SAFE,HIGH,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,liquidity_coverage,LIQUIDITY,CORE,8.0,8/8_ELIGIBLE,2026-12-11,2026-12-11,1,CURRENT,PIT_SAFE,MEDIUM,True,liquidity_intelligence_summary_v1.csv,No liquidity score generated; coverage only.
-USV1.0,2026-12-11,sentiment,SENTIMENT,CORE,36.27899877899878,BEARISH,2026-12-11,2026-12-11,3,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,technical,TECHNICAL,CORE,,BEARISH,2026-12-11,2026-12-11,0,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
-USV1.0,2026-12-11,market_breadth,MARKET_BREADTH,CONTEXTUAL,,POSITIVE_BREADTH,2026-08-18,2026-08-18,115,STALE,PIT_LIMITED,LOW,False,market_breadth_analysis_summary_v1.json,Research-grade reconstructed membership; not PIT-perfect.
-USV1.0,2026-12-11,cross_asset,CROSS_ASSET,CONTEXTUAL,,AVAILABLE,2026-12-11,2026-12-11,0,CURRENT,PIT_LIMITED,MEDIUM,False,cross_asset_summary_v1.json,PIT_LIMITED; session-aware timestamps unavailable.
-USV1.0,2026-12-11,event_news,EVENT_NEWS,CONTEXTUAL,,CONTEXTUAL,2026-12-11,2026-12-11,0,CURRENT,PIT_SAFE_BY_PUBLICATION_TIME,ELIGIBLE,False,decision_engine_evidence_registry_v2.csv,99 official items; 48 high-relevance; 5 duplicates flagged.
-USV1.0,2026-12-11,earnings,EARNINGS,CONTEXTUAL,,CONTEXTUAL,2026-11-19,2026-11-19,22,AGING,PIT_LIMITED,DEGRADED,False,decision_engine_evidence_registry_v2.csv,1213 historical earnings events; post-event reactions are horizon-dependent and excluded from contemporaneous state.
+USV1.0,2026-12-12,economic_inflation,ECONOMIC,CORE,-0.8661057056087809,MIXED,2026-12-12,2026-12-12,28,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,economic_labor,ECONOMIC,CORE,-0.2610685355490483,MIXED,2026-12-12,2026-12-12,28,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,economic_growth,ECONOMIC,CORE,0.2079811054356894,MIXED,2026-12-12,2026-12-12,28,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,economic_regime,ECONOMIC,CORE,,MIXED,2026-12-12,2026-12-12,28,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,fed_stance,FED,CORE,52.0,NEUTRAL,2026-12-12,2026-12-12,24,CURRENT,PIT_LIMITED,MEDIUM,False,fed_intelligence_output_v1.json,Independent Fed feature; legacy Macro Fed field intentionally not duplicated.
+USV1.0,2026-12-12,financial_stress,FINANCIAL_STRESS,CORE,1.757517269233997,HIGH_RESEARCH_STRESS,2026-12-12,2026-12-12,1,CURRENT,PIT_SAFE,HIGH,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,liquidity_coverage,LIQUIDITY,CORE,8.0,8/8_ELIGIBLE,2026-12-11,2026-12-11,2,CURRENT,PIT_SAFE,MEDIUM,True,liquidity_intelligence_summary_v1.csv,No liquidity score generated; coverage only.
+USV1.0,2026-12-12,sentiment,SENTIMENT,CORE,39.05677655677656,BEARISH,2026-12-12,2026-12-12,4,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,technical,TECHNICAL,CORE,,BEARISH,2026-12-12,2026-12-12,0,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
+USV1.0,2026-12-12,market_breadth,MARKET_BREADTH,CONTEXTUAL,,POSITIVE_BREADTH,2026-08-18,2026-08-18,116,STALE,PIT_LIMITED,LOW,False,market_breadth_analysis_summary_v1.json,Research-grade reconstructed membership; not PIT-perfect.
+USV1.0,2026-12-12,cross_asset,CROSS_ASSET,CONTEXTUAL,,AVAILABLE,2026-12-12,2026-12-12,1,CURRENT,PIT_LIMITED,MEDIUM,False,cross_asset_summary_v1.json,PIT_LIMITED; session-aware timestamps unavailable.
+USV1.0,2026-12-12,event_news,EVENT_NEWS,CONTEXTUAL,,CONTEXTUAL,2026-12-11,2026-12-11,1,CURRENT,PIT_SAFE_BY_PUBLICATION_TIME,ELIGIBLE,False,decision_engine_evidence_registry_v2.csv,99 official items; 48 high-relevance; 5 duplicates flagged.
+USV1.0,2026-12-12,earnings,EARNINGS,CONTEXTUAL,,CONTEXTUAL,2026-11-19,2026-11-19,23,AGING,PIT_LIMITED,DEGRADED,False,decision_engine_evidence_registry_v2.csv,1213 historical earnings events; post-event reactions are horizon-dependent and excluded from contemporaneous state.
