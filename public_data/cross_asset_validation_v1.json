@@ -1,12 +1,12 @@
 {
   "asset_coverage": {
-    "BITCOIN": 0.9998,
+    "BITCOIN": 1.0,
     "DXY": 0.8302,
     "GOLD": 0.8217,
     "NASDAQ": 0.8267,
     "SP500": 0.8267,
     "US10Y": 0.8259,
-    "VIX": 0.8267,
+    "VIX": 0.827,
     "WTI": 0.8222
   },
   "asset_first_dates": {
@@ -20,7 +20,7 @@
     "WTI": "2000-08-23"
   },
   "asset_last_dates": {
-    "BITCOIN": "2026-12-12",
+    "BITCOIN": "2026-12-13",
     "DXY": "2026-12-11",
     "GOLD": "2026-12-11",
     "NASDAQ": "2026-12-11",
@@ -30,13 +30,13 @@
     "WTI": "2026-12-11"
   },
   "asset_observation_counts": {
-    "BITCOIN": 4469,
+    "BITCOIN": 4471,
     "DXY": 6806,
     "GOLD": 6597,
     "NASDAQ": 6777,
     "SP500": 6777,
     "US10Y": 6771,
-    "VIX": 6777,
+    "VIX": 6780,
     "WTI": 6605
   },
   "assets_available": [
@@ -78,7 +78,7 @@
     "unified_decision_disabled": true
   },
   "columns": 46,
-  "date_end": "2026-12-12",
+  "date_end": "2026-12-13",
   "date_start": "2000-01-03",
   "methodology": {
     "asset_coverage_policy": "Coverage is measured within each asset's own first-to-last available observation window",
@@ -114,7 +114,7 @@
     "CORR_GOLD_US10Y_60D",
     "CORR_DXY_US10Y_60D"
   ],
-  "rows": 8199,
+  "rows": 8200,
   "validator": "Cross-Asset Intelligence v1",
   "version": "1.1",
   "warnings": []
