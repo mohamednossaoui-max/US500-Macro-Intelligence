@@ -1,6 +1,6 @@
 {
   "decision_intelligence_version": "DIV2.0",
-  "context_date": "2026-12-13",
+  "context_date": "2026-12-14",
   "decision_state": "CONTRADICTORY",
   "current_environment": "Economic regime is MIXED: inflation -0.87, labor -0.26, and growth +0.21. Fed stance is NEUTRAL; financial stress is HIGH_RESEARCH_STRESS; sentiment is BEARISH; technical regime is BEARISH. Published Decision Engine state remains CONTRADICTORY.",
   "what_changed": {

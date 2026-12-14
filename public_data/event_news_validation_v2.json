@@ -3,7 +3,7 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-13T19:57:21.961305+00:00",
+  "generated_at": "2026-12-14T08:34:46.222037+00:00",
   "rows": 99,
   "source_counts": {
     "OFFICIAL_RSS": 99
@@ -18,7 +18,7 @@
   "gdelt": {
     "ok": false,
     "rows": 0,
-    "error": "ParseError('syntax error: line 1, column 0')",
+    "error": "HTTP 429",
     "query_requests": 1,
     "fallback_required": true
   },
