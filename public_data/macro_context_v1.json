@@ -329,12 +329,12 @@
   "financial_stress": {
     "source_date": "2026-12-11",
     "age_days": 3,
-    "composite_stress_score": 1.757517269233997,
+    "composite_stress_score": 1.7828592938672645,
     "research_regime": "HIGH_RESEARCH_STRESS",
     "vix": 23.25,
-    "treasury_2y": 4.78,
-    "treasury_10y": 4.93,
-    "yield_10y_2y_spread": 0.1499999999999994,
+    "treasury_2y": 4.74,
+    "treasury_10y": 4.88,
+    "yield_10y_2y_spread": 0.1399999999999996,
     "pit_safe": true
   },
   "event_news": {
