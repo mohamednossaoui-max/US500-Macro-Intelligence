@@ -1,8 +1,8 @@
 {
   "decision_intelligence_version": "DIV2.0",
-  "context_date": "2026-12-14",
+  "context_date": "2026-12-16",
   "decision_state": "CONTRADICTORY",
-  "current_environment": "Economic regime is MIXED: inflation -0.87, labor -0.26, and growth +0.21. Fed stance is NEUTRAL; financial stress is HIGH_RESEARCH_STRESS; sentiment is BEARISH; technical regime is BEARISH. Published Decision Engine state remains CONTRADICTORY.",
+  "current_environment": "Economic regime is MIXED: inflation -1.11, labor +0.68, and growth +0.21. Fed stance is NEUTRAL; financial stress is HIGH_RESEARCH_STRESS; sentiment is BEARISH; technical regime is BEARISH. Published Decision Engine state remains CONTRADICTORY.",
   "what_changed": {
     "status": "UNAVAILABLE",
     "reason": "No prior canonical USV1.0 snapshot is published; change is not inferred from non-canonical history."
@@ -18,10 +18,10 @@
   "historical_analogs": {
     "count": 9,
     "closest_date": "2025-04-04",
-    "closest_similarity_pct": 63.1316,
+    "closest_similarity_pct": 60.6104,
     "closest_coverage_pct": 88.89,
-    "summary": "Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 63.13% similarity and 88.89% comparable CORE coverage.",
-    "key_differences": "economic_labor: hist=-0.0064745118778975, current=-0.2610685355490483 | sentiment: hist=6.5425315425315445, current=39.05677655677656 | economic_inflation: hist=-0.241362091886724, current=-0.8661057056087809"
+    "summary": "Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 60.61% similarity and 88.89% comparable CORE coverage.",
+    "key_differences": "economic_labor: hist=-0.0064745118778975, current=0.6819566845088705 | sentiment: hist=6.5425315425315445, current=35.999185999186 | economic_inflation: hist=-0.241362091886724, current=-1.1115641076475866"
   },
   "historical_market_reaction": {
     "summary": "60D: historical median +4.29% (66.7% positive), range -8.93% to +22.73%. 120D: historical median +8.86% (100.0% positive), range +3.69% to +30.93%. These are conditional historical outcomes, not expected returns or forecasts.",
@@ -29,36 +29,36 @@
       "5d": {
         "available_analogs": 9,
         "total_analogs": 9,
-        "mean_return_pct": 0.68851,
-        "median_return_pct": 0.204242,
-        "positive_hit_rate_pct": 55.5556,
+        "mean_return_pct": 0.794466,
+        "median_return_pct": 0.675369,
+        "positive_hit_rate_pct": 66.6667,
         "min_return_pct": -4.020024,
         "max_return_pct": 5.701128,
-        "return_std_pct": 2.912205,
-        "median_max_drawdown_pct": -1.261702,
-        "median_realized_volatility_pct": 11.105144
+        "return_std_pct": 2.897872,
+        "median_max_drawdown_pct": -0.883815,
+        "median_realized_volatility_pct": 12.973932
       },
       "20d": {
         "available_analogs": 9,
         "total_analogs": 9,
-        "mean_return_pct": 2.138694,
-        "median_return_pct": 2.018551,
+        "mean_return_pct": 2.069052,
+        "median_return_pct": 1.391773,
         "positive_hit_rate_pct": 66.6667,
         "min_return_pct": -4.06635,
         "max_return_pct": 11.35772,
-        "return_std_pct": 4.491782,
+        "return_std_pct": 4.498731,
         "median_max_drawdown_pct": -2.582183,
         "median_realized_volatility_pct": 12.971659
       },
       "60d": {
         "available_analogs": 9,
         "total_analogs": 9,
-        "mean_return_pct": 3.798629,
+        "mean_return_pct": 3.597522,
         "median_return_pct": 4.294967,
         "positive_hit_rate_pct": 66.6667,
         "min_return_pct": -8.934356,
         "max_return_pct": 22.730028,
-        "return_std_pct": 9.490529,
+        "return_std_pct": 9.732436,
         "median_max_drawdown_pct": -5.473799,
         "median_realized_volatility_pct": 15.445961
       },
@@ -78,15 +78,15 @@
     "selection_locked": true,
     "outcomes_used_in_selection": false
   },
-  "important_differences": "economic_labor: hist=-0.0064745118778975, current=-0.2610685355490483 | sentiment: hist=6.5425315425315445, current=39.05677655677656 | economic_inflation: hist=-0.241362091886724, current=-0.8661057056087809",
+  "important_differences": "economic_labor: hist=-0.0064745118778975, current=0.6819566845088705 | sentiment: hist=6.5425315425315445, current=35.999185999186 | economic_inflation: hist=-0.241362091886724, current=-1.1115641076475866",
   "risks_and_limitations": [
-    "Closest analog similarity is 63.13%; similarity is not a probability.",
+    "Closest analog similarity is 60.61%; similarity is not a probability.",
     "Historical Fed feature is unavailable under the same PIT-safe USV1.0 definition; analog CORE coverage is reduced accordingly.",
     "Overall evidence PIT status is PIT_LIMITED; CORE PIT remains True.",
     "CONTEXTUAL evidence does not alter the Decision Engine state.",
     "Historical market reactions are descriptive conditional evidence and are not forecasts or trading signals."
   ],
-  "final_research_synthesis": "The current research state is CONTRADICTORY. Economic regime: MIXED; financial stress: HIGH_RESEARCH_STRESS; sentiment: BEARISH; technicals: BEARISH. Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 63.13% similarity and 88.89% comparable CORE coverage. 60D: historical median +4.29% (66.7% positive), range -8.93% to +22.73%. 120D: historical median +8.86% (100.0% positive), range +3.69% to +30.93%. These are conditional historical outcomes, not expected returns or forecasts. This is not a directional forecast. Evidence quality is MEDIUM and overall PIT status is PIT_LIMITED.",
+  "final_research_synthesis": "The current research state is CONTRADICTORY. Economic regime: MIXED; financial stress: HIGH_RESEARCH_STRESS; sentiment: BEARISH; technicals: BEARISH. Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 60.61% similarity and 88.89% comparable CORE coverage. 60D: historical median +4.29% (66.7% positive), range -8.93% to +22.73%. 120D: historical median +8.86% (100.0% positive), range +3.69% to +30.93%. These are conditional historical outcomes, not expected returns or forecasts. This is not a directional forecast. Evidence quality is MEDIUM and overall PIT status is PIT_LIMITED.",
   "research_only": true,
   "forecast_generated": false,
   "trading_signal_generated": false,

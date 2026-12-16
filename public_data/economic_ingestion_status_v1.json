@@ -1,7 +1,7 @@
 {
   "provider": "official",
-  "as_of_date": "2026-12-14",
-  "retrieved_at": "2026-12-14T22:28:48.452791+00:00",
+  "as_of_date": "2026-12-16",
+  "retrieved_at": "2026-12-16T01:07:01.676427+00:00",
   "indicators": [
     {
       "indicator": "NFP",
@@ -121,14 +121,14 @@
     {
       "indicator": "PPI_FINAL_DEMAND",
       "agency": "BLS",
-      "official_latest_reference_period": "October 2026",
-      "official_release_date": "2026-11-13",
-      "official_value": 0.3,
-      "canonical_latest_reference_period": "October 2026",
-      "canonical_release_date": "2026-11-13",
-      "canonical_value": 0.3,
+      "official_latest_reference_period": "November 2026",
+      "official_release_date": "2026-12-15",
+      "official_value": -0.1,
+      "canonical_latest_reference_period": "November 2026",
+      "canonical_release_date": "2026-12-15",
+      "canonical_value": -0.1,
       "status": "CURRENT",
-      "revision_detected": false,
+      "revision_detected": true,
       "source_verification": "VERIFIED",
       "reason": "Official period, release and value match merged canonical",
       "metadata_provider": "FRED_ALFRED",
@@ -138,20 +138,20 @@
       "before_merge_canonical_latest_reference_period": "October 2026",
       "before_merge_canonical_release_date": "2026-11-13",
       "before_merge_canonical_value": 0.3,
-      "ingestion_status": "CURRENT",
-      "ingestion_reason": "Official period, release and value match canonical"
+      "ingestion_status": "NEW_RELEASE",
+      "ingestion_reason": "New official release/vintage requires canonical merge"
     },
     {
       "indicator": "CORE_PPI",
       "agency": "BLS",
-      "official_latest_reference_period": "October 2026",
-      "official_release_date": "2026-11-13",
-      "official_value": 0.3,
-      "canonical_latest_reference_period": "October 2026",
-      "canonical_release_date": "2026-11-13",
-      "canonical_value": 0.3,
+      "official_latest_reference_period": "November 2026",
+      "official_release_date": "2026-12-15",
+      "official_value": 0.4,
+      "canonical_latest_reference_period": "November 2026",
+      "canonical_release_date": "2026-12-15",
+      "canonical_value": 0.4,
       "status": "CURRENT",
-      "revision_detected": false,
+      "revision_detected": true,
       "source_verification": "VERIFIED",
       "reason": "Official period, release and value match merged canonical",
       "metadata_provider": "FRED_ALFRED",
@@ -161,8 +161,8 @@
       "before_merge_canonical_latest_reference_period": "October 2026",
       "before_merge_canonical_release_date": "2026-11-13",
       "before_merge_canonical_value": 0.3,
-      "ingestion_status": "CURRENT",
-      "ingestion_reason": "Official period, release and value match canonical"
+      "ingestion_status": "NEW_RELEASE",
+      "ingestion_reason": "New official release/vintage requires canonical merge"
     },
     {
       "indicator": "GDP",
