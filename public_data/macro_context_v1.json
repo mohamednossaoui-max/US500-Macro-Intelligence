@@ -327,11 +327,11 @@
     "pit_safe": true
   },
   "financial_stress": {
-    "source_date": "2026-12-14",
-    "age_days": 2,
-    "composite_stress_score": 1.8477853267013349,
+    "source_date": "2026-12-15",
+    "age_days": 1,
+    "composite_stress_score": 1.8946522176376384,
     "research_regime": "HIGH_RESEARCH_STRESS",
-    "vix": 24.61,
+    "vix": 25.4,
     "treasury_2y": 4.72,
     "treasury_10y": 4.86,
     "yield_10y_2y_spread": 0.1400000000000005,
@@ -355,7 +355,7 @@
   },
   "temporal_alignment": {
     "economic_age_days": 0,
-    "financial_stress_age_days": 2,
+    "financial_stress_age_days": 1,
     "event_news_age_days": 5,
     "fed_is_current_snapshot": true,
     "anti_lookahead": true,
