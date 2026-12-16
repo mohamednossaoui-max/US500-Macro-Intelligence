@@ -102,15 +102,15 @@
     },
     "earnings_market_reaction_summary_v3.csv": {
       "bytes": 1076,
-      "sha256": "f768390010b9042e178d769b0579d79142a4931210ae1870f70d27ace7f728aa"
+      "sha256": "0527c41962889f85fbac4273a72446907956e22861523cc24859f5c8bf31bbc2"
     },
     "earnings_market_reaction_v3.csv": {
-      "bytes": 1041733,
-      "sha256": "dc3a3923bcf4f9b93c33615e50317532463263b639bf0cad0455d3600a0bdb54"
+      "bytes": 1041734,
+      "sha256": "34144829d72ff159e092f79953a1f001818cffc07ce931d7eb41718552bb8071"
     },
     "earnings_quality_summary_v3.json": {
       "bytes": 672,
-      "sha256": "a3e603af3f492d78bb47fea50b592e3ee64cbd05d9b21d4b6351931bcdcf7a8f"
+      "sha256": "d31c6696b67a17896c950093fe1d5e2a8d87090dcca7b3414327a11a2db523f2"
     },
     "earnings_reaction_by_eps_class_v3.csv": {
       "bytes": 910,
@@ -129,8 +129,8 @@
       "sha256": "04ffa510f187dbee239b6a0fe939bf73e9c9eb14a34ca12f8db7083cbbfa4185"
     },
     "economic_ingestion_status_v1.json": {
-      "bytes": 14994,
-      "sha256": "1f8871c0e3b35aaf335e22f76cf06cba1ac5cedaf65de08cb24d3f3d824aeb72"
+      "bytes": 14576,
+      "sha256": "3e5c6dfa88550d18c1344f6d24f3f8269b131ac77026d2346c467f5fe31bc229"
     },
     "economic_regime_events_v1.csv": {
       "bytes": 114606,
@@ -150,19 +150,19 @@
     },
     "event_news_research_summary_v2.json": {
       "bytes": 1003,
-      "sha256": "74ae552b4c66f61a7a8134b1e1ff449bc497756251fd89acb4cf61a3212acabf"
+      "sha256": "f8319416692d8c44de6f0ce39fd2d9070f4e4860f087c5f68e245ed3b9fc8ae8"
     },
     "event_news_research_v2.csv": {
       "bytes": 46466,
       "sha256": "d5774fbb93bfa6430768b321bd86bccff7f93c9de98b7466245570e3f0bb6183"
     },
     "event_news_validation_v2.json": {
-      "bytes": 78764,
-      "sha256": "e9e62c20ce44e6984cfa530b72f012644b78fc6cecd565c210cd7cfec0744941"
+      "bytes": 78728,
+      "sha256": "1a164b1d8d9c03bf42cb0e4d6d34e7779ae029d59c42c0d094127d02966dd12a"
     },
     "fed_intelligence_output_v1.json": {
       "bytes": 296921,
-      "sha256": "dfd21ef8f8a9ed6de1cc4b2676508e64020c42c6870a84e773aa76242277feb4"
+      "sha256": "693c92447f5805563a8048f2aba3f0c934cff29a8ef39e2aded2baeac84456fd"
     },
     "final_end_to_end_validation.json": {
       "bytes": 923,
@@ -186,7 +186,7 @@
     },
     "final_remaining_layers_hardening_v1.json": {
       "bytes": 658,
-      "sha256": "f1b0b8b7716fa2557dadb8758b30e267f4cbf6bbb47690d39bd62323704cb268"
+      "sha256": "c09e45a2ca686c64d42de9e9c1d8fdb6ca75f7033660ce3b7de1bfec5ba9df52"
     },
     "financial_stress_records_input_v1.csv": {
       "bytes": 1825194,
@@ -334,7 +334,7 @@
     },
     "pipeline_attempt_v1.json": {
       "bytes": 354,
-      "sha256": "1b4064167f057990d5bc3c99ca4b960e271d815a1497624baaea829791bf9c03"
+      "sha256": "598bf4f46c1699c7e041303240e0c654def10ad5b7d435749660ea04176c4537"
     },
     "remaining_layers_quality_v1.csv": {
       "bytes": 1546,
@@ -385,12 +385,12 @@
       "sha256": "ef89d7af5c96b774ef79181ea7e04f62b1fecdc33050ff13127dc72b4e104fc5"
     },
     "system_health_layers_v1.json": {
-      "bytes": 22289,
-      "sha256": "8c64b18c04cc983770f33ce331ba7898181f5c27e964584363b3a6933ace555f"
+      "bytes": 22288,
+      "sha256": "1fcfd59a49ce1326ec00dfbb840e3715409a952615337e561a7bc787af7065a6"
     },
     "system_health_summary_v1.json": {
       "bytes": 437,
-      "sha256": "2a5b26a7876bb3b02220a0f813d4337cd92b3aadc0ef6a22f728f2db93f777bb"
+      "sha256": "62d3f97cce7fb5895fd5a1d1665645e31d0eb6628e43a8ecd20ce95ca530c442"
     },
     "technical_intelligence_extremes_v1.csv": {
       "bytes": 677094,
@@ -433,11 +433,11 @@
       "sha256": "8e44628c68d83493e5759ea0e5055d8884baaf97988a3ef1930d8e1250d49195"
     }
   },
-  "generation_id": "c9721cf8f029da0293c7021202f70b43b6cf96ea2f6499a07fec037e9dc6cf5d",
+  "generation_id": "5af382bac8ab36c2210535b58a9f852cbf472f215e54f46de00ab5f6b011bca7",
   "publisher": "US500 Macro Intelligence",
   "publisher_version": "V3",
   "research_only": true,
-  "source_commit": "4fd1701fc20832212566c7c870750243f2460f52",
-  "source_run_id": "49839272396",
+  "source_commit": "f05aa21f4b41f73714a8a71e5de506a9aaf28100",
+  "source_run_id": "49899271052",
   "source_workflow": "us500-full-research-pipeline"
 }
