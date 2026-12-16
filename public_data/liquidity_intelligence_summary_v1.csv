@@ -1,9 +1,9 @@
 asof_date,indicator,latest_value,latest_observation_date,latest_available_at,age_days,fresh,eligible,research_only,point_in_time_safe,decision_engine_ready,trading_signal_generated,forecast_generated,liquidity_score_generated
-2026-12-15,EFFR,4.14,2026-12-14,2026-12-15,0,True,True,True,True,False,False,False,False
-2026-12-15,FED_TOTAL_ASSETS,6743107.0,2026-12-09,2026-12-10,5,True,True,True,True,False,False,False,False
-2026-12-15,MBS,1869590.0,2026-12-09,2026-12-10,5,True,True,True,True,False,False,False,False
-2026-12-15,ON_RRP,0.332,2026-12-15,2026-12-15,0,True,True,True,True,False,False,False,False
-2026-12-15,RESERVE_BALANCES,2992295.0,2026-12-09,2026-12-10,5,True,True,True,True,False,False,False,False
-2026-12-15,SOFR,4.14,2026-12-14,2026-12-15,0,True,True,True,True,False,False,False,False
-2026-12-15,TREASURY_GENERAL_ACCOUNT,867519.0,2026-12-09,2026-12-10,5,True,True,True,True,False,False,False,False
-2026-12-15,TREASURY_SECURITIES,4602286.0,2026-12-09,2026-12-10,5,True,True,True,True,False,False,False,False
+2026-12-16,EFFR,4.14,2026-12-15,2026-12-16,0,True,True,True,True,False,False,False,False
+2026-12-16,FED_TOTAL_ASSETS,6743107.0,2026-12-09,2026-12-10,6,True,True,True,True,False,False,False,False
+2026-12-16,MBS,1869590.0,2026-12-09,2026-12-10,6,True,True,True,True,False,False,False,False
+2026-12-16,ON_RRP,0.332,2026-12-15,2026-12-15,1,True,True,True,True,False,False,False,False
+2026-12-16,RESERVE_BALANCES,2992295.0,2026-12-09,2026-12-10,6,True,True,True,True,False,False,False,False
+2026-12-16,SOFR,4.2,2026-12-15,2026-12-16,0,True,True,True,True,False,False,False,False
+2026-12-16,TREASURY_GENERAL_ACCOUNT,867519.0,2026-12-09,2026-12-10,6,True,True,True,True,False,False,False,False
+2026-12-16,TREASURY_SECURITIES,4602286.0,2026-12-09,2026-12-10,6,True,True,True,True,False,False,False,False

@@ -18,9 +18,9 @@
   "historical_analogs": {
     "count": 9,
     "closest_date": "2025-04-04",
-    "closest_similarity_pct": 60.1106,
+    "closest_similarity_pct": 61.3274,
     "closest_coverage_pct": 88.89,
-    "summary": "Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 60.11% similarity and 88.89% comparable CORE coverage.",
+    "summary": "Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 61.33% similarity and 88.89% comparable CORE coverage.",
     "key_differences": "economic_labor: hist=-0.0064745118778975, current=0.6819566845088705 | sentiment: hist=6.5425315425315445, current=35.47008547008547 | economic_inflation: hist=-0.241362091886724, current=-1.1115641076475866"
   },
   "historical_market_reaction": {
@@ -80,13 +80,13 @@
   },
   "important_differences": "economic_labor: hist=-0.0064745118778975, current=0.6819566845088705 | sentiment: hist=6.5425315425315445, current=35.47008547008547 | economic_inflation: hist=-0.241362091886724, current=-1.1115641076475866",
   "risks_and_limitations": [
-    "Closest analog similarity is 60.11%; similarity is not a probability.",
+    "Closest analog similarity is 61.33%; similarity is not a probability.",
     "Historical Fed feature is unavailable under the same PIT-safe USV1.0 definition; analog CORE coverage is reduced accordingly.",
     "Overall evidence PIT status is PIT_LIMITED; CORE PIT remains True.",
     "CONTEXTUAL evidence does not alter the Decision Engine state.",
     "Historical market reactions are descriptive conditional evidence and are not forecasts or trading signals."
   ],
-  "final_research_synthesis": "The current research state is CONTRADICTORY. Economic regime: MIXED; financial stress: HIGH_RESEARCH_STRESS; sentiment: BEARISH; technicals: BEARISH. Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 60.11% similarity and 88.89% comparable CORE coverage. 60D: historical median +4.29% (66.7% positive), range -8.93% to +22.73%. 120D: historical median +8.86% (100.0% positive), range +3.69% to +30.93%. These are conditional historical outcomes, not expected returns or forecasts. This is not a directional forecast. Evidence quality is MEDIUM and overall PIT status is PIT_LIMITED.",
+  "final_research_synthesis": "The current research state is CONTRADICTORY. Economic regime: MIXED; financial stress: HIGH_RESEARCH_STRESS; sentiment: BEARISH; technicals: BEARISH. Stage 10 selected 9 independent analog regimes without using outcomes. Closest is 2025-04-04 with 61.33% similarity and 88.89% comparable CORE coverage. 60D: historical median +4.29% (66.7% positive), range -8.93% to +22.73%. 120D: historical median +8.86% (100.0% positive), range +3.69% to +30.93%. These are conditional historical outcomes, not expected returns or forecasts. This is not a directional forecast. Evidence quality is MEDIUM and overall PIT status is PIT_LIMITED.",
   "research_only": true,
   "forecast_generated": false,
   "trading_signal_generated": false,
