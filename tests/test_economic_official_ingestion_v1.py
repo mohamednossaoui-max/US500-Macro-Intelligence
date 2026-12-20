@@ -496,6 +496,75 @@ def test_delayed_revision_cannot_enter_earlier_zscore_baseline():
     assert z2.loc[4]==z.loc[4]
 
 
+CLAIMS_TEXT="EMBARGOED UNTIL 8:30 A.M. (Eastern) Thursday, December 17, 2026 In the week ending December 12, the advance figure for seasonally adjusted initial claims was 206,000. The previous week's level was revised up by 1,000 from 192,000 to 193,000."
+
+
+@pytest.mark.parametrize('now,expected',[
+    ('2026-12-20T10:47:00Z','2026-12-17'),      # Sunday after the Dec 17 release
+    ('2026-12-17T12:20:00Z','2026-12-10'),      # Thursday 07:20 ET, not yet released
+    ('2026-12-17T13:31:00Z','2026-12-17'),
+    ('2026-11-25T14:00:00Z','2026-11-25'),      # Thanksgiving week: shifted to Wednesday
+    ('2026-11-26T15:00:00Z','2026-11-25'),
+    ('2026-12-03T06:00:00-05:00','2026-11-25'),
+    ('2025-12-25T15:00:00Z','2025-12-24'),      # Christmas Thursday: shifted to Wednesday
+    ('2026-12-24T14:00:00Z','2026-12-24'),      # Dec 25, 2026 is a Friday: Thursday stays
+])
+def test_claims_expected_release_is_holiday_adjusted(now,expected):
+    from economic_official_sources_v1 import claims_expected_release
+    assert claims_expected_release(pd.Timestamp(now)).strftime('%Y-%m-%d')==expected
+
+
+def _blocked_claims_client(expected_pdf_status='ok'):
+    import requests
+    def route(url,kw):
+        if url=='https://oui.doleta.gov/press/2026/121726.pdf':
+            if expected_pdf_status!='ok':raise requests.HTTPError('403')
+            return Response()
+        raise requests.HTTPError('403')   # data.pdf, claims_arch.asp, archive.asp all blocked
+    return FakeClient(route)
+
+
+def test_claims_falls_back_to_the_expected_official_pdf_when_dol_pages_return_403(monkeypatch):
+    import economic_official_sources_v1 as sources
+    from types import SimpleNamespace
+    monkeypatch.setattr(sources,'PdfReader',lambda _:SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda:CLAIMS_TEXT)]))
+    monkeypatch.setattr(sources,'claims_expected_release',lambda now:pd.Timestamp('2026-12-17',tz='America/New_York'))
+    rows=sources.collect_claims(_blocked_claims_client())
+    assert rows[-1]['actual']==206000 and rows[-1]['release_date']=='2026-12-17'
+    assert rows[-1]['reference_period']=='Week ending December 12, 2026' and rows[-1]['source_url'].endswith('/press/2026/121726.pdf')
+    assert rows[0]['actual']==193000 and 'schedule index unavailable' in rows[-1]['source_alternate_reason']
+
+
+def test_claims_fallback_rejects_a_pdf_whose_own_release_date_differs(monkeypatch):
+    import economic_official_sources_v1 as sources
+    from types import SimpleNamespace
+    older=CLAIMS_TEXT.replace('December 17','December 10')
+    monkeypatch.setattr(sources,'PdfReader',lambda _:SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda:older)]))
+    monkeypatch.setattr(sources,'claims_expected_release',lambda now:pd.Timestamp('2026-12-17',tz='America/New_York'))
+    with pytest.raises(sources.MetadataError,match='release dates disagree'):
+        sources.collect_claims(_blocked_claims_client())
+
+
+def test_claims_all_sources_blocked_reports_every_cause(monkeypatch):
+    import economic_official_sources_v1 as sources
+    monkeypatch.setattr(sources,'claims_expected_release',lambda now:pd.Timestamp('2026-12-17',tz='America/New_York'))
+    with pytest.raises(RuntimeError,match='primary.*schedule index.*expected release PDF .*121726.pdf'):
+        sources.collect_claims(_blocked_claims_client('blocked'))
+
+
+def test_claims_source_failure_does_not_block_when_canonical_has_the_latest_release(tmp_path):
+    from economic_official_ingestion_v1 import no_newer_release_possible
+    canonical=pd.DataFrame([row('INITIAL_JOBLESS_CLAIMS',206000,period='Week ending December 12, 2026',release='2026-12-17')])
+    now=datetime(2026,12,20,10,47,tzinfo=timezone.utc)
+    ok=no_newer_release_possible('INITIAL_JOBLESS_CLAIMS',canonical,now)
+    assert ok['status']=='CURRENT' and ok['evidence_basis']=='CANONICAL_WEEKLY_CALENDAR_INVARIANT' and ok['official_value']==206000
+    # canonical is one week behind (Dec 10 only): a newer release exists, so the failure must still block
+    behind=pd.DataFrame([row('INITIAL_JOBLESS_CLAIMS',193000,period='Week ending December 05, 2026',release='2026-12-10')])
+    assert no_newer_release_possible('INITIAL_JOBLESS_CLAIMS',behind,now) is None
+    # before Thursday 08:30 ET the Dec 17 release is the latest that can exist
+    assert no_newer_release_possible('INITIAL_JOBLESS_CLAIMS',behind,datetime(2026,12,17,12,0,tzinfo=timezone.utc)) is not None
+
+
 def test_claims_schedule_recognizes_previous_week_thanksgiving_shift_before_current_release():
     from economic_official_sources_v1 import claims_scheduled_release
     # Dec 3, 2026 at 02:29 ET: this week's Thursday release is not due yet;
@@ -576,8 +645,6 @@ def test_fred_alternate_accepts_verified_past_release_without_future_calendar_fo
         else:
             os.environ['FRED_API_KEY'] = old
 
-    # BLS CES0000000001 and FRED PAYEMS are both in thousands (159209 = 159.2 million jobs):
-    # real 2026-12-04 vintage evidence, so no unit scaling is applied.
     assert period == 'November 2026'
     assert rd == release_date
     assert extra['metadata_provider'] == 'FRED_ALFRED'

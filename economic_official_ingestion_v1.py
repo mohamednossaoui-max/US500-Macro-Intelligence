@@ -30,20 +30,31 @@ MONTHLY_ONE_RELEASE={'ISM_MANUFACTURING_PMI','ISM_SERVICES_PMI'}
 
 
 def no_newer_release_possible(indicator,canonical,now):
-    """Report for a monthly indicator whose source is unreachable, but only when
-    the canonical already holds this month's release (nothing newer can exist).
-    Returns None when that cannot be proven, so the failure still blocks."""
-    if indicator not in MONTHLY_ONE_RELEASE:return None
+    """Report for an indicator whose source is unreachable, but only when the
+    canonical data already holds the latest release that can exist by `now`:
+    this month's release for monthly ISM, or the latest holiday-adjusted
+    Thursday release for weekly DOL claims. Returns None when that cannot be
+    proven, so the failure still blocks."""
+    if indicator not in MONTHLY_ONE_RELEASE and indicator!='INITIAL_JOBLESS_CLAIMS':return None
     old=latest(canonical,indicator)
     if old is None:return None
     released=pd.Timestamp(old.release_date)
-    today=pd.Timestamp(now).tz_convert('America/New_York').tz_localize(None).normalize() if pd.Timestamp(now).tzinfo else pd.Timestamp(now).normalize()
-    if released>today or (released.year,released.month)!=(today.year,today.month):return None
+    stamp=pd.Timestamp(now)
+    today=stamp.tz_convert('America/New_York').tz_localize(None).normalize() if stamp.tzinfo else stamp.normalize()
+    if released>today:return None
+    if indicator=='INITIAL_JOBLESS_CLAIMS':
+        from economic_official_sources_v1 import claims_expected_release
+        expected=claims_expected_release(stamp if stamp.tzinfo else stamp.tz_localize('America/New_York')).tz_localize(None).normalize()
+        if released<expected:return None
+        basis='CANONICAL_WEEKLY_CALENDAR_INVARIANT'
+    else:
+        if (released.year,released.month)!=(today.year,today.month):return None
+        basis='CANONICAL_MONTHLY_CALENDAR_INVARIANT'
     return dict(indicator=indicator,agency=MAPPINGS[indicator]['agency'],official_latest_reference_period=old.reference_period,
                 official_release_date=str(old.release_date),official_value=float(old.actual),
                 canonical_latest_reference_period=old.reference_period,canonical_release_date=str(old.release_date),canonical_value=float(old.actual),
                 status='CURRENT',revision_detected=False,source_verification='CANONICAL_NO_NEWER_RELEASE_POSSIBLE',
-                evidence_basis='CANONICAL_MONTHLY_CALENDAR_INVARIANT',metadata_provider=MAPPINGS[indicator]['agency'])
+                evidence_basis=basis,metadata_provider=MAPPINGS[indicator]['agency'])
 
 
 
@@ -185,7 +196,7 @@ def run(root,staging,mode='audit',collector=collect,now=None):
             diagnostic=http_error_diagnostic(exc) if isinstance(exc,requests.HTTPError) else str(exc) if isinstance(exc,(MetadataError,RuntimeError)) else type(exc).__name__
             skipped=no_newer_release_possible(indicator,canonical,now)
             if skipped is not None:
-                skipped['reason']=('Source unreachable but canonical already holds this month\'s release; no newer release can exist before next month. '
+                skipped['reason']=('Source unreachable but canonical already holds the latest release that can exist ('+skipped['evidence_basis']+'). '
                                    'Source failure: '+diagnostic)[:900]
                 reports.append(skipped);continue
             row=dict(indicator=indicator,verification_status=status,reason=diagnostic)

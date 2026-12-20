@@ -564,6 +564,36 @@ def claims_scheduled_release(now, exception_dates):
     return scheduled
 
 
+def claims_expected_release(now):
+    """Latest weekly DOL claims release due by `now` (Thursday 08:30 ET).
+
+    DOL moves the release to Wednesday when Thursday is a federal holiday
+    (Thanksgiving, Christmas, Juneteenth, ...). Used when DOL's schedule pages
+    are unreachable; the downloaded PDF must then confirm this exact date in its
+    own embargo line, so a wrong guess fails closed instead of being accepted.
+    """
+    from pandas.tseries.holiday import USFederalHolidayCalendar
+
+    now = pd.Timestamp(now)
+    now = now.tz_localize('America/New_York') if now.tzinfo is None else now.tz_convert('America/New_York')
+    # Start from this week's Thursday (upcoming or today) so a holiday-shifted
+    # Wednesday release that is already due is considered before last week's.
+    thursday = now.normalize() + pd.DateOffset(days=(3 - now.weekday()) % 7)
+    calendar = USFederalHolidayCalendar()
+    for _ in range(4):
+        release = thursday
+        if thursday.tz_localize(None) in calendar.holidays(start=thursday.tz_localize(None), end=thursday.tz_localize(None)):
+            release = thursday - pd.DateOffset(days=1)
+        if release + pd.Timedelta(hours=8, minutes=30) <= now:
+            return release
+        thursday -= pd.DateOffset(days=7)
+    raise MetadataError('DOL expected release date could not be derived')
+
+
+def claims_release_url(release):
+    return f'https://oui.doleta.gov/press/{release.year}/{release.month:02d}{release.day:02d}{release.year % 100:02d}.pdf'
+
+
 def collect_claims(client):
     url=MAPPINGS['INITIAL_JOBLESS_CLAIMS']['url']
     alternate = None
@@ -572,40 +602,54 @@ def collect_claims(client):
     except requests.HTTPError as exc:
         failure = http_error_diagnostic(exc)
         index_url = 'https://oui.doleta.gov/unemploy/claims_arch.asp'
-        index = BeautifulSoup(client.get(index_url).content, 'html.parser')
-        if 'published each week on Thursday' not in index.get_text(' ', strip=True):
-            raise MetadataError('DOL official publication schedule unverified')
-        now = pd.Timestamp.now(tz='America/New_York')
-        exception_dates = []
-        for tr in index.find_all('tr'):
-            cells = tr.find_all('td')
-            if len(cells) < 2:
-                continue
-            match = re.search(DATE, cells[0].get_text(' ',strip=True))
-            if match:
-                exception_dates.append(' '.join(match.groups()))
-        scheduled = claims_scheduled_release(now, exception_dates)
-        candidates = []
-        for year in {scheduled.year, now.year}:
-            archive_url = 'https://oui.doleta.gov/unemploy/archive.asp'
-            archive = BeautifulSoup(client.post_public_form(archive_url, {'report':'press','year':str(year)}).content,'html.parser')
-            for a in archive.find_all('a',href=True):
-                link = urljoin(archive_url,a['href'])
-                match = re.fullmatch(r'/press/(\d{4})/(\d{2})(\d{2})(\d{2})\.pdf',urlparse(link).path)
-                if urlparse(link).hostname == 'oui.doleta.gov' and match:
-                    y,month,day,short_year=map(int,match.groups())
-                    if y%100 != short_year:
-                        raise MetadataError('DOL archive URL year mismatch')
-                    date = pd.Timestamp(f'{y}-{month:02d}-{day:02d}').tz_localize('America/New_York')
-                    if date+pd.Timedelta(hours=8,minutes=30)<=now:
-                        candidates.append((date,link))
-        if not candidates:
-            raise MetadataError('DOL official archive has no published release')
-        date,url = max(candidates)
-        if date != scheduled:
-            raise MetadataError('DOL archive is older than latest official scheduled release')
-        pdf = client.get(url).content
-        alternate = {'source_alternate_reason':failure,'source_discovery_url':index_url,'archive_release_date':date.strftime('%Y-%m-%d')}
+        try:
+            index = BeautifulSoup(client.get(index_url).content, 'html.parser')
+            if 'published each week on Thursday' not in index.get_text(' ', strip=True):
+                raise MetadataError('DOL official publication schedule unverified')
+            now = pd.Timestamp.now(tz='America/New_York')
+            exception_dates = []
+            for tr in index.find_all('tr'):
+                cells = tr.find_all('td')
+                if len(cells) < 2:
+                    continue
+                match = re.search(DATE, cells[0].get_text(' ',strip=True))
+                if match:
+                    exception_dates.append(' '.join(match.groups()))
+            scheduled = claims_scheduled_release(now, exception_dates)
+            candidates = []
+            for year in {scheduled.year, now.year}:
+                archive_url = 'https://oui.doleta.gov/unemploy/archive.asp'
+                archive = BeautifulSoup(client.post_public_form(archive_url, {'report':'press','year':str(year)}).content,'html.parser')
+                for a in archive.find_all('a',href=True):
+                    link = urljoin(archive_url,a['href'])
+                    match = re.fullmatch(r'/press/(\d{4})/(\d{2})(\d{2})(\d{2})\.pdf',urlparse(link).path)
+                    if urlparse(link).hostname == 'oui.doleta.gov' and match:
+                        y,month,day,short_year=map(int,match.groups())
+                        if y%100 != short_year:
+                            raise MetadataError('DOL archive URL year mismatch')
+                        date = pd.Timestamp(f'{y}-{month:02d}-{day:02d}').tz_localize('America/New_York')
+                        if date+pd.Timedelta(hours=8,minutes=30)<=now:
+                            candidates.append((date,link))
+            if not candidates:
+                raise MetadataError('DOL official archive has no published release')
+            date,url = max(candidates)
+            if date != scheduled:
+                raise MetadataError('DOL archive is older than latest official scheduled release')
+            pdf = client.get(url).content
+            alternate = {'source_alternate_reason':failure,'source_discovery_url':index_url,'archive_release_date':date.strftime('%Y-%m-%d')}
+        except requests.RequestException as blocked:
+            # DOL's schedule/archive pages block datacenter IPs (HTTP 403). The weekly
+            # release has a fixed, holiday-adjusted Thursday schedule and a predictable
+            # official PDF URL whose own embargo line must confirm the date.
+            expected = claims_expected_release(pd.Timestamp.now(tz='America/New_York'))
+            url = claims_release_url(expected)
+            try:
+                pdf = client.get(url).content
+            except requests.RequestException as pdf_error:
+                raise RuntimeError('DOL claims sources unavailable: primary '+failure[:200]+' | schedule index '+http_error_diagnostic(blocked)[:200]
+                                   +' | expected release PDF '+url+' '+http_error_diagnostic(pdf_error)[:200]) from pdf_error
+            alternate = {'source_alternate_reason':failure+'; DOL schedule index unavailable: '+http_error_diagnostic(blocked)[:200],
+                         'source_discovery_url':url,'archive_release_date':expected.strftime('%Y-%m-%d')}
     text=' '.join(PdfReader(io.BytesIO(pdf)).pages[0].extract_text().split())
     rd,rt=release_timestamp(text)
     if alternate and rd != alternate['archive_release_date']:
