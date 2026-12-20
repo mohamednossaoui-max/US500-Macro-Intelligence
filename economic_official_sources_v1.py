@@ -594,6 +594,110 @@ def claims_release_url(release):
     return f'https://oui.doleta.gov/press/{release.year}/{release.month:02d}{release.day:02d}{release.year % 100:02d}.pdf'
 
 
+
+def claims_fred_alternate(client, failure):
+    """Verify the latest DOL/ETA weekly claims release via FRED/ALFRED.
+
+    FRED is used only as a metadata/value corroboration path when DOL's public
+    pages and PDF are blocked. The series must resolve to the ETA source and
+    the latest release date must equal the latest ALFRED vintage. No date or
+    release time is inferred from the Thursday schedule.
+    """
+    key = os.environ.get('FRED_API_KEY', '').strip()
+    if not key:
+        raise MetadataError('FRED claims alternate requires FRED_API_KEY')
+    base = 'https://api.stlouisfed.org/fred/'
+
+    def fetch(endpoint, **params):
+        payload = client.get(base + endpoint, params=dict(api_key=key, file_type='json', **params)).json()
+        if not isinstance(payload, dict) or 'error_code' in payload:
+            raise MetadataError('FRED claims metadata response invalid')
+        return payload
+
+    sid = 'ICSA'
+    meta = fetch('series', series_id=sid).get('seriess', [])
+    if (len(meta) != 1 or meta[0].get('id') != sid
+            or meta[0].get('title') != 'Initial Claims'
+            or meta[0].get('frequency') != 'Weekly'
+            or meta[0].get('seasonal_adjustment') != 'Seasonally Adjusted'
+            or meta[0].get('units') != 'Number'):
+        raise MetadataError('FRED ICSA series semantics mismatch')
+    notes = meta[0].get('notes', '')
+    if 'Employment and Training Administration' not in notes:
+        raise MetadataError('FRED ICSA notes do not identify Employment and Training Administration')
+
+    releases = fetch('series/release', series_id=sid).get('releases', [])
+    if len(releases) != 1 or 'weekly claims' not in releases[0].get('name', '').lower():
+        raise MetadataError('FRED ICSA release identity mismatch')
+    rid = releases[0].get('id')
+    release_link = releases[0].get('link', '')
+    if not rid or urlparse(release_link).hostname not in ('oui.doleta.gov', 'www.dol.gov', 'dol.gov'):
+        raise MetadataError('FRED ICSA release provenance mismatch')
+    sources = fetch('release/sources', release_id=rid).get('sources', [])
+    if (len(sources) != 1
+            or 'Employment and Training Administration' not in sources[0].get('name', '')
+            or urlparse(sources[0].get('link', '')).hostname not in ('oui.doleta.gov', 'www.dol.gov', 'dol.gov')):
+        raise MetadataError('FRED release source is not DOL ETA')
+
+    now = pd.Timestamp.now(tz='America/New_York')
+    today = now.strftime('%Y-%m-%d')
+    dates = fetch('release/dates', release_id=rid, sort_order='desc', limit=100,
+                  include_release_dates_with_no_data='true').get('release_dates', [])
+    if any(str(d.get('release_id')) != str(rid) for d in dates):
+        raise MetadataError('FRED claims release-date identity mismatch')
+    due = [pd.Timestamp(d['date']).strftime('%Y-%m-%d') for d in dates
+           if pd.Timestamp(d['date']).strftime('%Y-%m-%d') <= today]
+    if not due:
+        raise MetadataError('FRED claims release calendar has no past/current date')
+    rd = max(due)
+    vintages = fetch('series/vintagedates', series_id=sid, sort_order='desc', limit=1,
+                     realtime_end=today).get('vintage_dates', [])
+    if len(vintages) != 1 or vintages[0] != rd:
+        raise MetadataError('FRED claims latest vintage differs from latest source release')
+    updated = pd.Timestamp(meta[0]['last_updated'])
+    if updated.tzinfo is None or updated.tz_convert('America/New_York').strftime('%Y-%m-%d') < rd or updated > now:
+        raise MetadataError('FRED claims series update cannot confirm published release')
+
+    start = (pd.Timestamp(now.date()) - pd.Timedelta(days=45)).strftime('%Y-%m-%d')
+    obs_payload = fetch('series/observations', series_id=sid, realtime_start=rd, realtime_end=rd,
+                        observation_start=start, sort_order='desc', limit=100)
+    observations = obs_payload.get('observations', [])
+    if int(obs_payload.get('count', len(observations))) != len(observations):
+        raise MetadataError('FRED claims observation window truncated')
+    valid = []
+    for item in observations:
+        value = item.get('value')
+        if value in (None, '.', ''):
+            continue
+        try:
+            number = Decimal(str(value))
+        except Exception:
+            continue
+        if number.is_finite() and number >= 0:
+            valid.append((pd.Timestamp(item['date']), number))
+    if not valid:
+        raise MetadataError('FRED claims vintage has no numeric weekly observations')
+    valid.sort(key=lambda x: x[0])
+    latest_period, latest_value = valid[-1]
+    if latest_period > pd.Timestamp(rd):
+        raise MetadataError('FRED claims observation period is after its release date')
+    # The official weekly series is seasonally adjusted and expressed as a
+    # count. Keep only the latest observation; historical revisions are
+    # represented by subsequent verified releases, never fabricated here.
+    period = 'Week ending ' + latest_period.strftime('%B %d, %Y')
+    url = 'https://fred.stlouisfed.org/series/' + sid
+    return [observation('INITIAL_JOBLESS_CLAIMS', period, float(latest_value), rd, None, url,
+                         publication_status='ADVANCE',
+                         metadata_provider='FRED_ALFRED',
+                         metadata_verification='ETA_SOURCE_RELEASE_VINTAGE_PARITY',
+                         metadata_source_url=base+'release/dates',
+                         metadata_series=sid, metadata_release_id=rid,
+                         fred_vintage_date=vintages[0],
+                         fred_last_updated=meta[0]['last_updated'],
+                         source_alternate_reason=failure,
+                         source='DOL ETA claims values; release/vintage corroborated via St. Louis Fed FRED/ALFRED')]
+
+
 def collect_claims(client):
     url=MAPPINGS['INITIAL_JOBLESS_CLAIMS']['url']
     alternate = None
@@ -646,8 +750,13 @@ def collect_claims(client):
             try:
                 pdf = client.get(url).content
             except requests.RequestException as pdf_error:
-                raise RuntimeError('DOL claims sources unavailable: primary '+failure[:200]+' | schedule index '+http_error_diagnostic(blocked)[:200]
-                                   +' | expected release PDF '+url+' '+http_error_diagnostic(pdf_error)[:200]) from pdf_error
+                full_failure = ('DOL claims sources unavailable: primary '+failure[:200]+' | schedule index '
+                                +http_error_diagnostic(blocked)[:200]+' | expected release PDF '+url+' '
+                                +http_error_diagnostic(pdf_error)[:200])
+                try:
+                    return claims_fred_alternate(client, full_failure)
+                except (MetadataError, requests.RequestException, ValueError, KeyError, TypeError) as fred_error:
+                    raise RuntimeError(full_failure+' | FRED/ALFRED alternate: '+str(fred_error)[:400]) from fred_error
             alternate = {'source_alternate_reason':failure+'; DOL schedule index unavailable: '+http_error_diagnostic(blocked)[:200],
                          'source_discovery_url':url,'archive_release_date':expected.strftime('%Y-%m-%d')}
     text=' '.join(PdfReader(io.BytesIO(pdf)).pages[0].extract_text().split())

@@ -688,3 +688,67 @@ def test_fred_alternate_still_rejects_release_date_without_matching_alfred_vinta
             os.environ.pop('FRED_API_KEY', None)
         else:
             os.environ['FRED_API_KEY'] = old
+
+
+def test_claims_fred_alfred_alternate_verifies_eta_release_when_all_dol_endpoints_are_blocked(monkeypatch):
+    import economic_official_sources_v1 as sources
+    import requests
+    today=pd.Timestamp.now(tz='America/New_York').normalize()
+    thursday=today-pd.Timedelta(days=(today.weekday()-3)%7)
+    release=thursday.strftime('%Y-%m-%d')
+    week=(thursday-pd.Timedelta(days=5)).strftime('%Y-%m-%d')
+    updated=pd.Timestamp.now(tz='America/New_York').isoformat()
+    monkeypatch.setenv('FRED_API_KEY','test-key')
+    monkeypatch.setattr(sources,'claims_expected_release',lambda now:thursday)
+    def route(url,kwargs):
+        if url.endswith('/fred/series'):
+            return Response(payload={'seriess':[{'id':'ICSA','title':'Initial Claims','frequency':'Weekly',
+                'seasonal_adjustment':'Seasonally Adjusted','units':'Number',
+                'notes':'Source: U.S. Employment and Training Administration','last_updated':updated}]})
+        if url.endswith('/fred/series/release'):
+            return Response(payload={'releases':[{'id':999,'name':'Unemployment Insurance Weekly Claims',
+                'link':'https://oui.doleta.gov/unemploy/claims.asp'}]})
+        if url.endswith('/fred/release/sources'):
+            return Response(payload={'sources':[{'name':'U.S. Employment and Training Administration',
+                'link':'https://oui.doleta.gov/'}]})
+        if url.endswith('/fred/release/dates'):
+            return Response(payload={'release_dates':[{'release_id':999,'date':release}]})
+        if url.endswith('/fred/series/vintagedates'):
+            return Response(payload={'vintage_dates':[release]})
+        if url.endswith('/fred/series/observations'):
+            return Response(payload={'count':1,'observations':[{'date':week,'value':'206000'}]})
+        raise requests.HTTPError('403')
+    class AllBlockedThenFRED(FakeClient):
+        def get(self,url,**kwargs):
+            if 'api.stlouisfed.org' in url:
+                return route(url,kwargs)
+            raise requests.HTTPError('403')
+    rows=sources.collect_claims(AllBlockedThenFRED(lambda u,k:None))
+    assert len(rows)==1
+    assert rows[0]['actual']==206000
+    assert rows[0]['release_date']==release
+    assert rows[0]['reference_period']=='Week ending '+pd.Timestamp(week).strftime('%B %d, %Y')
+    assert rows[0]['verification_status']=='VERIFIED'
+    assert rows[0]['metadata_provider']=='FRED_ALFRED'
+    assert rows[0]['metadata_verification']=='ETA_SOURCE_RELEASE_VINTAGE_PARITY'
+
+
+def test_claims_fred_alternate_fails_closed_when_alfred_vintage_differs(monkeypatch):
+    import economic_official_sources_v1 as sources
+    today=pd.Timestamp.now(tz='America/New_York').normalize()
+    thursday=today-pd.Timedelta(days=(today.weekday()-3)%7)
+    release=thursday.strftime('%Y-%m-%d')
+    monkeypatch.setenv('FRED_API_KEY','test-key')
+    def route(url,kwargs):
+        if url.endswith('/fred/series'):
+            return Response(payload={'seriess':[{'id':'ICSA','title':'Initial Claims','frequency':'Weekly',
+                'seasonal_adjustment':'Seasonally Adjusted','units':'Number',
+                'notes':'Source: U.S. Employment and Training Administration',
+                'last_updated':today.isoformat()}]})
+        if url.endswith('/fred/series/release'):return Response(payload={'releases':[{'id':999,'name':'Unemployment Insurance Weekly Claims','link':'https://oui.doleta.gov/claims'}]})
+        if url.endswith('/fred/release/sources'):return Response(payload={'sources':[{'name':'U.S. Employment and Training Administration','link':'https://oui.doleta.gov/'}]})
+        if url.endswith('/fred/release/dates'):return Response(payload={'release_dates':[{'release_id':999,'date':release}]})
+        if url.endswith('/fred/series/vintagedates'):return Response(payload={'vintage_dates':['2000-01-01']})
+        raise AssertionError(url)
+    with pytest.raises(sources.MetadataError,match='latest vintage differs'):
+        sources.claims_fred_alternate(FakeClient(route),'DOL 403')
