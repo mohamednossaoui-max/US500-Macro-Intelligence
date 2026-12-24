@@ -677,7 +677,15 @@ def collect_claims(client):
     if week>pd.Timestamp(rd):
         week=week.replace(year=year-1)
     row=observation('INITIAL_JOBLESS_CLAIMS','Week ending '+week.strftime('%B %d, %Y'),int(m.group(4).replace(',','')),rd,rt,url,publication_status='ADVANCE', **(alternate or {}))
-    rev=re.search(r"previous week.s level was (?:revised (?:up|down) by [\d,]+ from [\d,]+ to|unrevised at)\s*([\d,]+)",text,re.I)
+    # The revised-level sentence must come from the INITIAL claims paragraph only. DOL's
+    # insured-unemployment paragraph uses the same wording with ~1.7 million values, and an
+    # unanchored search once stored 1,712,000 as the revised initial-claims level.
+    segment=text[m.start():]
+    stop=re.search(r'insured unemployment|unadjusted (?:data|claims)|advance number of actual initial claims',segment[m.end()-m.start():],re.I)
+    segment=segment[:(m.end()-m.start()+stop.start()) if stop else 700]
+    rev=re.search(r"previous week.s level was (?:revised (?:up|down) by [\d,]+ from [\d,]+ to|unrevised at)\s*([\d,]+)",segment,re.I)
+    if rev and not (50_000<=float(rev.group(1).replace(',',''))<=1_000_000 and abs(float(rev.group(1).replace(',',''))-row['actual'])<=0.5*row['actual']):
+        raise MetadataError('DOL revised initial-claims level is implausible relative to the advance figure')
     rows=[row]
     if rev:
         row['previous']=float(rev.group(1).replace(',',''))

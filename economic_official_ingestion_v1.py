@@ -170,11 +170,35 @@ def merge(canonical,quality,rows):
     return events,q,len(changed)
 
 
+def repair_implausible_claims(events):
+    """One-time, idempotent repair of rows written before the claims parser was anchored.
+
+    A revised initial-claims level of ~1.7 million is the insured-unemployment figure,
+    not an initial-claims value (initial claims never exceed 1 million outside the 2020
+    shock). Such rows are dropped and the contaminated `previous` field is cleared; the
+    previous vintage of that week stays as the latest official value.
+    """
+    events=events.copy()
+    mask=events['indicator'].eq('INITIAL_JOBLESS_CLAIMS')
+    actual=pd.to_numeric(events['actual'],errors='coerce')
+    bad=mask&(actual>1_000_000)&(pd.to_datetime(events['release_date'],errors='coerce')>=pd.Timestamp('2021-06-01'))
+    dropped=int(bad.sum())
+    events=events.loc[~bad].copy()
+    cleaned=0
+    if 'previous' in events.columns:
+        previous=pd.to_numeric(events['previous'],errors='coerce')
+        dirty=events['indicator'].eq('INITIAL_JOBLESS_CLAIMS')&(previous>1_000_000)&(pd.to_datetime(events['release_date'],errors='coerce')>=pd.Timestamp('2021-06-01'))
+        cleaned=int(dirty.sum())
+        events.loc[dirty,'previous']=float('nan')
+    return events.reset_index(drop=True),dict(rows_dropped=dropped,previous_cleared=cleaned)
+
+
 def run(root,staging,mode='audit',collector=collect,now=None):
     root,staging=Path(root),Path(staging);staging.mkdir(parents=True,exist_ok=True)
     if mode=='merge':recover(root)
     now=now or datetime.now(timezone.utc)
     canonical=pd.read_csv(root/'public_data'/EVENTS);quality=pd.read_csv(root/'public_data'/QUALITY)
+    canonical,repairs=repair_implausible_claims(canonical)
     client=Client(staging/'evidence');rows=[];reports=[]
     for indicator,mapping in MAPPINGS.items():
         try:
@@ -203,7 +227,7 @@ def run(root,staging,mode='audit',collector=collect,now=None):
             reports.append(compare(row,canonical))
     pd.DataFrame(rows).to_csv(staging/'observations.csv',index=False)
     pd.DataFrame(reports).to_csv(staging/'comparison.csv',index=False)
-    result=dict(provider='official',credentials_configured={'BLS_API_KEY':bool(os.environ.get('BLS_API_KEY')),'CENSUS_API_KEY':bool(os.environ.get('CENSUS_API_KEY')),'FRED_API_KEY':bool(os.environ.get('FRED_API_KEY'))},mode=mode,retrieved_at=now.isoformat(),passed=all(r['status'] in ACCEPT for r in reports),reports=reports,mapping=MAPPINGS)
+    result=dict(provider='official',credentials_configured={'BLS_API_KEY':bool(os.environ.get('BLS_API_KEY')),'CENSUS_API_KEY':bool(os.environ.get('CENSUS_API_KEY')),'FRED_API_KEY':bool(os.environ.get('FRED_API_KEY'))},mode=mode,retrieved_at=now.isoformat(),passed=all(r['status'] in ACCEPT for r in reports),canonical_repairs=repairs,reports=reports,mapping=MAPPINGS)
     (staging/'audit.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     if mode=='merge':
         validate_batch(rows,reports)

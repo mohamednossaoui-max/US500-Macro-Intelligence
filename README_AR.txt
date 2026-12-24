@@ -1,12 +1,13 @@
-2026-12-20 (2): INITIAL_JOBLESS_CLAIMS — DOL يحجب كل مساراته (dol.gov/ui/data.pdf و claims_arch.asp و ملف الإصدار 121726.pdf) بـ 403.
+2026-12-21 — إصلاح بيانات مطالبات البطالة الأولية (INITIAL_JOBLESS_CLAIMS)
 
-ملف جديد في الجذر: economic_claims_fred_v1.py  (استبدل الباقي في أماكنه، والاختبار داخل tests/ فقط).
+الخلل: إصدار 10 ديسمبر سجّل للأسبوع المنتهي 28 نوفمبر القيمة 1,712,000 (مطالبات التأمين المستمرة)
+بدل مستوى المطالبات الأولية، ونُقلت القيمة نفسها إلى حقل previous لأسبوع 5 ديسمبر.
+السبب: regex المراجعة كان يبحث في كل نص ملف DOL فيلتقط جملة "previous week's level was revised" من فقرة
+insured unemployment حين تغيب الجملة من فقرة المطالبات الأولية.
 
-المسار الأخير (بعد فشل كل مسارات DOL المباشرة فقط): FRED/ALFRED للسلسلة ICSA (مصدرها U.S. Employment and Training Administration).
-يُقبل فقط إذا:
-  - هوية السلسلة والإصدار والمصدر مطابقة تمامًا (Initial Claims / Unemployment Insurance Weekly Claims Report / ETA).
-  - آخر vintage في ALFRED = تاريخ الإصدار المجدول (الخميس 8:30 ET معدّلًا بالعطل الفيدرالية).
-  - تحديث السلسلة في يوم الإصدار وليس في المستقبل.
-  - أحدث أسبوع = السبت قبل الإصدار بخمسة أيام، والأسبوع السابق موجود.
-تُوسَم الصفوف بوضوح: metadata_provider=FRED_ALFRED و source تذكر أنها إعادة نشر من FRED وسبب الحجب في source_alternate_reason.
-يتطلب FRED_API_KEY (موجود عندك لمسار BLS).
+الإصلاح:
+1) economic_official_sources_v1.py: البحث مقيَّد بفقرة المطالبات الأولية فقط، مع فحص معقولية (50k–1M وضمن 50% من القيمة المسبقة)؛
+   قيمة غير معقولة => MetadataError (فشل مغلق).
+2) economic_official_ingestion_v1.py: repair_implausible_claims — إصلاح لمرة واحدة (idempotent) يحذف الصفوف >1,000,000 بعد 2021-06
+   وينظف previous الملوث عند أول تشغيل merge. (جُرّب على بياناتك: حذف صف واحد وتنظيف حقل واحد.)
+3) tests/test_economic_official_ingestion_v1.py: 4 اختبارات جديدة (ضع الملف داخل tests/ فقط).

@@ -612,6 +612,56 @@ def test_claims_fred_alternate_requires_a_key(monkeypatch):
         sources.collect_claims(_fred_claims_client())
 
 
+def _claims_pdf_collect(monkeypatch,text):
+    import economic_official_sources_v1 as sources
+    from types import SimpleNamespace
+    monkeypatch.setattr(sources,'PdfReader',lambda _:SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda:text)]))
+    return sources.collect_claims(FakeClient(lambda u,k:Response()))
+
+
+DOL_HEAD="EMBARGOED UNTIL 8:30 A.M. (Eastern) Thursday, December 10, 2026 SEASONALLY ADJUSTED DATA "
+DOL_INSURED=("The advance seasonally adjusted insured unemployment rate was 1.2 percent. The advance number of seasonally adjusted insured unemployment "
+             "during the week ending November 28 was 1,712,000, an increase of 20,000. The previous week's level was revised up by 1,000 from 1,711,000 to 1,712,000.")
+
+
+def test_claims_revised_level_comes_only_from_the_initial_claims_paragraph(monkeypatch):
+    text=DOL_HEAD+("In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's revised level. "
+                   "The previous week's level was revised up by 1,000 from 181,000 to 182,000. The 4-week moving average was 197,500. ")+DOL_INSURED
+    rows=_claims_pdf_collect(monkeypatch,text)
+    assert [r['actual'] for r in rows]==[182000,193000] and rows[-1]['previous']==182000
+
+
+def test_claims_never_borrows_the_insured_unemployment_revision(monkeypatch):
+    # Real regression (2026-12-10 release): the initial-claims paragraph had no standard
+    # "previous week's level was revised" sentence, so an unanchored search used 1,712,000.
+    text=DOL_HEAD+("In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's revised level. "
+                   "The 4-week moving average was 197,500. ")+DOL_INSURED
+    rows=_claims_pdf_collect(monkeypatch,text)
+    assert len(rows)==1 and rows[0]['actual']==193000 and pd.isna(rows[0].get('previous'))
+
+
+def test_claims_implausible_revised_level_fails_closed(monkeypatch):
+    import economic_official_sources_v1 as sources
+    text=DOL_HEAD+("In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000. "
+                   "The previous week's level was revised up by 1,000 from 1,711,000 to 1,712,000. ")
+    with pytest.raises(sources.MetadataError,match='implausible'):
+        _claims_pdf_collect(monkeypatch,text)
+
+
+def test_repair_drops_the_stored_insured_unemployment_value_once():
+    from economic_official_ingestion_v1 import repair_implausible_claims
+    events=pd.DataFrame([
+        row('INITIAL_JOBLESS_CLAIMS',181000,period='Week ending November 28, 2026',release='2026-12-03'),
+        dict(row('INITIAL_JOBLESS_CLAIMS',193000,period='Week ending December 05, 2026',release='2026-12-10'),previous=1712000.0),
+        row('INITIAL_JOBLESS_CLAIMS',1712000,period='Week ending November 28, 2026',release='2026-12-10'),
+        row('NFP',100),
+    ])
+    fixed,report=repair_implausible_claims(events)
+    assert report=={'rows_dropped':1,'previous_cleared':1} and len(fixed)==3
+    assert fixed['previous'].isna().all() and (fixed.loc[fixed.indicator=='INITIAL_JOBLESS_CLAIMS','actual']<1_000_000).all()
+    assert repair_implausible_claims(fixed)[1]=={'rows_dropped':0,'previous_cleared':0}
+
+
 def test_claims_source_failure_does_not_block_when_canonical_has_the_latest_release(tmp_path):
     from economic_official_ingestion_v1 import no_newer_release_possible
     canonical=pd.DataFrame([row('INITIAL_JOBLESS_CLAIMS',206000,period='Week ending December 12, 2026',release='2026-12-17')])
