@@ -1,13 +1,9 @@
-2026-12-24 — Market Breadth: HTTP Error 404 في 1 - Historical Collector
+2026-12-25 — FUTURE EVIDENCE DETECTED (COT): فشل Rebuild Integrated Intelligence Layers
 
-السبب: fja05680/sp500 أعاد تسمية ملف العضوية في ديسمبر 2026 من
-  "S&P 500 Historical Components & Changes (Updated).csv"  إلى  "S&P 500 Historical Components.csv"
-فصار الرابط القديم 404. (وكان الملف القديم متوقفًا عند 2026-08-18، وهو سبب تجمّد Breadth منذ أغسطس.)
+الصفّان: COT Asset Manager / COT Leveraged Money، observation_date=2026-12-21، available_at=2026-12-28، as_of=2026-12-25.
+السبب: cot_historical_collector_v1.py يحسب availability = observation + 7 أيام دائمًا. في أسبوع عطلة الميلاد غيّرت CFTC الجدول:
+الصف (21 ديسمبر) كان موجودًا فعلًا في الملف المحمّل يوم 25 ديسمبر بينما obs+7 = 28 ديسمبر، فاعتُبر "دليلًا من المستقبل" وتوقف الـ pipeline.
 
-الملفات (احتفظ بنفس المسارات):
-  tests/market_breadth/market_breadth_historical_collector_v1.py   الرابط الجديد أولًا ثم القديم احتياطًا؛ عند فشل الكل تُذكر كل الأسباب
-  tests/market_breadth/test_membership_cross_validation_v1.py      الرابط الجديد
-  tests/test_breadth_collector_run_v1.py                           اختباران جديدان
-
-بعد التطبيق شغّل Market Breadth ثم الـ Master. ستمتد العضوية حتى 2026-12-04 (بدل 2026-08-18)،
-وقد تنخفض نسبة التغطية قليلًا لأسهم غُيّر رمزها في Yahoo (تُقاس وتُسجَّل ولا تُسقط التشغيل).
+الإصلاح: conservative_availability — القاعدة +7 أيام كما هي للصفوف القديمة، لكن التوفر لا يتجاوز تاريخ الجمع (صف لا يمكن أن يكون في الملف قبل أن تنشره CFTC)، ويبقى أكبر من تاريخ الملاحظة.
+الملفات: cot_historical_collector_v1.py (الجذر)، tests/test_cot_availability_v1.py (ثلاثة اختبارات).
+بعد التطبيق شغّل COT Historical ثم COT Positioning Analyzer ثم الـ Master.

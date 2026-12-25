@@ -340,6 +340,59 @@ def numeric_column(
 # Main
 # ============================================================
 
+def conservative_availability(
+    observation_dates,
+    collection_date=None,
+):
+    """PIT availability of each CFTC observation.
+
+    Rule: observation + 7 days (CFTC normally publishes on the Friday after the
+    Tuesday as-of date). A row cannot be available before CFTC published it, and it
+    cannot be in the downloaded file before that; therefore availability never
+    exceeds the collection date. This matters in holiday weeks, when CFTC moves the
+    schedule: the 2026-12-21 observation was already in the file on 2026-12-25
+    while observation + 7 days was 2026-12-28, which the evidence contract rejected
+    as "future evidence" and stopped the whole pipeline. Older rows are unchanged.
+    """
+
+    observation_dates = pd.to_datetime(
+        observation_dates
+    )
+
+    collection_date = (
+        pd.Timestamp.now(tz="UTC").tz_localize(None)
+        if collection_date is None
+        else pd.Timestamp(collection_date)
+    ).normalize()
+
+    conservative = (
+        observation_dates
+        + pd.to_timedelta(
+            7,
+            unit="D",
+        )
+    )
+
+    earliest = (
+        observation_dates
+        + pd.to_timedelta(
+            1,
+            unit="D",
+        )
+    )
+
+    capped = conservative.where(
+        conservative <= collection_date,
+        collection_date,
+    )
+
+    # availability must stay strictly later than the observation date.
+    return capped.where(
+        capped >= earliest,
+        earliest,
+    )
+
+
 def main() -> int:
 
     print(
@@ -520,14 +573,10 @@ def main() -> int:
 
     raw[
         "availability_date"
-    ] = (
+    ] = conservative_availability(
         raw[
             "observation_date"
         ]
-        + pd.to_timedelta(
-            7,
-            unit="D",
-        )
     )
 
     # --------------------------------------------------------
