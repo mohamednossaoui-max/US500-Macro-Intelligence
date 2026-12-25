@@ -141,3 +141,26 @@ def test_workflow_captures_logs_without_masking_failures():
     assert len(report['env'])==4
     upload=next(s for s in steps if s.get('uses')=='actions/upload-artifact@v4')
     assert upload['if']=='always()'
+
+
+def test_membership_source_follows_the_december_2026_rename():
+    assert m.FJA_URL.endswith('S%26P%20500%20Historical%20Components.csv')
+    assert m.FJA_CANDIDATE_URLS[-1].endswith('%28Updated%29.csv')   # old name kept as a fallback
+
+
+def test_membership_reader_falls_back_and_reports_every_cause():
+    import urllib.error
+    frame=pd.DataFrame({'date':['2026-12-04'],'tickers':['AAA,BBB']})
+    calls=[]
+    def reader(url):
+        calls.append(url)
+        if url.endswith('Components.csv'):
+            raise urllib.error.HTTPError(url,404,'Not Found',None,None)
+        return frame
+    df,url=m.read_membership_csv(reader=reader)
+    assert df is frame and url.endswith('%28Updated%29.csv') and len(calls)==2
+    def dead(url): raise urllib.error.HTTPError(url,404,'Not Found',None,None)
+    with pytest.raises(RuntimeError,match='Components.csv.*404.*Updated'):
+        m.read_membership_csv(reader=dead)
+    df,url=m.read_membership_csv(reader=lambda u:frame)       # new name wins when it is reachable
+    assert url==m.FJA_CANDIDATE_URLS[0]

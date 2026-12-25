@@ -1,13 +1,13 @@
-2026-12-21 — إصلاح بيانات مطالبات البطالة الأولية (INITIAL_JOBLESS_CLAIMS)
+2026-12-24 — Market Breadth: HTTP Error 404 في 1 - Historical Collector
 
-الخلل: إصدار 10 ديسمبر سجّل للأسبوع المنتهي 28 نوفمبر القيمة 1,712,000 (مطالبات التأمين المستمرة)
-بدل مستوى المطالبات الأولية، ونُقلت القيمة نفسها إلى حقل previous لأسبوع 5 ديسمبر.
-السبب: regex المراجعة كان يبحث في كل نص ملف DOL فيلتقط جملة "previous week's level was revised" من فقرة
-insured unemployment حين تغيب الجملة من فقرة المطالبات الأولية.
+السبب: fja05680/sp500 أعاد تسمية ملف العضوية في ديسمبر 2026 من
+  "S&P 500 Historical Components & Changes (Updated).csv"  إلى  "S&P 500 Historical Components.csv"
+فصار الرابط القديم 404. (وكان الملف القديم متوقفًا عند 2026-08-18، وهو سبب تجمّد Breadth منذ أغسطس.)
 
-الإصلاح:
-1) economic_official_sources_v1.py: البحث مقيَّد بفقرة المطالبات الأولية فقط، مع فحص معقولية (50k–1M وضمن 50% من القيمة المسبقة)؛
-   قيمة غير معقولة => MetadataError (فشل مغلق).
-2) economic_official_ingestion_v1.py: repair_implausible_claims — إصلاح لمرة واحدة (idempotent) يحذف الصفوف >1,000,000 بعد 2021-06
-   وينظف previous الملوث عند أول تشغيل merge. (جُرّب على بياناتك: حذف صف واحد وتنظيف حقل واحد.)
-3) tests/test_economic_official_ingestion_v1.py: 4 اختبارات جديدة (ضع الملف داخل tests/ فقط).
+الملفات (احتفظ بنفس المسارات):
+  tests/market_breadth/market_breadth_historical_collector_v1.py   الرابط الجديد أولًا ثم القديم احتياطًا؛ عند فشل الكل تُذكر كل الأسباب
+  tests/market_breadth/test_membership_cross_validation_v1.py      الرابط الجديد
+  tests/test_breadth_collector_run_v1.py                           اختباران جديدان
+
+بعد التطبيق شغّل Market Breadth ثم الـ Master. ستمتد العضوية حتى 2026-12-04 (بدل 2026-08-18)،
+وقد تنخفض نسبة التغطية قليلًا لأسهم غُيّر رمزها في Yahoo (تُقاس وتُسجَّل ولا تُسقط التشغيل).

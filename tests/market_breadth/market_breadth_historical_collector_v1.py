@@ -65,10 +65,17 @@ import yfinance as yf
 # CONFIGURATION
 # ============================================================================
 
-FJA_URL = (
-    "https://raw.githubusercontent.com/fja05680/sp500/master/"
-    "S%26P%20500%20Historical%20Components%20%26%20Changes%20%28Updated%29.csv"
+FJA_BASE_URL = "https://raw.githubusercontent.com/fja05680/sp500/master/"
+
+# fja05680/sp500 renamed its membership file in December 2026 (the old name now
+# answers HTTP 404, which stopped Market Breadth). Candidates are tried in order;
+# the first one that loads wins, and if none does the error lists every cause.
+FJA_FILENAMES = (
+    "S%26P%20500%20Historical%20Components.csv",
+    "S%26P%20500%20Historical%20Components%20%26%20Changes%20%28Updated%29.csv",
 )
+FJA_CANDIDATE_URLS = tuple(FJA_BASE_URL + name for name in FJA_FILENAMES)
+FJA_URL = FJA_CANDIDATE_URLS[0]
 
 DEFAULT_START = "2019-01-01"
 
@@ -124,6 +131,27 @@ def parse_ticker_list(value) -> Set[str]:
 # MEMBERSHIP
 # ============================================================================
 
+def read_membership_csv(urls=None, reader=None):
+    """Load the FJA membership CSV from the first reachable candidate URL."""
+
+    urls = FJA_CANDIDATE_URLS if urls is None else urls
+    reader = pd.read_csv if reader is None else reader
+    errors = []
+
+    for url in urls:
+        try:
+            df = reader(url)
+        except Exception as exc:  # noqa: BLE001 - every cause is reported below
+            errors.append(f"{url} -> {type(exc).__name__}: {exc}")
+            continue
+        print(f"Source: {url}")
+        return df, url
+
+    raise RuntimeError(
+        "No S&P 500 membership source is reachable: " + " | ".join(errors)
+    )
+
+
 def load_membership_history(
     start_date: pd.Timestamp,
 ) -> Dict[pd.Timestamp, Set[str]]:
@@ -140,9 +168,7 @@ def load_membership_history(
     print("=" * 72)
     print("LOADING HISTORICAL S&P 500 MEMBERSHIP")
     print("=" * 72)
-    print(f"Source: {FJA_URL}")
-
-    df = pd.read_csv(FJA_URL)
+    df, source_url = read_membership_csv()
 
     if df.empty:
         raise RuntimeError(

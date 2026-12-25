@@ -102,7 +102,7 @@ except ImportError:
 
 FJA_URL = (
     "https://raw.githubusercontent.com/fja05680/sp500/master/"
-    "S%26P%20500%20Historical%20Components%20%26%20Changes%20%28Updated%29.csv"
+    "S%26P%20500%20Historical%20Components.csv"
 )
 
 HANS_URL = (
