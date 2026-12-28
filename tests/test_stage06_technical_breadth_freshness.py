@@ -57,21 +57,30 @@ def test_technical_warmup_preserves_insufficient_data():
 
 
 def test_breadth_freshness_is_measured_against_context_date():
+    from research_evidence_quality_v1 import classify_freshness
     rows = _one('MARKET_BREADTH', breadth_adapter.build(PUBLIC))
     assert len(rows) == 1
     r = rows[0]
     context_date = _context_date()
     assert r['as_of_date'] == context_date.date().isoformat()
-    assert r['available_at'] == '2026-08-18'
-    expected_age = int((context_date - pd.to_datetime(r['available_at']).normalize()).days)
+    # Not a frozen snapshot: Breadth was stale at 2026-08-18 and recovers when its
+    # membership source updates. Whatever date is published, the age and the status
+    # must be exactly what the freshness classifier derives from the context date.
+    available = pd.to_datetime(r['available_at']).normalize()
+    assert available <= context_date
+    expected_age = int((context_date - available).days)
     assert r['age_days'] == expected_age
-    assert r['freshness_status'] == 'STALE'
+    status, age, _ = classify_freshness({'available_at': r['available_at'], 'as_of_date': r['as_of_date'],
+                                         'expected_frequency': r['expected_frequency']})
+    assert (r['freshness_status'], r['age_days']) == (status, age)
 
 
 def test_breadth_remains_pit_limited_and_excluded():
     r = _one('MARKET_BREADTH', breadth_adapter.build(PUBLIC))[0]
     assert r['pit_status'] == 'PIT_LIMITED'
-    assert r['freshness_status'] == 'STALE'
+    # Freshness may legitimately move STALE -> AGING -> CURRENT as the source updates;
+    # it must never change the PIT limitation or the exclusion from synthesis.
+    assert r['freshness_status'] in {'CURRENT', 'AGING', 'STALE'}
     assert r['decision_engine_eligible'] is False
     assert r['included_in_synthesis'] is False
     assert r['exclusion_reason'] == 'PIT_LIMITED_EVIDENCE'
