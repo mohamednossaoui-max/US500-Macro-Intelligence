@@ -1,5 +1,5 @@
 window,column,available_rows,mean,median,std,min,max
-5D,net_advances_5d,1912,95.279812,120.0,460.068188,-1821.0,1394.0
-20D,net_advances_20d,1897,372.195045,449.0,860.699719,-3198.0,2577.0
-60D_AD_LINE,ad_line_change_60d,1856,1080.594828,1192.0,1294.337658,-2642.0,4622.0
-20D_IDENTITY,net_advances_20d_vs_ad_line_change_20d,1896,0.0,0.0,0.0,0.0,0.0
+5D,net_advances_5d,1999,87.47974,109.0,459.926273,-1816.0,1393.0
+20D,net_advances_20d,1984,347.12752,425.0,865.891837,-3198.0,2573.0
+60D_AD_LINE,ad_line_change_60d,1943,1017.316006,1110.0,1303.616773,-2651.0,4622.0
+20D_IDENTITY,net_advances_20d_vs_ad_line_change_20d,1983,0.0,0.0,0.0,0.0,0.0

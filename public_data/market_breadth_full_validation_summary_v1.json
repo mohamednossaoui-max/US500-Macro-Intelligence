@@ -18,16 +18,16 @@
   },
   "final_status": "PASS",
   "collector": {
-    "row_count": 1916,
+    "row_count": 2003,
     "date_start": "2019-01-03",
-    "date_end": "2026-08-18",
+    "date_end": "2026-12-21",
     "duplicate_dates": 0,
     "duplicate_record_ids": 0,
     "invalid_breadth_count_rows": 0,
     "invalid_net_advances_rows": 0,
     "coverage_min_pct": 82.5743,
-    "coverage_mean_pct": 91.42266597077244,
-    "coverage_max_pct": 99.006,
+    "coverage_mean_pct": 91.61151437843235,
+    "coverage_max_pct": 100.0,
     "research_only": true,
     "decision_engine_ready": false,
     "trading_signal": false,
@@ -78,10 +78,10 @@
     "market_breadth_full_validation_v1/logs/robustness.log"
   ],
   "requested_range": {
-    "requested_end_date": "2026-12-16",
-    "end_date": "2026-08-18",
-    "membership_last_date": "2026-08-18",
-    "source_lag_days": 120,
+    "requested_end_date": "2026-12-28",
+    "end_date": "2026-12-21",
+    "membership_last_date": "2026-12-21",
+    "source_lag_days": 7,
     "collection_status": "STALE",
     "requested_range_complete": false
   }

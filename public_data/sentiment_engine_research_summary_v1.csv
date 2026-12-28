@@ -1,12 +1,12 @@
 metric,value
-total_asof_rows,14390
+total_asof_rows,14402
 first_asof_date,1987-07-25
-last_asof_date,2026-12-16
+last_asof_date,2026-12-28
 minimum_components,2
-latest_unified_sentiment_score,35.47008547008547
-latest_research_regime,BEARISH
+latest_unified_sentiment_score,64.92673992673993
+latest_research_regime,BULLISH
 latest_component_count,3
-latest_eligible_component_count,3
+latest_eligible_component_count,2
 freshness_limits_days,"{'cot': 10, 'aaii': 10, 'vix': 5}"
 point_in_time_safe,True
 research_only,True
@@ -15,8 +15,8 @@ sentiment_score_generated,True
 trading_signal_generated,False
 forecast_generated,False
 regime_EXTREME_BULLISH_rows,1709
-regime_BULLISH_rows,3669
-regime_NEUTRAL_rows,3848
-regime_BEARISH_rows,2887
-regime_EXTREME_BEARISH_rows,1199
+regime_BULLISH_rows,3667
+regime_NEUTRAL_rows,3852
+regime_BEARISH_rows,2885
+regime_EXTREME_BEARISH_rows,1211
 regime_INSUFFICIENT_DATA_rows,1078
