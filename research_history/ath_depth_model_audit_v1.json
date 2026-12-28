@@ -6,12 +6,12 @@
   "sampling": "First eligible record high, then more than three calendar months between anchors",
   "source_pit_status": "PIT_LIMITED_HISTORICAL_RESEARCH_PROXIES",
   "source_hashes": {
-    "technical_intelligence_research_v1.csv": "06c08b1ad030407bd271958c2ad175aa7582895c08a7223730ddfe1495c743f0",
+    "technical_intelligence_research_v1.csv": "5e1c2a1e542ea5680508796013e24350c5f6c01accd2decfb57a0ac7d3e381d8",
     "financial_stress_research_v1.csv": "1ccf7e1ee93bc07524f9a8788887be82ab3fb22cd77d4099f892491d2cf85b6d",
     "sentiment_engine_research_v1.csv": "4d3d5a6e19a99ae4bd9b802e9c38d9e418d56e59a7084d1f667037242ca210fa",
-    "liquidity_intelligence_research_v1.csv": "b61daae5a455017ddbce0cf1e8a029a057239ea630dfe9c0eff02b18cd58de1b"
+    "liquidity_intelligence_research_v1.csv": "f21e26c03beda92a0416317d619064a997b374b8598d3cfd5690507339b01f7b"
   },
-  "source_snapshot_count": 119,
+  "source_snapshot_count": 120,
   "archive_snapshot_ids": [
     "fd4307aa01bb9997cb4c28fe34a9d9a6ab76be7936ad2c7fb4ce0bc2340be5d4",
     "cd3c3b10f577e514ef66c7b719862194175170533bd2ca2669b19c6713c6a7ac",
@@ -131,7 +131,8 @@
     "506aa5d29e11851e2f2f51512d6cc02558e2c70c32afdcf03e4481e347e5eeab",
     "f51bc81bbfec06dbc2c62f14394ef205f17343e065d6837e0c738c0a8e8ea15b",
     "54892e4aa9e2c7cf8471de24cd0e7612c96be23520d1f9c8bc2d277d0271447e",
-    "e7285d92df3603e83d8339ac5f57d6026f7b68dd6587d379321a500e13353bd0"
+    "e7285d92df3603e83d8339ac5f57d6026f7b68dd6587d379321a500e13353bd0",
+    "936e8dd4da29240d9c0f98984b0043409257ae12cee0ce69942cd523e4b68f9b"
   ],
   "snapshot_first_available_at": "2026-10-04T19:00:18.670929+00:00",
   "analyses": [
