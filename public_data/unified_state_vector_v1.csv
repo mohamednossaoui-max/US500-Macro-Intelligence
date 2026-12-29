@@ -5,7 +5,7 @@ USV1.0,2026-12-29,economic_growth,ECONOMIC,CORE,0.3507870940920177,MIXED,2026-12
 USV1.0,2026-12-29,economic_regime,ECONOMIC,CORE,,MIXED,2026-12-29,2026-12-29,28,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
 USV1.0,2026-12-29,fed_stance,FED,CORE,52.0,NEUTRAL,2026-12-29,2026-12-29,41,CURRENT,PIT_LIMITED,MEDIUM,False,fed_intelligence_output_v1.json,Independent Fed feature; legacy Macro Fed field intentionally not duplicated.
 USV1.0,2026-12-29,financial_stress,FINANCIAL_STRESS,CORE,0.9619727522952792,ELEVATED_RESEARCH_STRESS,2026-12-29,2026-12-29,1,CURRENT,PIT_SAFE,HIGH,True,research_context_summary_v1.csv,
-USV1.0,2026-12-29,liquidity_coverage,LIQUIDITY,CORE,8.0,8/8_ELIGIBLE,2026-12-28,2026-12-28,1,CURRENT,PIT_SAFE,MEDIUM,True,liquidity_intelligence_summary_v1.csv,No liquidity score generated; coverage only.
+USV1.0,2026-12-29,liquidity_coverage,LIQUIDITY,CORE,8.0,8/8_ELIGIBLE,2026-12-29,2026-12-29,1,CURRENT,PIT_SAFE,MEDIUM,True,liquidity_intelligence_summary_v1.csv,No liquidity score generated; coverage only.
 USV1.0,2026-12-29,sentiment,SENTIMENT,CORE,59.96642246642247,NEUTRAL,2026-12-29,2026-12-29,88,STALE,PIT_SAFE,LOW,False,research_context_summary_v1.csv,
 USV1.0,2026-12-29,technical,TECHNICAL,CORE,,NEUTRAL,2026-12-29,2026-12-29,0,CURRENT,PIT_SAFE,MEDIUM,True,research_context_summary_v1.csv,
 USV1.0,2026-12-29,market_breadth,MARKET_BREADTH,CONTEXTUAL,,POSITIVE_BREADTH,2026-12-21,2026-12-21,8,STALE,PIT_LIMITED,LOW,False,market_breadth_analysis_summary_v1.json,Research-grade reconstructed membership; not PIT-perfect.

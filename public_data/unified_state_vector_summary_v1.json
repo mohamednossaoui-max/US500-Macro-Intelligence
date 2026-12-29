@@ -5,7 +5,7 @@
   "core_feature_count": 9,
   "contextual_feature_count": 4,
   "eligible_feature_count": 7,
-  "fingerprint_sha256": "c7bfd76ebf33e3b5e075c5f3f98413c6e70419cac6d6b9488edf779a5015c5fe",
+  "fingerprint_sha256": "9699a27762548d07669339eec4d8cb408a409e70fc33942dfab5b92d4a184869",
   "missing_to_neutral": false,
   "double_counting_policy": "Direct canonical layer features only; Macro composite and legacy Fed duplicate are excluded.",
   "research_only": true,
