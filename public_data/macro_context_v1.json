@@ -1,13 +1,13 @@
 {
   "methodology_version": "macro_context_v1",
-  "context_date": "2026-12-28",
+  "context_date": "2026-12-29",
   "research_only": true,
   "decision_engine_ready": false,
   "trade_signal": null,
   "forecast": null,
   "economic": {
     "source_date": "2026-12-28",
-    "age_days": 0,
+    "age_days": 1,
     "economic_regime": "MIXED",
     "inflation_score": -0.3861569918518317,
     "labor_score": -0.2748372091514946,
@@ -16,7 +16,7 @@
     "pit_safe": true
   },
   "fed": {
-    "as_of_date": "2026-12-28",
+    "as_of_date": "2026-12-29",
     "latest_fomc": "2026-12-09",
     "fed_chair": "Kevin Warsh",
     "statement_tone": "NEUTRAL",
@@ -327,19 +327,19 @@
     "pit_safe": true
   },
   "financial_stress": {
-    "source_date": "2026-12-24",
-    "age_days": 4,
-    "composite_stress_score": 0.988946182639,
+    "source_date": "2026-12-28",
+    "age_days": 1,
+    "composite_stress_score": 0.9619727522952792,
     "research_regime": "ELEVATED_RESEARCH_STRESS",
-    "vix": 14.82,
+    "vix": 15.43,
     "treasury_2y": 4.85,
-    "treasury_10y": 5.02,
-    "yield_10y_2y_spread": 0.1699999999999999,
+    "treasury_10y": 5.04,
+    "yield_10y_2y_spread": 0.1900000000000004,
     "pit_safe": true
   },
   "event_news": {
     "source_date": "2026-12-28",
-    "age_days": 0,
+    "age_days": 1,
     "latest_published_at": "2026-12-28T13:30:00+00:00",
     "latest_title": "Advance Wholesale Inventories",
     "latest_source": "U.S. Census Bureau",
@@ -354,9 +354,9 @@
     "pit_safe": true
   },
   "temporal_alignment": {
-    "economic_age_days": 0,
-    "financial_stress_age_days": 4,
-    "event_news_age_days": 0,
+    "economic_age_days": 1,
+    "financial_stress_age_days": 1,
+    "event_news_age_days": 1,
     "fed_is_current_snapshot": true,
     "anti_lookahead": true,
     "note": "Sources are not forced to be same-day. Source age is preserved explicitly. Event / News is filtered by availability_date before entering the Macro Context."

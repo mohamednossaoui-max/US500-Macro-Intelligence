@@ -1,11 +1,11 @@
 {
   "state_vector_version": "USV1.0",
-  "context_date": "2026-12-28",
+  "context_date": "2026-12-29",
   "feature_count": 13,
   "core_feature_count": 9,
   "contextual_feature_count": 4,
   "eligible_feature_count": 7,
-  "fingerprint_sha256": "9dcc615f326b4d524b23e6ba39c228446c5a462c8896d56917a59a6b0ceb9534",
+  "fingerprint_sha256": "c7bfd76ebf33e3b5e075c5f3f98413c6e70419cac6d6b9488edf779a5015c5fe",
   "missing_to_neutral": false,
   "double_counting_policy": "Direct canonical layer features only; Macro composite and legacy Fed duplicate are excluded.",
   "research_only": true,
