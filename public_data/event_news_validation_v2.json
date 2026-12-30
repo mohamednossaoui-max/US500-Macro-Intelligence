@@ -3,14 +3,14 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-29T13:34:09.104677+00:00",
-  "rows": 100,
+  "generated_at": "2026-12-30T12:52:54.049108+00:00",
+  "rows": 101,
   "source_counts": {
-    "OFFICIAL_RSS": 100
+    "OFFICIAL_RSS": 101
   },
   "topic_counts": {
     "growth": 67,
-    "fed": 30,
+    "fed": 31,
     "labor": 2,
     "inflation": 1
   },
@@ -18,7 +18,7 @@
   "gdelt": {
     "ok": false,
     "rows": 0,
-    "error": "ParseError('syntax error: line 1, column 0')",
+    "error": "HTTP 429",
     "query_requests": 1,
     "fallback_required": true
   },
@@ -161,6 +161,15 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
+        "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+        "description": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+        "published_at": "2026-12-29T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
+      {
         "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
         "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
         "published_at": "2026-12-21T21:00:00+00:00",
@@ -251,19 +260,19 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -327,15 +336,6 @@
         "description": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
         "published_at": "2026-11-12T18:30:00+00:00",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-        "description": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-        "published_at": "2026-11-12T17:45:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -1009,12 +1009,12 @@
     {
       "check": "minimum_dataset_rows",
       "pass": true,
-      "detail": "rows=100"
+      "detail": "rows=101"
     },
     {
       "check": "unique_event_ids",
       "pass": true,
-      "detail": "unique_ids=100"
+      "detail": "unique_ids=101"
     },
     {
       "check": "timestamps",
