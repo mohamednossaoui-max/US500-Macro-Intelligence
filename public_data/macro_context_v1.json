@@ -1,13 +1,13 @@
 {
   "methodology_version": "macro_context_v1",
-  "context_date": "2026-12-30",
+  "context_date": "2026-12-31",
   "research_only": true,
   "decision_engine_ready": false,
   "trade_signal": null,
   "forecast": null,
   "economic": {
     "source_date": "2026-12-28",
-    "age_days": 2,
+    "age_days": 3,
     "economic_regime": "MIXED",
     "inflation_score": -0.3861569918518317,
     "labor_score": -0.2748372091514946,
@@ -16,7 +16,7 @@
     "pit_safe": true
   },
   "fed": {
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "latest_fomc": "2026-12-09",
     "fed_chair": "Kevin Warsh",
     "statement_tone": "NEUTRAL",
@@ -29,13 +29,13 @@
       },
       "document_score_eligibility": {
         "statement": true,
-        "minutes": false,
+        "minutes": true,
         "chair": true
       },
       "document_weights": {
-        "statement": 0.583333,
-        "minutes": 0.0,
-        "chair": 0.416667
+        "statement": 0.35,
+        "minutes": 0.4,
+        "chair": 0.25
       },
       "statement": {
         "inflation": {
@@ -76,18 +76,18 @@
       },
       "minutes": {
         "inflation": {
-          "score": 6,
+          "score": 9,
           "classification": "HAWKISH",
-          "hawkish_hits": 6,
+          "hawkish_hits": 9,
           "dovish_hits": 0,
-          "score_100": 80
+          "score_100": 95
         },
         "labor": {
-          "score": 2,
-          "classification": "MODERATELY HAWKISH",
-          "hawkish_hits": 2,
+          "score": 4,
+          "classification": "HAWKISH",
+          "hawkish_hits": 4,
           "dovish_hits": 0,
-          "score_100": 60
+          "score_100": 70
         },
         "growth": {
           "score": 0,
@@ -97,18 +97,18 @@
           "score_100": 50
         },
         "financial": {
-          "score": 0,
-          "classification": "NEUTRAL",
-          "hawkish_hits": 0,
+          "score": 1,
+          "classification": "MODERATELY HAWKISH",
+          "hawkish_hits": 1,
           "dovish_hits": 0,
-          "score_100": 50
+          "score_100": 55
         },
         "policy": {
-          "score": 3,
-          "classification": "MODERATELY HAWKISH",
-          "hawkish_hits": 4,
-          "dovish_hits": 1,
-          "score_100": 65
+          "score": 5,
+          "classification": "HAWKISH",
+          "hawkish_hits": 5,
+          "dovish_hits": 0,
+          "score_100": 75
         }
       },
       "chair": {
@@ -150,8 +150,8 @@
       },
       "combined": {
         "inflation": {
-          "score_100": 55.0,
-          "classification": "MODERATELY HAWKISH",
+          "score_100": 71.0,
+          "classification": "HAWKISH",
           "statement": {
             "score": 1,
             "classification": "MODERATELY HAWKISH",
@@ -160,11 +160,11 @@
             "score_100": 55
           },
           "minutes": {
-            "score": 6,
+            "score": 9,
             "classification": "HAWKISH",
-            "hawkish_hits": 6,
+            "hawkish_hits": 9,
             "dovish_hits": 0,
-            "score_100": 80
+            "score_100": 95
           },
           "chair": {
             "score": 1,
@@ -175,7 +175,7 @@
           }
         },
         "labor": {
-          "score_100": 55.0,
+          "score_100": 61.0,
           "classification": "MODERATELY HAWKISH",
           "statement": {
             "score": 1,
@@ -185,11 +185,11 @@
             "score_100": 55
           },
           "minutes": {
-            "score": 2,
-            "classification": "MODERATELY HAWKISH",
-            "hawkish_hits": 2,
+            "score": 4,
+            "classification": "HAWKISH",
+            "hawkish_hits": 4,
             "dovish_hits": 0,
-            "score_100": 60
+            "score_100": 70
           },
           "chair": {
             "score": 1,
@@ -225,7 +225,7 @@
           }
         },
         "financial": {
-          "score_100": 50.0,
+          "score_100": 52.0,
           "classification": "NEUTRAL",
           "statement": {
             "score": 0,
@@ -235,11 +235,11 @@
             "score_100": 50
           },
           "minutes": {
-            "score": 0,
-            "classification": "NEUTRAL",
-            "hawkish_hits": 0,
+            "score": 1,
+            "classification": "MODERATELY HAWKISH",
+            "hawkish_hits": 1,
             "dovish_hits": 0,
-            "score_100": 50
+            "score_100": 55
           },
           "chair": {
             "score": 0,
@@ -250,8 +250,8 @@
           }
         },
         "policy": {
-          "score_100": 50.0,
-          "classification": "NEUTRAL",
+          "score_100": 60.0,
+          "classification": "MODERATELY HAWKISH",
           "statement": {
             "score": 0,
             "classification": "NEUTRAL",
@@ -260,11 +260,11 @@
             "score_100": 50
           },
           "minutes": {
-            "score": 3,
-            "classification": "MODERATELY HAWKISH",
-            "hawkish_hits": 4,
-            "dovish_hits": 1,
-            "score_100": 65
+            "score": 5,
+            "classification": "HAWKISH",
+            "hawkish_hits": 5,
+            "dovish_hits": 0,
+            "score_100": 75
           },
           "chair": {
             "score": 0,
@@ -276,21 +276,21 @@
         }
       },
       "fed_score": {
-        "score": 52.0,
-        "base_score": 52.0,
+        "score": 60.6,
+        "base_score": 60.6,
         "sep_adjustment": 0.0,
-        "classification": "NEUTRAL"
+        "classification": "MODERATELY HAWKISH"
       },
       "reasons": [
-        "- Inflation: None (+1.25)",
-        "- Labor: None (+0.75)",
+        "- Inflation: None (+5.25)",
+        "- Labor: None (+1.65)",
         "- Growth: None (+0.00)",
-        "- Financial: None (+0.00)",
-        "- Policy: None (+0.00)"
+        "- Financial: None (+0.20)",
+        "- Policy: None (+3.50)"
       ],
       "method": "Statement/Minutes/Chair base weights are 35/40/25. Missing documents are excluded and the remaining weights are renormalized. Published Minutes from a prior meeting remain research evidence but receive zero weight in the current-meeting score. SEP is a directional adjustment, not a probability or trading signal."
     },
-    "fed_score": 52.0,
+    "fed_score": 60.6,
     "sep_shift": {
       "classification": "MIXED / NEUTRAL SHIFT",
       "hawkish_points": 1,
@@ -327,34 +327,34 @@
     "pit_safe": true
   },
   "financial_stress": {
-    "source_date": "2026-12-29",
+    "source_date": "2026-12-30",
     "age_days": 1,
-    "composite_stress_score": 0.9647027468281552,
+    "composite_stress_score": 0.6936896475525719,
     "research_regime": "ELEVATED_RESEARCH_STRESS",
-    "vix": 15.55,
+    "vix": 16.82,
     "treasury_2y": 4.85,
-    "treasury_10y": 5.04,
-    "yield_10y_2y_spread": 0.1900000000000004,
+    "treasury_10y": 5.07,
+    "yield_10y_2y_spread": 0.2200000000000006,
     "pit_safe": true
   },
   "event_news": {
-    "source_date": "2026-12-29",
+    "source_date": "2026-12-30",
     "age_days": 1,
-    "latest_published_at": "2026-12-29T19:00:00+00:00",
-    "latest_title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+    "latest_published_at": "2026-12-30T19:00:00+00:00",
+    "latest_title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
     "latest_source": "Federal Reserve",
     "latest_topic": "fed",
-    "events_available": 101,
+    "events_available": 100,
     "topic_counts": {
       "growth": 67,
-      "fed": 31,
+      "fed": 30,
       "labor": 2,
       "inflation": 1
     },
     "pit_safe": true
   },
   "temporal_alignment": {
-    "economic_age_days": 2,
+    "economic_age_days": 3,
     "financial_stress_age_days": 1,
     "event_news_age_days": 1,
     "fed_is_current_snapshot": true,

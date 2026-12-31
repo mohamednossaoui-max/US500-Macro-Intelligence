@@ -11,8 +11,8 @@
   "source_files": {
     "aaii_historical_records_input_v1.csv": "b846d0dc3917f00617c2580f42722a6e6c074ab726b2380fdcc89eff98d0b2a8",
     "cot_historical_records_input_v1.csv": "3064953c9202863ad659fdf1f6463b3d92ca4a9c702d51faef7c10542f99c501",
-    "financial_stress_records_input_v1.csv": "d3567ab6fe0d86925a272cfa4f1f36e68a6b9aeff79265a807bbc9a3ab239b2e",
-    "liquidity_historical_records_input_v1.csv": "08849781a910c2123a04f70db0362dfcb35ca2ada1a37819cfe4660624005153",
-    "vix_historical_records_input_v1.csv": "05d22c95397c2ea391b93decf1ffa447954c7d0cd11d62f46857a6cc36514459"
+    "financial_stress_records_input_v1.csv": "b2b6595156ef5515cef6212c8e113133e16907fd6b1c181e01a3d74f273437bc",
+    "liquidity_historical_records_input_v1.csv": "3ca1b2b1702b538b00638f21a7637ca5365a0794e586be6b8152af4c65448342",
+    "vix_historical_records_input_v1.csv": "30c86f10e6e16f66c4664b5b60660c699782742602d01b8aae524156d60be344"
   }
 }

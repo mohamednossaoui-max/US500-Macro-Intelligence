@@ -3,14 +3,14 @@
   "version": "2.1",
   "status": "PASS",
   "validation_pass": true,
-  "generated_at": "2026-12-30T12:52:54.049108+00:00",
-  "rows": 101,
+  "generated_at": "2026-12-31T08:37:00.513823+00:00",
+  "rows": 100,
   "source_counts": {
-    "OFFICIAL_RSS": 101
+    "OFFICIAL_RSS": 100
   },
   "topic_counts": {
     "growth": 67,
-    "fed": 31,
+    "fed": 30,
     "labor": 2,
     "inflation": 1
   },
@@ -25,6 +25,15 @@
   "official_rss": {
     "ok": true,
     "rows": [
+      {
+        "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+        "description": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+        "published_at": "2026-12-30T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+        "topic": "fed",
+        "source": "Federal Reserve",
+        "source_type": "OFFICIAL_RSS"
+      },
       {
         "title": "Federal Reserve issues FOMC statement",
         "description": "Federal Reserve issues FOMC statement",
@@ -152,10 +161,10 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy",
-        "description": "Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy",
-        "published_at": "2026-07-09T19:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+        "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+        "description": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+        "published_at": "2026-12-30T19:00:00+00:00",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -260,19 +269,19 @@
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
       },
       {
-        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-        "description": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "description": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
         "published_at": "2026-11-25T20:00:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -327,15 +336,6 @@
         "description": "Agencies extend comment period for proposed third-party risk management guidance",
         "published_at": "2026-11-13T21:15:00+00:00",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
-        "topic": "fed",
-        "source": "Federal Reserve",
-        "source_type": "OFFICIAL_RSS"
-      },
-      {
-        "title": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-        "description": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-        "published_at": "2026-11-12T18:30:00+00:00",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
         "topic": "fed",
         "source": "Federal Reserve",
         "source_type": "OFFICIAL_RSS"
@@ -1009,12 +1009,12 @@
     {
       "check": "minimum_dataset_rows",
       "pass": true,
-      "detail": "rows=101"
+      "detail": "rows=100"
     },
     {
       "check": "unique_event_ids",
       "pass": true,
-      "detail": "unique_ids=101"
+      "detail": "unique_ids=100"
     },
     {
       "check": "timestamps",
