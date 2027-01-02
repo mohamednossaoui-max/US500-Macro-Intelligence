@@ -1,12 +1,12 @@
 metric,value
-total_observations,9348
+total_observations,9349
 first_observation_date,1990-01-02
-last_observation_date,2026-12-30
+last_observation_date,2026-12-31
 rolling_window_observations,252
 minimum_observations,126
-latest_VIX,16.82
-latest_VIX_percentile,37.698412698412696
-latest_VIX_z,-0.5177049798432809
+latest_VIX,17.69
+latest_VIX_percentile,50.79365079365079
+latest_VIX_z,-0.29116962898027343
 latest_research_regime,NEUTRAL
 point_in_time_safe,True
 research_only,True

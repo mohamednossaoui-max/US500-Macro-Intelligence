@@ -78,10 +78,10 @@
     "market_breadth_full_validation_v1/logs/robustness.log"
   ],
   "requested_range": {
-    "requested_end_date": "2026-12-31",
+    "requested_end_date": "2027-01-02",
     "end_date": "2026-12-21",
     "membership_last_date": "2026-12-21",
-    "source_lag_days": 10,
+    "source_lag_days": 12,
     "collection_status": "STALE",
     "requested_range_complete": false
   }

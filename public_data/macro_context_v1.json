@@ -1,22 +1,22 @@
 {
   "methodology_version": "macro_context_v1",
-  "context_date": "2026-12-31",
+  "context_date": "2027-01-02",
   "research_only": true,
   "decision_engine_ready": false,
   "trade_signal": null,
   "forecast": null,
   "economic": {
-    "source_date": "2026-12-28",
-    "age_days": 3,
+    "source_date": "2027-01-02",
+    "age_days": 0,
     "economic_regime": "MIXED",
-    "inflation_score": -0.3861569918518317,
-    "labor_score": -0.2748372091514946,
+    "inflation_score": -0.5154529297457858,
+    "labor_score": -0.2672893202778722,
     "growth_score": 0.3507870940920177,
     "dimensions_available": 3,
     "pit_safe": true
   },
   "fed": {
-    "as_of_date": "2026-12-31",
+    "as_of_date": "2027-01-02",
     "latest_fomc": "2026-12-09",
     "fed_chair": "Kevin Warsh",
     "statement_tone": "NEUTRAL",
@@ -327,19 +327,19 @@
     "pit_safe": true
   },
   "financial_stress": {
-    "source_date": "2026-12-30",
-    "age_days": 1,
-    "composite_stress_score": 0.6936896475525719,
+    "source_date": "2026-12-31",
+    "age_days": 2,
+    "composite_stress_score": 0.7269145831940637,
     "research_regime": "ELEVATED_RESEARCH_STRESS",
-    "vix": 16.82,
-    "treasury_2y": 4.85,
-    "treasury_10y": 5.07,
-    "yield_10y_2y_spread": 0.2200000000000006,
+    "vix": 17.69,
+    "treasury_2y": 4.83,
+    "treasury_10y": 5.06,
+    "yield_10y_2y_spread": 0.2299999999999995,
     "pit_safe": true
   },
   "event_news": {
     "source_date": "2026-12-30",
-    "age_days": 1,
+    "age_days": 3,
     "latest_published_at": "2026-12-30T19:00:00+00:00",
     "latest_title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
     "latest_source": "Federal Reserve",
@@ -354,9 +354,9 @@
     "pit_safe": true
   },
   "temporal_alignment": {
-    "economic_age_days": 3,
-    "financial_stress_age_days": 1,
-    "event_news_age_days": 1,
+    "economic_age_days": 0,
+    "financial_stress_age_days": 2,
+    "event_news_age_days": 3,
     "fed_is_current_snapshot": true,
     "anti_lookahead": true,
     "note": "Sources are not forced to be same-day. Source age is preserved explicitly. Event / News is filtered by availability_date before entering the Macro Context."

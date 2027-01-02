@@ -1,10 +1,10 @@
 {
   "available": true,
   "schema_version": "fed-comparison-3",
-  "generated_at": "2026-12-31T08:34:57.114391+00:00",
-  "as_of_date": "2026-12-31",
+  "generated_at": "2027-01-02T16:16:12.156158+00:00",
+  "as_of_date": "2027-01-02",
   "latest_fomc": "2026-12-09",
-  "current_date": "2026-12-31",
+  "current_date": "2027-01-02",
   "fed_chair": "Kevin Warsh",
   "statement": {
     "name": "FOMC Statement",
@@ -76,7 +76,7 @@
       "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "source_status": "VERIFIED_TRANSCRIPT",
       "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
-      "retrieved_at": "2026-12-31T08:34:54.963484+00:00"
+      "retrieved_at": "2027-01-02T16:16:10.297566+00:00"
     }
   },
   "communication_comparison": {
@@ -515,7 +515,7 @@
     "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
     "available": true,
     "information_cutoff_date": "2026-11-16",
-    "retrieved_at": "2026-12-31T08:34:56.917513+00:00",
+    "retrieved_at": "2027-01-02T16:16:11.995993+00:00",
     "catalog_verified": true,
     "latest_publication_date": "2026-11-25",
     "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -599,7 +599,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-11-16",
-      "retrieved_at": "2026-12-31T08:34:56.917513+00:00",
+      "retrieved_at": "2027-01-02T16:16:11.995993+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -613,7 +613,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-10-05",
-      "retrieved_at": "2026-12-31T08:34:57.108577+00:00",
+      "retrieved_at": "2027-01-02T16:16:12.151420+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "379f3c32a6a6a251fa1acac6b4edd45d2bc865b1ff6533a30e71fa28e79a72ef"
@@ -698,7 +698,7 @@
       "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "meeting_verified": true,
       "latest_meeting_date": "2026-12-09",
-      "retrieved_at": "2026-12-31T08:34:54.963484+00:00",
+      "retrieved_at": "2027-01-02T16:16:10.297566+00:00",
       "pdf_sha256": "fdb11ff53835f4a1efeddb0f97cc2b95a68c2730fa6b18fb128a2169268050a1",
       "availability_basis": "VERIFIED_PDF_RETRIEVAL"
     },
@@ -719,7 +719,7 @@
       "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
       "available": true,
       "information_cutoff_date": "2026-11-16",
-      "retrieved_at": "2026-12-31T08:34:56.917513+00:00",
+      "retrieved_at": "2027-01-02T16:16:11.995993+00:00",
       "catalog_verified": true,
       "latest_publication_date": "2026-11-25",
       "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa"
@@ -733,7 +733,7 @@
         "publication_date": "2026-10-28",
         "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261028.htm",
-        "retrieved_at": "2026-12-31T08:34:57.114391+00:00",
+        "retrieved_at": "2027-01-02T16:16:12.156158+00:00",
         "available": true,
         "scope": "OFFICIAL_STATEMENT",
         "content_sha256": "e22a52d380060ec6baf0af35114f3d5d8ee9f4930ad5f6dcbce0e8af782bfbe2",
@@ -807,7 +807,7 @@
         "publication_date": "2026-12-09",
         "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm",
-        "retrieved_at": "2026-12-31T08:34:57.114391+00:00",
+        "retrieved_at": "2027-01-02T16:16:12.156158+00:00",
         "available": true,
         "scope": "OFFICIAL_STATEMENT",
         "content_sha256": "fd846edc204ad141ea827be3ae845ab39360ca365942b0a59fb66e9834ef5483",
@@ -1027,7 +1027,7 @@
         "publication_date": "2026-11-18",
         "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "retrieved_at": "2026-12-31T08:34:57.114391+00:00",
+        "retrieved_at": "2027-01-02T16:16:12.156158+00:00",
         "available": true,
         "scope": "OFFICIAL_MINUTES",
         "content_sha256": "8c6177a4713326f4d0445f92035e18bc40b6fadd98435af54cb7350eb3021381",
@@ -1262,7 +1262,7 @@
         "publication_date": "2026-12-30",
         "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "retrieved_at": "2026-12-31T08:34:57.114391+00:00",
+        "retrieved_at": "2027-01-02T16:16:12.156158+00:00",
         "available": true,
         "scope": "OFFICIAL_MINUTES",
         "content_sha256": "0185ce4ff2c66f383966aac8c495b8cacef4dd8b84b7fbaee0dc50ed744f588a",
@@ -2837,7 +2837,7 @@
         "publication_date": null,
         "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
         "publication_date_source": null,
-        "retrieved_at": "2026-12-31T08:34:55.929839+00:00",
+        "retrieved_at": "2027-01-02T16:16:11.144314+00:00",
         "available": true,
         "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
         "content_sha256": "04fc6b1cf796ff93e36c6b7109c881d1ef9337e505f84b882111edb462f90376",
@@ -2962,7 +2962,7 @@
         "publication_date": null,
         "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
         "publication_date_source": null,
-        "retrieved_at": "2026-12-31T08:34:54.963484+00:00",
+        "retrieved_at": "2027-01-02T16:16:10.297566+00:00",
         "available": true,
         "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
         "content_sha256": "b2fd09f80723bf87d1da3ab4d9fba3f417ed25b1b0112c72331604ce3d6717a3",
@@ -3730,7 +3730,7 @@
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
         "available": true,
         "information_cutoff_date": "2026-10-05",
-        "retrieved_at": "2026-12-31T08:34:57.108577+00:00",
+        "retrieved_at": "2027-01-02T16:16:12.151420+00:00",
         "catalog_verified": true,
         "latest_publication_date": "2026-11-25",
         "content_sha256": "379f3c32a6a6a251fa1acac6b4edd45d2bc865b1ff6533a30e71fa28e79a72ef",
@@ -3793,7 +3793,7 @@
         "publication_date_source": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
         "available": true,
         "information_cutoff_date": "2026-11-16",
-        "retrieved_at": "2026-12-31T08:34:56.917513+00:00",
+        "retrieved_at": "2027-01-02T16:16:11.995993+00:00",
         "catalog_verified": true,
         "latest_publication_date": "2026-11-25",
         "content_sha256": "1185bdb23a34271dd011ddf6febbe662012d6e5138e621f9c2e5fc7c2bbd88fa",
@@ -3996,7 +3996,7 @@
     "source_status": "VERIFIED_TRANSCRIPT",
     "publication_date": null,
     "publication_date_source": null,
-    "retrieved_at": "2026-12-31T08:34:54.963484+00:00",
+    "retrieved_at": "2027-01-02T16:16:10.297566+00:00",
     "scope": "FULL_TRANSCRIPT_CHAIR_REMARKS",
     "related_release_dates": {
       "statement": "2026-12-09",
@@ -4044,12 +4044,12 @@
     },
     "pit_scope": "Date-level publication/observation ordering only. Transcript usable from its UTC retrieval timestamp; its publication date remains unknown. No intraday or archived-vintage guarantee.",
     "availability_bounds": {
-      "chair_press": "2026-12-31T08:34:54.963484+00:00"
+      "chair_press": "2027-01-02T16:16:10.297566+00:00"
     },
     "research_only": true,
     "forecast": false,
     "trading_signal": false,
-    "as_of_date": "2026-12-31",
+    "as_of_date": "2027-01-02",
     "communication_documents_available": 3,
     "sep_available": true,
     "beige_book_available": true,
