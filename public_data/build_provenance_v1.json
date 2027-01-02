@@ -9,7 +9,7 @@
   },
   "recomputed_from_synchronized_inputs": true,
   "source_files": {
-    "aaii_historical_records_input_v1.csv": "b846d0dc3917f00617c2580f42722a6e6c074ab726b2380fdcc89eff98d0b2a8",
+    "aaii_historical_records_input_v1.csv": "0b9f22bcc4da1d226c8b088f2be00ff3be63c65e50319846c1a4bff20012b36c",
     "cot_historical_records_input_v1.csv": "3064953c9202863ad659fdf1f6463b3d92ca4a9c702d51faef7c10542f99c501",
     "financial_stress_records_input_v1.csv": "7c6da468bf0c92f64a7a4ef36b342071074fc2a7434877f916c95d2f1e8967e9",
     "liquidity_historical_records_input_v1.csv": "827ae468763f8ded3dbfb08111c52412f773da36419e3724a23ff71030c1abf5",

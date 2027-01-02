@@ -1,7 +1,7 @@
 {
   "provider": "official",
   "as_of_date": "2027-01-02",
-  "retrieved_at": "2027-01-02T16:13:10.577320+00:00",
+  "retrieved_at": "2027-01-02T18:46:46.363058+00:00",
   "indicators": [
     {
       "indicator": "NFP",
@@ -266,18 +266,18 @@
       "canonical_release_date": "2026-12-31",
       "canonical_value": 188000.0,
       "status": "CURRENT",
-      "revision_detected": true,
+      "revision_detected": false,
       "source_verification": "VERIFIED",
       "reason": "Official period, release and value match merged canonical",
       "metadata_provider": "FRED_ALFRED",
       "metadata_verification": "DOL_ETA_FRED_RELEASE_VINTAGE_MATCH",
       "metadata_source_url": "https://api.stlouisfed.org/fred/series/vintagedates",
       "metadata_series": "ICSA",
-      "before_merge_canonical_latest_reference_period": "Week ending December 19, 2026",
-      "before_merge_canonical_release_date": "2026-12-24",
-      "before_merge_canonical_value": 181000.0,
-      "ingestion_status": "NEW_RELEASE",
-      "ingestion_reason": "New official release/vintage requires canonical merge"
+      "before_merge_canonical_latest_reference_period": "Week ending December 26, 2026",
+      "before_merge_canonical_release_date": "2026-12-31",
+      "before_merge_canonical_value": 188000.0,
+      "ingestion_status": "CURRENT",
+      "ingestion_reason": "Official period, release and value match canonical"
     },
     {
       "indicator": "ISM_MANUFACTURING_PMI",

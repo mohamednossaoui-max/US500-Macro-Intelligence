@@ -1,13 +1,13 @@
 [
   {
     "affects_system_health": true,
-    "age_days": 0.02,
+    "age_days": 0.12,
     "criticality": "critical",
     "downstream_impact": [
       "macro_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.400840+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.363071+00:00",
     "freshness_sla_days": 45.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "economic",
@@ -27,13 +27,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 2.69,
+    "age_days": 2.8,
     "criticality": "critical",
     "downstream_impact": [
       "stress"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.441325+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.372071+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "stress_historical",
@@ -53,13 +53,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 2.69,
+    "age_days": 2.8,
     "criticality": "critical",
     "downstream_impact": [
       "macro_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:20.980937+00:00",
+    "file_modified_at": "2027-01-02T19:07:29.513834+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "stress",
@@ -79,13 +79,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [
       "macro_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.432954+00:00",
+    "file_modified_at": "2027-01-02T19:03:00.410588+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "fed",
@@ -105,13 +105,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 2.9,
+    "age_days": 3.01,
     "criticality": "contextual",
     "downstream_impact": [
       "macro_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:00.694011+00:00",
+    "file_modified_at": "2027-01-02T19:08:02.026785+00:00",
     "freshness_sla_days": 14.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "event_news",
@@ -131,13 +131,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 5.69,
+    "age_days": 5.8,
     "criticality": "important",
     "downstream_impact": [
       "cot"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:12:38.268735+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.326071+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "cot_historical",
@@ -157,13 +157,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 5.69,
+    "age_days": 5.8,
     "criticality": "important",
     "downstream_impact": [
       "sentiment"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:21.714597+00:00",
+    "file_modified_at": "2027-01-02T19:07:30.207448+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "cot",
@@ -183,13 +183,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 1.69,
+    "age_days": 1.8,
     "criticality": "important",
     "downstream_impact": [
       "vix_sentiment"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.613547+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.480071+00:00",
     "freshness_sla_days": 5.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "vix_historical",
@@ -209,13 +209,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 1.69,
+    "age_days": 1.8,
     "criticality": "important",
     "downstream_impact": [
       "sentiment"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:23.607606+00:00",
+    "file_modified_at": "2027-01-02T19:07:31.851361+00:00",
     "freshness_sla_days": 5.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "vix_sentiment",
@@ -235,65 +235,65 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 92.69,
+    "age_days": 1.8,
     "criticality": "important",
     "downstream_impact": [
       "aaii_sentiment"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:12:38.262735+00:00",
+    "file_modified_at": "2027-01-02T19:03:00.330788+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "aaii_historical",
     "kind": "source_layer",
     "last_attempt": null,
-    "last_data_update": "2026-10-02T00:00:00+00:00",
+    "last_data_update": "2027-01-01T00:00:00+00:00",
     "last_known_good": true,
     "last_known_good_basis": "CANONICAL_MANIFEST_HASH_VERIFIED",
     "last_success": null,
-    "next_expected_check": "2026-10-12T00:00:00+00:00",
+    "next_expected_check": "2027-01-11T00:00:00+00:00",
     "output_complete": true,
     "pit_policy": "publication-time",
     "pit_status": "UNKNOWN",
     "publication_verified": true,
     "rollback_requires_previous_commit": true,
-    "state": "STALE"
+    "state": "HEALTHY"
   },
   {
     "affects_system_health": true,
-    "age_days": 92.69,
+    "age_days": 1.8,
     "criticality": "important",
     "downstream_impact": [
       "sentiment"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:24.150609+00:00",
+    "file_modified_at": "2027-01-02T19:07:32.406332+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "aaii_sentiment",
     "kind": "analysis_layer",
     "last_attempt": null,
-    "last_data_update": "2026-10-02T00:00:00+00:00",
+    "last_data_update": "2027-01-01T00:00:00+00:00",
     "last_known_good": true,
     "last_known_good_basis": "CANONICAL_MANIFEST_HASH_VERIFIED",
     "last_success": null,
-    "next_expected_check": "2026-10-12T00:00:00+00:00",
+    "next_expected_check": "2027-01-11T00:00:00+00:00",
     "output_complete": true,
     "pit_policy": "inherit",
     "pit_status": "UNKNOWN",
     "publication_verified": true,
     "rollback_requires_previous_commit": true,
-    "state": "STALE"
+    "state": "HEALTHY"
   },
   {
     "affects_system_health": true,
-    "age_days": 1.69,
+    "age_days": 1.8,
     "criticality": "critical",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.602054+00:00",
+    "file_modified_at": "2027-01-02T19:03:00.578777+00:00",
     "freshness_sla_days": 5.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "technical",
@@ -313,13 +313,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 2.69,
+    "age_days": 2.8,
     "criticality": "critical",
     "downstream_impact": [
       "liquidity"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.463729+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.380071+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "liquidity_historical",
@@ -339,13 +339,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 2.69,
+    "age_days": 2.8,
     "criticality": "critical",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:56.224649+00:00",
+    "file_modified_at": "2027-01-02T19:07:57.692978+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "liquidity",
@@ -365,13 +365,13 @@
   },
   {
     "affects_system_health": false,
-    "age_days": 12.69,
+    "age_days": 12.8,
     "criticality": "contextual",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:12:38.333735+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.401071+00:00",
     "freshness_sla_days": 5.0,
     "health_scope_reason": "User-selected contextual monitoring only; excluded from overall System Health. Data-quality and PIT gates unchanged.",
     "id": "breadth",
@@ -391,13 +391,13 @@
   },
   {
     "affects_system_health": false,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "contextual",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:31:41.349805+00:00",
+    "file_modified_at": "2027-01-02T18:46:17.358071+00:00",
     "freshness_sla_days": 5.0,
     "health_scope_reason": "User-selected contextual monitoring only; excluded from overall System Health. Data-quality and PIT gates unchanged.",
     "id": "cross_asset",
@@ -417,14 +417,14 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 44.69,
+    "age_days": 44.8,
     "criticality": "contextual",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:00.304782+00:00",
-    "freshness_sla_days": 30.0,
+    "file_modified_at": "2027-01-02T19:08:01.621740+00:00",
+    "freshness_sla_days": 91.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "earnings",
     "kind": "source_analysis",
@@ -433,23 +433,23 @@
     "last_known_good": true,
     "last_known_good_basis": "CANONICAL_MANIFEST_HASH_VERIFIED",
     "last_success": null,
-    "next_expected_check": "2026-12-19T00:00:00+00:00",
+    "next_expected_check": "2027-02-18T00:00:00+00:00",
     "output_complete": true,
     "pit_policy": "event-fact-plus-horizon-availability",
     "pit_status": "UNKNOWN",
     "publication_verified": true,
     "rollback_requires_previous_commit": true,
-    "state": "STALE"
+    "state": "HEALTHY"
   },
   {
     "affects_system_health": true,
-    "age_days": 1.69,
+    "age_days": 1.8,
     "criticality": "critical",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:24.834612+00:00",
+    "file_modified_at": "2027-01-02T19:07:33.099295+00:00",
     "freshness_sla_days": 10.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "sentiment",
@@ -469,13 +469,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [
       "research_context"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:56.946498+00:00",
+    "file_modified_at": "2027-01-02T19:07:58.423345+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "macro_context",
@@ -495,13 +495,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [
       "evidence_quality"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:59.369778+00:00",
+    "file_modified_at": "2027-01-02T19:08:00.691815+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "research_context",
@@ -521,13 +521,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [
       "decision_engine"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:36:58.860499+00:00",
+    "file_modified_at": "2027-01-02T19:08:00.256601+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "evidence_quality",
@@ -547,13 +547,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [
       "usv"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:00.720333+00:00",
+    "file_modified_at": "2027-01-02T19:08:02.052947+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "decision_engine",
@@ -573,13 +573,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [
       "analogs"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:01.134939+00:00",
+    "file_modified_at": "2027-01-02T19:08:02.483895+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "usv",
@@ -599,13 +599,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "important",
     "downstream_impact": [
       "market_reaction"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:01.831620+00:00",
+    "file_modified_at": "2027-01-02T19:08:03.213220+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "analogs",
@@ -625,13 +625,13 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "important",
     "downstream_impact": [
       "decision_intelligence"
     ],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:02.263113+00:00",
+    "file_modified_at": "2027-01-02T19:08:03.665686+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "market_reaction",
@@ -651,11 +651,11 @@
   },
   {
     "affects_system_health": true,
-    "age_days": 0.69,
+    "age_days": 0.8,
     "criticality": "critical",
     "downstream_impact": [],
     "failure_reason": "",
-    "file_modified_at": "2027-01-02T16:37:02.640347+00:00",
+    "file_modified_at": "2027-01-02T19:08:04.056782+00:00",
     "freshness_sla_days": 2.0,
     "health_scope_reason": "Included in overall operational health",
     "id": "decision_intelligence",

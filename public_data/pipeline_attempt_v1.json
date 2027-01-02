@@ -1,9 +1,9 @@
 {
-  "status": "FAILED",
-  "attempted_at": "2027-01-02T18:45:31.691055+00:00",
-  "run_id": "53339292998",
-  "run_url": "https://github.com/mohamednossaoui-max/US500-Macro-Intelligence/actions/runs/53339292998",
-  "data_source_run_id": "53322819296",
-  "message": "Last verified research data retained; inspect workflow diagnostics.",
+  "status": "SUCCESS",
+  "attempted_at": "2027-01-02T19:09:06.895436+00:00",
+  "run_id": "53341474183",
+  "run_url": "https://github.com/mohamednossaoui-max/US500-Macro-Intelligence/actions/runs/53341474183",
+  "data_source_run_id": "53341474183",
+  "message": "Integrated publication passed its validation gate.",
   "research_scores_changed": false
 }
