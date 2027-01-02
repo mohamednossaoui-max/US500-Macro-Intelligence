@@ -20,6 +20,7 @@ ICONS = {
     'Event / News': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4M7 16h4M15 12h2M15 16h2"/>',
     'Earnings': '<circle cx="12" cy="12" r="9"/><path d="M12 5v14M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>',
     'Decision Engine': '<path d="M8 3h8v5H8ZM12 8v5M5 13h14M5 13v3M19 13v3M2 16h6v5H2ZM16 16h6v5h-6Z"/>',
+    'Trading Journal': '<path d="M5 3h14v18H5ZM9 3v18M12 8h4M12 12h4"/>',
     'System Health': '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6ZM7 12h3l2-4 2 8 2-4h2"/>',
     'Historical Event Study': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3"/>',
     'Historical Edge': '<path d="M3 20V4M3 20h18M6 16l5-5 4 2 6-8M17 5h4v4"/>',
