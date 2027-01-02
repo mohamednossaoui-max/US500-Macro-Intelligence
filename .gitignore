@@ -10,3 +10,6 @@ __pycache__/
 decision_engine_output/
 master_artifacts/
 master_runs/
+
+# Personal trading journal (private data, never commit)
+trading_journal*.csv

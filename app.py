@@ -20,6 +20,7 @@ from fed_report_comparison_ui_v2 import render_comparison, render_metrics, cover
 from economic_indicator_details_v1 import card_details
 from economic_observation_order_v1 import latest as latest_economic_observation
 from ath_pullback_context_ui_v1 import render_ath_pullback_context
+from trading_journal_v1 import render_trading_journal
 
 from ui_v3 import apply_ui_v3, dynamic_card, section as ui_section, alert_item, rank_item
 
@@ -1957,6 +1958,10 @@ def ath_pullback_context():
     render_ath_pullback_context(PUBLIC_DATA)
 
 
+def trading_journal():
+    render_trading_journal(load_csv, load_json)
+
+
 PAGES = {
     "Executive Dashboard": executive,
     "Research Context": research_context,
@@ -1973,6 +1978,7 @@ PAGES = {
     "Event / News": event_news,
     "Earnings": earnings,
     "Decision Engine": decision,
+    "Trading Journal": trading_journal,
     "System Health": system_health,
     "Historical Event Study": event_study,
     "Historical Edge": historical_edge,
