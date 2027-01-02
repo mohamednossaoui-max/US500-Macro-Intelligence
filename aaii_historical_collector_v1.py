@@ -59,6 +59,12 @@ OUTPUT_SUMMARY = (
 
 MIN_EXPECTED_RECORDS = 1000
 
+# History already collected. A source that falls behind must never erase it.
+HISTORY_FILES = (
+    "public_data/aaii_historical_records_input_v1.csv",  # last publication
+    "aaii_recovery_records_v1.csv",  # rows lost in the 2026-12-28 publication
+)
+
 RESEARCH_ONLY = True
 
 DECISION_ENGINE_READY = False
@@ -1240,7 +1246,7 @@ def create_summary(
 # Results-page fallback (AAII spreadsheet can trail the results page)
 # ============================================================
 
-FALLBACK_MAX_ROWS = 3
+FALLBACK_MAX_ROWS = 26  # contiguity is enforced by the overlap gate
 FALLBACK_MIN_OVERLAP = 4
 FALLBACK_TOLERANCE_PP = 0.0501  # the page rounds to one decimal
 
@@ -1346,6 +1352,34 @@ def apply_results_page_fallback(data: pd.DataFrame, html: str, today=None) -> pd
     return out
 
 
+def preserve_collected_history(data: pd.DataFrame, paths=HISTORY_FILES) -> pd.DataFrame:
+    """Keep already-collected rows that are newer than the downloaded file.
+
+    AAII has served an older copy of sentiment.xls after a newer one. Values
+    for dates present in the download always come from the download.
+    """
+    latest = data["observation_date"].max()
+    for name in paths:
+        path = Path(name)
+        if not path.is_file():
+            continue
+        old = pd.read_csv(path)
+        old["observation_date"] = pd.to_datetime(old["observation_date"], errors="coerce")
+        keep = old[(old["observation_date"] > latest)
+                   & ~old["observation_date"].isin(data["observation_date"])]
+        if keep.empty:
+            continue
+        add = keep[["observation_date", "bullish_pct", "neutral_pct", "bearish_pct"]].copy()
+        add.columns = ["observation_date", "bullish", "neutral", "bearish"]
+        add.insert(0, "observation_date_raw", add["observation_date"])
+        add["source_origin"] = ["RESULTS_PAGE" if url == SOURCE_PAGE_URL else None
+                                for url in keep["source_url"]]
+        data = pd.concat([data, add], ignore_index=True, sort=False)
+        data = data.sort_values("observation_date").reset_index(drop=True)
+        print(f"AAII history preserved: {len(add)} rows from {name} (download ends {latest.date()}).")
+    return data
+
+
 def fetch_results_page() -> str | None:
     try:
         response = requests.get(
@@ -1415,6 +1449,8 @@ def main() -> None:
 
     print()
     print(source_lag_diagnostic(data))
+
+    data = preserve_collected_history(data)
 
     # The results-page fallback is best effort: whatever goes wrong there must
     # never stop the spreadsheet collection itself.

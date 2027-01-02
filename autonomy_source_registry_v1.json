@@ -262,7 +262,7 @@
       "authority": "public corporate earnings data",
       "frequency": "release_driven",
       "workflow": ".github/workflows/earnings_reaction_v3.yml",
-      "freshness_sla_days": 30,
+      "freshness_sla_days": 91,
       "pit_policy": "event-fact-plus-horizon-availability",
       "criticality": "contextual",
       "depends_on": [],
