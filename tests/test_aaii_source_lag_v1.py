@@ -104,3 +104,25 @@ def test_year_inference_across_new_year():
     html = "<table><tr><td>Jan 7</td><td>40.0%</td><td>20.0%</td><td>40.0%</td></tr><tr><td>Dec 31</td><td>30.0%</td><td>30.0%</td><td>40.0%</td></tr></table>"
     page = collector.parse_results_page(html, today="2027-01-09").sort_values("observation_date")
     assert page["page_date"].tolist() == [pd.Timestamp("2026-12-31"), pd.Timestamp("2027-01-07")]
+
+
+def test_older_download_cannot_erase_collected_history(tmp_path):
+    data = spreadsheet_through(3)  # download ends 2026-11-05
+    published = tmp_path / "published.csv"
+    pd.DataFrame({"observation_date": ["2026-11-12", "2026-11-19"], "bullish_pct": [30.8, 33.3],
+                  "neutral_pct": [17.8, 24.4], "bearish_pct": [51.4, 42.2],
+                  "source_url": [collector.SOURCE_URL, collector.SOURCE_PAGE_URL]}).to_csv(published, index=False)
+    kept = collector.preserve_collected_history(data, [published])
+    out = collector.apply_results_page_fallback(kept, HTML, today=TODAY)
+    records = collector.build_records(out)
+    collector.validate_integrity(records)
+    assert len(records) == len(data) + 3
+    assert records.observation_date.max() == pd.Timestamp("2026-11-26")
+    assert records.source_url.iloc[-2] == collector.SOURCE_PAGE_URL
+    assert records.source_url.iloc[-3] == collector.SOURCE_URL
+
+
+def test_fallback_fills_more_than_three_missing_weeks():
+    data = spreadsheet_through(5)
+    out = collector.apply_results_page_fallback(data, HTML, today=TODAY)
+    assert len(out) == len(data) + 5 and out.observation_date.max() == pd.Timestamp("2026-11-26")
